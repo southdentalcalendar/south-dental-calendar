@@ -194,7 +194,30 @@ body.sd-sms-phone .time-busy.own-appointment .busy-title,body.sd-sms-phone .time
   #smsDashboard button{min-height:41px}
 }
 @media print{#smsDashboard,#smsPanel,.sms-quick-button{display:none!important}}
-</style></head><body data-mobile-more="availability" data-mobile-tab="calendar"><header><h1>🦷 South Dental Calendar</h1><div>Δοκιμαστική έκδοση • v38.14</div></header><main><div class="panel warning" id="trialBanner"><span class="full-warning"><strong>Μόνο για δοκιμές.</strong> Μην καταχωρείτε πραγματικά στοιχεία ασθενών ή ιατρικές σημειώσεις. Οι δοκιμαστικοί αριθμοί και τα δεδομένα αποθηκεύονται μόνο σε αυτόν τον browser και δεν συγχρονίζονται.</span><span class="mobile-warning"><strong>Δοκιμαστική έκδοση:</strong> όχι πραγματικά στοιχεία ασθενών.</span></div><nav aria-label="Επιλογές εργαλείων" id="mobileMoreNav"><button data-more="availability" type="button">Άδεια</button><button data-more="google" type="button">Google</button><button data-more="print" type="button">Εκτύπωση</button><button data-more="backup" type="button">Backup</button></nav><section class="panel" id="googlePanel"><h2>Σύνδεση Google</h2><p class="muted">Μία σύνδεση για Google Calendar και Google Contacts (μόνο δοκιμαστικά δεδομένα).</p><button id="googleConnect" type="button">Σύνδεση Google — Ημερολόγιο &amp; Επαφές</button><button hidden="" id="googleDisconnect" style="background:#687786" type="button">Αποσύνδεση Google</button><p class="muted" id="googleStatus" role="status">Δεν έχει πραγματοποιηθεί σύνδεση Google.</p><div id="googleCalendars"></div></section><section class="panel" id="calendarPanel"><h2 class="calendar-title">Πρόγραμμα ραντεβού</h2><button class="mobile-google-jump" id="mobileGoogleJump" type="button">Google: σύνδεση / ρυθμίσεις</button><p class="muted">Ημέρα ή Εβδομάδα • Πάτησε διαθέσιμη ώρα για νέο ραντεβού.</p><div class="nav"><button aria-label="Προηγούμενη ημέρα" id="prev">‹</button><strong id="dayLabel"></strong><button aria-label="Επόμενη ημέρα" id="next">›</button></div><label for="view">Προβολή</label><select id="view"><option value="day">Ημέρα</option><option value="week">Εβδομάδα</option></select><p class="muted" id="googleGridStatus">Συνδέσου με Google για να εμφανιστούν οι δεσμευμένες ώρες.</p>
+
+/* v38.15: Print ONLY the selected day's report. No page/calendar grid may leak into A4. */
+#sdPrintOnly{display:none}
+@media print {
+  @page {size:A4 portrait; margin:15mm}
+  html,body {margin:0!important;padding:0!important;background:#fff!important;color:#111!important;
+             width:auto!important; height:auto!important;overflow:visible!important;
+             font:11pt Arial,sans-serif!important}
+  body > *:not(#sdPrintOnly) {display:none!important}
+  body > #sdPrintOnly {display:block!important;position:static!important;box-shadow:none!important;
+                       margin:0!important;padding:0!important;border:0!important;width:100%!important}
+  #sdPrintOnly h3{margin:0 0 7px!important;font-size:16pt!important}
+  #sdPrintOnly table{border-collapse:collapse;width:100%;margin-top:13px;font-size:10pt;
+                     table-layout:auto}
+  #sdPrintOnly th,#sdPrintOnly td{border-bottom:1px solid #c8d2db;padding:8px 6px;
+                                   text-align:left;vertical-align:top;overflow-wrap:anywhere}
+  #sdPrintOnly th{background:#f1f1f1!important;color:#111!important;
+                   -webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #sdPrintOnly thead{display:table-header-group}
+  #sdPrintOnly tr{break-inside:avoid;page-break-inside:avoid}
+  #sdPrintOnly .print-foot{font-size:9pt;color:#555;margin-top:18px}
+  #sdPrintOnly .print-not-ready{font-size:11pt}
+}
+</style></head><body data-mobile-more="availability" data-mobile-tab="calendar"><header><h1>🦷 South Dental Calendar</h1><div>Δοκιμαστική έκδοση • v38.17</div></header><main><div class="panel warning" id="trialBanner"><span class="full-warning"><strong>Δοκιμαστική έκδοση.</strong> Μην καταχωρείτε πραγματικά στοιχεία ασθενών.</span><span class="mobile-warning"><strong>Δοκιμαστική έκδοση:</strong> όχι πραγματικά στοιχεία ασθενών.</span></div><nav aria-label="Επιλογές εργαλείων" id="mobileMoreNav"><button data-more="availability" type="button">Άδεια</button><button data-more="google" type="button">Google</button><button data-more="print" type="button">Εκτύπωση</button><button data-more="backup" type="button">Backup</button></nav><section class="panel" id="googlePanel"><h2>Σύνδεση Google</h2><button id="googleConnect" type="button">Σύνδεση Google — Ημερολόγιο &amp; Επαφές</button><button hidden="" id="googleDisconnect" style="background:#687786" type="button">Αποσύνδεση Google</button><p class="muted" id="googleStatus" role="status">Δεν έχει πραγματοποιηθεί σύνδεση Google.</p><div id="googleCalendars"></div></section><section class="panel" id="calendarPanel"><h2 class="calendar-title">Πρόγραμμα ραντεβού</h2><button class="mobile-google-jump" id="mobileGoogleJump" type="button">Google: σύνδεση / ρυθμίσεις</button><div class="nav"><button aria-label="Προηγούμενη ημέρα" id="prev">‹</button><strong id="dayLabel"></strong><button aria-label="Επόμενη ημέρα" id="next">›</button></div><label for="view">Προβολή</label><select id="view"><option value="day">Ημέρα</option><option value="week">Εβδομάδα</option></select><p class="muted" id="googleGridStatus">Συνδέσου με Google για να εμφανιστούν οι δεσμευμένες ώρες.</p>
 <div class="grid-calendar-tools">
 <label for="calendarSearch">Αναζήτηση ραντεβού με επώνυμο ή όνομα</label>
 <input aria-controls="calendarSearchResults" autocomplete="off" id="calendarSearch" placeholder="π.χ. TEST ή ΠΑΠΑΔΟ" type="search"/>
@@ -234,12 +257,45 @@ body.sd-sms-phone .time-busy.own-appointment .busy-title,body.sd-sms-phone .time
 <div class="sms-template-buttons"><button id="smsTemplateSave" type="button">Αποθήκευση προτύπου</button><button id="smsTemplateReset" type="button">Αρχικό κείμενο</button></div>
 <p class="muted" id="smsTemplateStatus" role="status"></p></details>
 </section><section class="panel" hidden="" id="smsPanel"><h2>Επεξεργασία SMS υπενθύμισης</h2><p class="muted">Το μήνυμα είναι προσυμπληρωμένο. Μπορείς να αλλάξεις οποιοδήποτε σημείο πριν ανοίξεις την εφαρμογή Μηνύματα.</p><label for="smsPhone">Παραλήπτης (δοκιμαστικός αριθμός)</label><input id="smsPhone" inputmode="tel" type="tel"/><label for="smsText">Κείμενο SMS</label><textarea id="smsText" rows="10"></textarea><button id="openSMS" type="button">Άνοιγμα πρόχειρου στα Μηνύματα</button><button id="closeSMS" style="background:#687786" type="button">Ακύρωση</button><p class="muted">Δοκιμαστική έκδοση: μην αποστείλεις πραγματικό SMS σε τυχαίο ή δοκιμαστικό αριθμό. Η εφαρμογή δημιουργεί μόνο προσχέδιο και δεν γνωρίζει αν στάλθηκε.</p></section><section class="panel" id="printPanel"><h2>Εκτύπωση ημερήσιου προγράμματος (Α4)</h2>
-<p class="muted">Εκτυπώνονται μόνο τα ενεργά δοκιμαστικά ραντεβού του South Dental Calendar από τη Google. Οι τοπικές σημειώσεις δεν περιλαμβάνονται.</p>
+
 <div class="row"><div><label for="printDate">Ημερομηνία</label><input id="printDate" type="date"/></div><div><button id="printLoad" type="button">Προβολή προγράμματος ημέρας</button></div></div>
-<p class="muted" id="printStatus" role="status">Συνδέσου με Google για να φορτώσεις τα ραντεβού.</p>
+<p class="muted" id="printStatus" role="status"></p>
 <button hidden="" id="printGo" type="button">Εκτύπωση σε Α4</button>
 <div hidden="" id="printSheet"><h3>South Dental Calendar — Ημερήσιο πρόγραμμα</h3><div id="printHeading"></div><table><thead><tr><th>Ώρα</th><th>Ασθενής (δοκιμή)</th><th>Πράξη</th><th>Τηλέφωνο</th></tr></thead><tbody id="printRows"></tbody></table><div class="print-foot">Δοκιμαστικό πρόγραμμα • Φυλάξτε τις εκτυπώσεις με ασφάλεια • Δεν περιλαμβάνονται σημειώσεις</div></div>
-</section><section class="panel" id="availabilityPanel"><h2>Αποκλεισμός διαθεσιμότητας</h2><p class="muted" id="blockNeedsGoogle">Συνδέσου πρώτα με Google, για να εμφανιστούν οι αποκλεισμοί και οι επιλογές διαχείρισής τους.</p><div id="blockAuthArea" hidden><form id="blockForm"><div class="block-field"><label for="blockReason">Αιτία</label><select id="blockReason"><option value="Αργία / Κλειστό ιατρείο">Αργία / Κλειστό</option><option>Άδεια</option><option>Προσωπική δραστηριότητα</option><option>Άλλο</option></select></div><div class="block-field"><label for="blockType">Επανάληψη</label><select id="blockType"><option value="once">Συγκεκριμένη ημερομηνία</option><option value="weekly">Κάθε εβδομάδα</option></select></div><div id="blockDateWrap"><label for="blockDate">Ημερομηνία</label><input id="blockDate" required="" type="date"/></div><div hidden="" id="blockWeekWrap"><label for="blockWeek">Ημέρα εβδομάδας</label><select id="blockWeek"><option value="1">Δευτέρα</option><option value="2">Τρίτη</option><option value="3">Τετάρτη</option><option value="4">Πέμπτη</option><option value="5">Παρασκευή</option></select><label for="blockUntil">Έως (προαιρετικό)</label><input id="blockUntil" type="date"/></div><div class="block-all"><label><input checked="" id="blockAll" style="width:auto" type="checkbox"/> Ολόκληρη ημέρα</label></div><div class="row" hidden="" id="blockHours"><div><label for="blockStart">Από</label><select aria-label="Ώρα σε 24ωρη μορφή" id="blockStart"><option value="08:30">08:30</option><option value="08:45">08:45</option><option selected="" value="09:00">09:00</option><option value="09:15">09:15</option><option value="09:30">09:30</option><option value="09:45">09:45</option><option value="10:00">10:00</option><option value="10:15">10:15</option><option value="10:30">10:30</option><option value="10:45">10:45</option><option value="11:00">11:00</option><option value="11:15">11:15</option><option value="11:30">11:30</option><option value="11:45">11:45</option><option value="12:00">12:00</option><option value="12:15">12:15</option><option value="12:30">12:30</option><option value="12:45">12:45</option><option value="13:00">13:00</option><option value="13:15">13:15</option><option value="13:30">13:30</option><option value="13:45">13:45</option><option value="14:00">14:00</option><option value="14:15">14:15</option><option value="14:30">14:30</option><option value="14:45">14:45</option><option value="15:00">15:00</option><option value="15:15">15:15</option><option value="15:30">15:30</option><option value="15:45">15:45</option><option value="16:00">16:00</option><option value="16:15">16:15</option><option value="16:30">16:30</option><option value="16:45">16:45</option><option value="17:00">17:00</option><option value="17:15">17:15</option><option value="17:30">17:30</option><option value="17:45">17:45</option><option value="18:00">18:00</option><option value="18:15">18:15</option><option value="18:30">18:30</option><option value="18:45">18:45</option><option value="19:00">19:00</option><option value="19:15">19:15</option><option value="19:30">19:30</option><option value="19:45">19:45</option><option value="20:00">20:00</option><option value="20:15">20:15</option><option value="20:30">20:30</option><option value="20:45">20:45</option><option value="21:00">21:00</option></select></div><div><label for="blockEnd">Έως</label><select aria-label="Ώρα σε 24ωρη μορφή" id="blockEnd"><option value="08:30">08:30</option><option value="08:45">08:45</option><option value="09:00">09:00</option><option value="09:15">09:15</option><option value="09:30">09:30</option><option value="09:45">09:45</option><option value="10:00">10:00</option><option value="10:15">10:15</option><option value="10:30">10:30</option><option value="10:45">10:45</option><option value="11:00">11:00</option><option value="11:15">11:15</option><option value="11:30">11:30</option><option value="11:45">11:45</option><option value="12:00">12:00</option><option value="12:15">12:15</option><option value="12:30">12:30</option><option value="12:45">12:45</option><option value="13:00">13:00</option><option value="13:15">13:15</option><option value="13:30">13:30</option><option value="13:45">13:45</option><option value="14:00">14:00</option><option value="14:15">14:15</option><option value="14:30">14:30</option><option value="14:45">14:45</option><option value="15:00">15:00</option><option value="15:15">15:15</option><option value="15:30">15:30</option><option value="15:45">15:45</option><option value="16:00">16:00</option><option value="16:15">16:15</option><option value="16:30">16:30</option><option value="16:45">16:45</option><option value="17:00">17:00</option><option value="17:15">17:15</option><option value="17:30">17:30</option><option value="17:45">17:45</option><option value="18:00">18:00</option><option value="18:15">18:15</option><option value="18:30">18:30</option><option value="18:45">18:45</option><option value="19:00">19:00</option><option value="19:15">19:15</option><option value="19:30">19:30</option><option value="19:45">19:45</option><option value="20:00">20:00</option><option value="20:15">20:15</option><option value="20:30">20:30</option><option value="20:45">20:45</option><option selected="" value="21:00">21:00</option></select></div></div><button type="submit">Αποκλεισμός</button></form><h3>Ενεργοί αποκλεισμοί</h3><div id="blockList"></div></div></section><section class="panel" id="backupPanel"><h2>Αντίγραφο ημερολογίου</h2><p class="muted">Αντίγραφο των συμβάντων του Google Calendar σε αρχείο .ics. Η εξαγωγή δεν αλλάζει τα ραντεβού.</p><button id="backupCalendar" type="button">Λήψη ημερολογίου (.ics)</button><p class="muted">Απαιτεί σύνδεση Google. Το αρχείο περιέχει όσα συμβάντα επιστρέφει το ημερολόγιο και πρέπει να φυλάσσεται με ασφάλεια. Η επανεισαγωγή .ics στη Google γίνεται χειροκίνητα και μπορεί να δημιουργήσει διπλότυπα.</p><p class="muted" id="backupStatus" role="status"></p></section></main><nav aria-label="Πλοήγηση South Dental" id="mobileTabs"><button aria-label="Πρόγραμμα" data-tab="calendar" type="button"><span class="nav-emoji">📅</span><span>Πρόγραμμα</span></button><button aria-label="Νέο ραντεβού" data-tab="new" type="button"><span class="nav-emoji">＋</span><span>Νέο</span></button><button aria-label="Υπενθυμίσεις SMS" data-tab="sms" type="button"><span class="nav-emoji">✉</span><span>SMS</span></button><button aria-label="Περισσότερα" data-tab="more" type="button"><span class="nav-emoji">☰</span><span>Περισσότερα</span></button></nav><script>const $=id=>document.getElementById(id),key='south-dental-demo-v1',colors={clean:'#b9c1c8',surgery:'#df4949',restorative:'#3678d4',endo:'#e4c343'},names={clean:'Καθαρισμός / Έλεγχος',surgery:'Εξαγωγή / Χειρουργικό',restorative:'Σφράγισμα / Προσθετική',endo:'Ενδοδοντία'};let selected=new Date(),editingId=null;const blockKey="south-dental-demo-blocks-v1";function readBlocks(){try{return JSON.parse(localStorage.getItem(blockKey)||"[]")}catch{return []}}function writeBlocks(x){localStorage.setItem(blockKey,JSON.stringify(x))}function weekday(date){return new Date(date+"T12:00:00").getDay()}function matchesBlock(b,date){return b.type==="once"?b.date===date:(weekday(date)===Number(b.week)&&date>=b.from&&(!b.until||date<=b.until))}function blocked(b,start,end){return b.all||(start<mins(b.end)&&end>mins(b.start))}function blockCard(b){let d=document.createElement("div");d.className="block-card";let t=document.createElement("div");let days=["Κυρ","Δευ","Τρι","Τετ","Πεμ","Παρ","Σαβ"];t.textContent=(b.type==="once"?b.date:"Κάθε "+days[Number(b.week)]+" από "+b.from+(b.until?" έως "+b.until:""))+" • "+(b.all?"Όλη μέρα":b.start+"–"+b.end)+" • "+b.reason;d.append(t);let btn=document.createElement("button");btn.textContent="Άρση αποκλεισμού";btn.onclick=()=>{if(!window.sdBlocksConnected?.()){alert('Συνδέσου πρώτα με Google για να άρεις αποκλεισμό.');render();return;}writeBlocks(readBlocks().filter(x=>x.id!==b.id));render()};d.append(btn);return d}function iso(d){return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}function read(){return []}
+</section><section class="panel" id="availabilityPanel"><h2>Αποκλεισμός διαθεσιμότητας</h2><p class="muted" id="blockNeedsGoogle">Συνδέσου πρώτα με Google, για να εμφανιστούν οι αποκλεισμοί και οι επιλογές διαχείρισής τους.</p><div id="blockAuthArea" hidden><form id="blockForm"><div class="block-field"><label for="blockReason">Αιτία</label><select id="blockReason"><option value="Αργία / Κλειστό ιατρείο">Αργία / Κλειστό</option><option>Άδεια</option><option>Προσωπική δραστηριότητα</option><option>Άλλο</option></select></div><div class="block-field"><label for="blockType">Επανάληψη</label><select id="blockType"><option value="once">Συγκεκριμένη ημερομηνία</option><option value="weekly">Κάθε εβδομάδα</option></select></div><div id="blockDateWrap"><label for="blockDate">Ημερομηνία</label><input id="blockDate" required="" type="date"/></div><div hidden="" id="blockWeekWrap"><label for="blockWeek">Ημέρα εβδομάδας</label><select id="blockWeek"><option value="1">Δευτέρα</option><option value="2">Τρίτη</option><option value="3">Τετάρτη</option><option value="4">Πέμπτη</option><option value="5">Παρασκευή</option></select><label for="blockUntil">Έως (προαιρετικό)</label><input id="blockUntil" type="date"/></div><div class="block-all"><label><input checked="" id="blockAll" style="width:auto" type="checkbox"/> Ολόκληρη ημέρα</label></div><div class="row" hidden="" id="blockHours"><div><label for="blockStart">Από</label><select aria-label="Ώρα σε 24ωρη μορφή" id="blockStart"><option value="08:30">08:30</option><option value="08:45">08:45</option><option selected="" value="09:00">09:00</option><option value="09:15">09:15</option><option value="09:30">09:30</option><option value="09:45">09:45</option><option value="10:00">10:00</option><option value="10:15">10:15</option><option value="10:30">10:30</option><option value="10:45">10:45</option><option value="11:00">11:00</option><option value="11:15">11:15</option><option value="11:30">11:30</option><option value="11:45">11:45</option><option value="12:00">12:00</option><option value="12:15">12:15</option><option value="12:30">12:30</option><option value="12:45">12:45</option><option value="13:00">13:00</option><option value="13:15">13:15</option><option value="13:30">13:30</option><option value="13:45">13:45</option><option value="14:00">14:00</option><option value="14:15">14:15</option><option value="14:30">14:30</option><option value="14:45">14:45</option><option value="15:00">15:00</option><option value="15:15">15:15</option><option value="15:30">15:30</option><option value="15:45">15:45</option><option value="16:00">16:00</option><option value="16:15">16:15</option><option value="16:30">16:30</option><option value="16:45">16:45</option><option value="17:00">17:00</option><option value="17:15">17:15</option><option value="17:30">17:30</option><option value="17:45">17:45</option><option value="18:00">18:00</option><option value="18:15">18:15</option><option value="18:30">18:30</option><option value="18:45">18:45</option><option value="19:00">19:00</option><option value="19:15">19:15</option><option value="19:30">19:30</option><option value="19:45">19:45</option><option value="20:00">20:00</option><option value="20:15">20:15</option><option value="20:30">20:30</option><option value="20:45">20:45</option><option value="21:00">21:00</option></select></div><div><label for="blockEnd">Έως</label><select aria-label="Ώρα σε 24ωρη μορφή" id="blockEnd"><option value="08:30">08:30</option><option value="08:45">08:45</option><option value="09:00">09:00</option><option value="09:15">09:15</option><option value="09:30">09:30</option><option value="09:45">09:45</option><option value="10:00">10:00</option><option value="10:15">10:15</option><option value="10:30">10:30</option><option value="10:45">10:45</option><option value="11:00">11:00</option><option value="11:15">11:15</option><option value="11:30">11:30</option><option value="11:45">11:45</option><option value="12:00">12:00</option><option value="12:15">12:15</option><option value="12:30">12:30</option><option value="12:45">12:45</option><option value="13:00">13:00</option><option value="13:15">13:15</option><option value="13:30">13:30</option><option value="13:45">13:45</option><option value="14:00">14:00</option><option value="14:15">14:15</option><option value="14:30">14:30</option><option value="14:45">14:45</option><option value="15:00">15:00</option><option value="15:15">15:15</option><option value="15:30">15:30</option><option value="15:45">15:45</option><option value="16:00">16:00</option><option value="16:15">16:15</option><option value="16:30">16:30</option><option value="16:45">16:45</option><option value="17:00">17:00</option><option value="17:15">17:15</option><option value="17:30">17:30</option><option value="17:45">17:45</option><option value="18:00">18:00</option><option value="18:15">18:15</option><option value="18:30">18:30</option><option value="18:45">18:45</option><option value="19:00">19:00</option><option value="19:15">19:15</option><option value="19:30">19:30</option><option value="19:45">19:45</option><option value="20:00">20:00</option><option value="20:15">20:15</option><option value="20:30">20:30</option><option value="20:45">20:45</option><option selected="" value="21:00">21:00</option></select></div></div><button type="submit">Αποκλεισμός</button></form><h3>Ενεργοί αποκλεισμοί</h3>
+<p class="muted" id="blockSyncStatus" role="status">Συνδέσου με Google για συγχρονισμό αποκλεισμών.</p>
+<p class="warning" id="localBlocksHint" hidden>Υπάρχουν παλιοί αποκλεισμοί μόνο σε αυτή τη συσκευή. Για να φανούν και αλλού, μετέφερέ τους στο Google Calendar με το κουμπί παρακάτω. <strong>Μη διαγράψεις δεδομένα του Chrome πριν γίνει η μεταφορά.</strong></p>
+<button type="button" id="migrateLocalBlocks" hidden>Μεταφορά τοπικών αποκλεισμών στο Google Calendar</button>
+<button type="button" id="blockCloudRefresh" hidden style="background:#687786">Ανανέωση αποκλεισμών Google</button>
+<div id="blockList"></div></div></section><section class="panel" id="backupPanel"><h2>Αντίγραφο ημερολογίου</h2><button id="backupCalendar" type="button">Λήψη ημερολογίου (.ics)</button><p class="muted" id="backupStatus" role="status"></p></section></main><nav aria-label="Πλοήγηση South Dental" id="mobileTabs"><button aria-label="Πρόγραμμα" data-tab="calendar" type="button"><span class="nav-emoji">📅</span><span>Πρόγραμμα</span></button><button aria-label="Νέο ραντεβού" data-tab="new" type="button"><span class="nav-emoji">＋</span><span>Νέο</span></button><button aria-label="Υπενθυμίσεις SMS" data-tab="sms" type="button"><span class="nav-emoji">✉</span><span>SMS</span></button><button aria-label="Περισσότερα" data-tab="more" type="button"><span class="nav-emoji">☰</span><span>Περισσότερα</span></button></nav><script>const $=id=>document.getElementById(id),key='south-dental-demo-v1',colors={clean:'#b9c1c8',surgery:'#df4949',restorative:'#3678d4',endo:'#e4c343'},names={clean:'Καθαρισμός / Έλεγχος',surgery:'Εξαγωγή / Χειρουργικό',restorative:'Σφράγισμα / Προσθετική',endo:'Ενδοδοντία'};let selected=new Date(),editingId=null;const blockKey="south-dental-demo-blocks-v1";
+function readLegacyBlocks(){try{const a=JSON.parse(localStorage.getItem(blockKey)||"[]");return Array.isArray(a)?a:[]}catch{return []}}
+function writeLegacyBlocks(x){localStorage.setItem(blockKey,JSON.stringify(x))}
+// Calendar API blocks are authoritative once signed in; local pre-v38.16 entries are
+// retained separately until the user explicitly migrates them from that browser.
+function readBlocks(){
+ if(!window.sdBlocksConnected?.())return [];
+ const cloud=window.sdCloudBlocks||[], ids=new Set(cloud.map(b=>String(b.legacyId||'')));
+ const same=(a,b)=>a.type===b.type&&String(a.date||'')===String(b.date||'')&&String(a.from||'')===String(b.from||'')&&String(a.week||'')===String(b.week||'')&&String(a.until||'')===String(b.until||'')&&Boolean(a.all)===Boolean(b.all)&&String(a.start||'')===String(b.start||'')&&String(a.end||'')===String(b.end||'')&&String(a.reason||'')===String(b.reason||'');
+ const local=readLegacyBlocks().filter(b=>!ids.has(String(b.id))&&!cloud.some(c=>same(b,c))).map(b=>({...b,source:'local'}));
+ return [...cloud,...local];
+}function weekday(date){return new Date(date+"T12:00:00").getDay()}function matchesBlock(b,date){return b.type==="once"?b.date===date:(weekday(date)===Number(b.week)&&date>=b.from&&(!b.until||date<=b.until))}function blocked(b,start,end){return b.all||(start<mins(b.end)&&end>mins(b.start))}function blockCard(b){
+ let d=document.createElement('div');d.className="block-card";
+ let t=document.createElement('div');let days=["Κυρ","Δευ","Τρι","Τετ","Πεμ","Παρ","Σαβ"];
+ t.textContent=(b.type==="once"?b.date:"Κάθε "+days[Number(b.week)]+" από "+b.from+(b.until?" έως "+b.until:""))+" • "+(b.all?"Όλη μέρα":b.start+"–"+b.end)+" • "+b.reason+(b.source==='local'?' • ΜΟΝΟ ΣΕ ΑΥΤΗ ΤΗ ΣΥΣΚΕΥΗ':' • Google');
+ d.append(t);
+ const btn=document.createElement("button");btn.textContent="Άρση αποκλεισμού";
+ btn.onclick=async()=>{
+  if(!window.sdBlocksConnected?.()){alert('Συνδέσου πρώτα με Google.');return;}
+  if(!confirm('Να αρθεί ο αποκλεισμός;'))return;
+  btn.disabled=true;
+  try{
+   if(b.source==='google')await window.sdDeleteCloudBlock(b);
+   else{writeLegacyBlocks(readLegacyBlocks().filter(x=>String(x.id)!==String(b.id)));render();}
+  }catch(err){alert('Η άρση δεν ολοκληρώθηκε: '+err.message+' — έλεγξε το Google Calendar πριν επαναλάβεις.');}
+  finally{btn.disabled=false;}
+ };
+ d.append(btn);return d;
+}function iso(d){return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}function read(){return []}
 // Legacy local appointments are hidden, but remain in local storage.
 function write(x){localStorage.setItem(key,JSON.stringify(x))}function mins(t){let [h,m]=t.split(':').map(Number);return h*60+m}function clock(m){return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')}function syncEnd(){if($('duration').value!=='custom')$('end').value=clock(mins($('time').value)+Number($('duration').value));syncDuration()}function syncDuration(){let n=mins($('end').value)-mins($('time').value);$('durationInfo').textContent=n>0?'Διάρκεια: '+n+' λεπτά':'Η λήξη πρέπει να είναι μετά την έναρξη.';if(String(n)!==$('duration').value)$('duration').value='custom'}function resetEditor(){editingId=null;$('form').reset();$('formTitle').textContent='Νέο δοκιμαστικό ραντεβού';$('saveButton').textContent='Προσθήκη ραντεβού';$('cancelEdit').hidden=true;$('date').value=iso(selected);$('time').value='09:00';$('duration').value='60';syncEnd()}
 function editEvent(e){editingId=e.id;$('formTitle').textContent='Αλλαγή ραντεβού';$('saveButton').textContent='Αποθήκευση αλλαγών';$('cancelEdit').hidden=false;$('patient').value=e.patient;$('date').value=e.date;$('time').value=e.time;$('end').value=e.end||clock(mins(e.time)+60);$('category').value=e.category;$('notes').value=e.notes||'';$('phone').value=e.phone||'';let duration=mins($('end').value)-mins(e.time);$('duration').value=String(duration);if($('duration').value!==String(duration))$('duration').value='custom';syncDuration();$('formTitle').scrollIntoView({behavior:'smooth',block:'start'});$('patient').focus()}
@@ -273,7 +329,8 @@ function buildTimeboard(from,days,items,blocks){
   // This avoids touch-target overlap redirecting a new appointment to Restore.
   const beginNewAt=startTime=>{
    const f=$('writeForm');
-   if(f.hidden){alert('Συνδέσου πρώτα με Google.');$('googlePanel').scrollIntoView({behavior:'smooth'});return;}
+    if(!window.sdCloudBlocksReady){alert('Περίμενε να φορτωθούν οι αποκλεισμοί από Google Calendar.');return;}
+    if(f.hidden){alert('Συνδέσου πρώτα με Google.');$('googlePanel').scrollIntoView({behavior:'smooth'});return;}
    window.sdResetGoogleBookingForm?.();window.sdClearGridSelection?.();
    $('writeDate').value=ds;$('writeStart').value=clock(startTime);
    const remaining=(()=>{let end=startTime+15;while(end<CLOSE&&!busy.some(b=>b.start<end+15&&b.end>end))end+=15;return end-startTime})();
@@ -327,19 +384,45 @@ function buildTimeboard(from,days,items,blocks){
  }
  return board;
 }
-function render(){let v=$('view').value,from=new Date(selected),to=new Date(selected);if(v==='week'){let shift=(from.getDay()+6)%7;from.setDate(from.getDate()-shift);to=new Date(from);to.setDate(to.getDate()+4)}let lo=iso(from),hi=iso(to);$('dayLabel').textContent=v==='day'?selected.toLocaleDateString('el-GR',{weekday:'long',day:'numeric',month:'long',year:'numeric'}):`${from.toLocaleDateString('el-GR')} – ${to.toLocaleDateString('el-GR')} (Δευ–Παρ)`;let items=read().filter(e=>e.date>=lo&&e.date<=hi);let box=$('events');box.replaceChildren();let showBlocks=window.sdBlocksConnected?.()===true;let area=$('blockAuthArea');if(area)area.hidden=!showBlocks;let notice=$('blockNeedsGoogle');if(notice)notice.hidden=showBlocks;let blocks=showBlocks?readBlocks():[];let list=$('blockList');list.replaceChildren();if(showBlocks&&!blocks.length){let note=document.createElement('p');note.className='muted';note.textContent='Δεν υπάρχουν αποκλεισμοί.';list.append(note)}else if(showBlocks)blocks.forEach(b=>list.append(blockCard(b)));let legend=document.createElement('p');legend.className='muted';legend.textContent='Πράσινο: διαθέσιμο · Λευκό: καθαρισμός / έλεγχος · Κόκκινο: χειρουργικά · Μπλε: εμφράξεις ΣΡ / προσθετική · Κίτρινο: ενδοδοντία · Γκρι: χωρίς καταχωρημένη πράξη · Μαύρο: αποκλεισμοί και αργίες.';box.append(legend);if(window.sdGoogleRequest)window.sdGoogleRequest(lo,hi);box.append(buildTimeboard(from,v==='week'?5:1,items,blocks));const note=document.createElement('p');note.className='timeboard-note';note.textContent='Σε κινητό ή tablet, σύρε τον πίνακα οριζόντια για να δεις όλες τις ημέρες.';box.append(note)}
-$('date').value=iso(selected);$('blockDate').value=iso(selected);$('blockType').onchange=()=>{let weekly=$('blockType').value==='weekly';$('blockDateWrap').hidden=weekly;$('blockWeekWrap').hidden=!weekly;$('blockDate').required=!weekly};$('blockAll').onchange=()=>{$('blockHours').hidden=$('blockAll').checked};$('blockForm').addEventListener('submit',ev=>{ev.preventDefault();if(!window.sdBlocksConnected?.()){alert('Συνδέσου πρώτα με Google για να προσθέσεις αποκλεισμό.');render();return;}let weekly=$('blockType').value==='weekly';let b={id:Date.now()+Math.random(),type:weekly?'weekly':'once',reason:$('blockReason').value,all:$('blockAll').checked,start:$('blockStart').value,end:$('blockEnd').value,date:$('blockDate').value,week:$('blockWeek').value,from:iso(new Date()),until:$('blockUntil').value};if(!b.all&&(mins(b.start)<510||mins(b.end)>1260||mins(b.start)>=mins(b.end)||mins(b.start)%15||mins(b.end)%15)){alert('Επίλεξε έγκυρο διάστημα εντός 08:30–21:00 ανά 15 λεπτά.');return}if(weekly&&b.until&&b.until<b.from){alert('Η ημερομηνία λήξης είναι πριν την έναρξη.');return}let conflicting=read().some(e=>matchesBlock(b,e.date)&&blocked(b,mins(e.time),mins(e.end||clock(mins(e.time)+60))));if(conflicting&&!confirm('Υπάρχουν ήδη ραντεβού μέσα στον αποκλεισμό. Θα παραμείνουν ορατά. Συνέχεια;'))return;writeBlocks([...readBlocks(),b]);render()});$('cancelEdit').onclick=resetEditor;$('form').addEventListener('submit',ev=>{ev.preventDefault();let e={id:editingId===null?Date.now()+Math.random():editingId,patient:$('patient').value.trim(),date:$('date').value,time:$('time').value,category:$('category').value,notes:$('notes').value,phone:$('phone').value.trim(),end:$('end').value};if(!e.patient)return;let start=mins(e.time),finish=mins(e.end);if(start<510||finish>1260||finish<=start||start%15!==0||finish%15!==0){alert('Επίλεξε ώρες ανά 15 λεπτά, εντός 08:30–21:00, με λήξη μετά την έναρξη.');return}if(readBlocks().some(b=>matchesBlock(b,e.date)&&blocked(b,start,finish))){alert("Η ώρα είναι αποκλεισμένη. Αφαίρεσε πρώτα τον αποκλεισμό.");return}let arr=read();let googleConflict=(window.sdGoogleBusy||[]).some(g=>g.date===e.date&&start<mins(g.end)&&finish>mins(g.time));if(googleConflict){alert('Η ώρα είναι δεσμευμένη στο Google Calendar.');return}let overlap=arr.some(x=>x.id!==editingId&&x.date===e.date&&start<mins(x.end||clock(mins(x.time)+60))&&finish>mins(x.time));if(overlap){alert('Δεν επιτρέπεται: το διάστημα συμπίπτει με υπάρχον ραντεβού. Επίλεξε άλλη ώρα.');return}if(editingId!==null)arr=arr.filter(x=>x.id!==editingId);arr.push(e);write(arr);selected=new Date(e.date+'T12:00:00');resetEditor();render()});$('prev').onclick=()=>{selected.setDate(selected.getDate()-($('view').value==='week'?7:1));$('date').value=iso(selected);render()};$('next').onclick=()=>{selected.setDate(selected.getDate()+($('view').value==='week'?7:1));$('date').value=iso(selected);render()};$('view').onchange=render;$('time').addEventListener('change',syncEnd);$('duration').addEventListener('change',syncEnd);$('end').addEventListener('change',syncDuration);syncEnd();window.sdRender=render;window.sdSelectCalendarDate=date=>{selected=new Date(date+'T12:00:00');$('view').value='day';render();$('calendarPanel').scrollIntoView({behavior:'smooth',block:'start'});};render();if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('./sw.js').catch(()=>{});</script><script async="" defer="" src="https://accounts.google.com/gsi/client"></script><script>
+function render(){let v=$('view').value,from=new Date(selected),to=new Date(selected);if(v==='week'){let shift=(from.getDay()+6)%7;from.setDate(from.getDate()-shift);to=new Date(from);to.setDate(to.getDate()+4)}let lo=iso(from),hi=iso(to);$('dayLabel').textContent=v==='day'?selected.toLocaleDateString('el-GR',{weekday:'long',day:'numeric',month:'long',year:'numeric'}):`${from.toLocaleDateString('el-GR')} – ${to.toLocaleDateString('el-GR')} (Δευ–Παρ)`;let items=read().filter(e=>e.date>=lo&&e.date<=hi);let box=$('events');box.replaceChildren();let showBlocks=window.sdBlocksConnected?.()===true;let area=$('blockAuthArea');if(area)area.hidden=!showBlocks;let notice=$('blockNeedsGoogle');if(notice)notice.hidden=showBlocks;let blocks=showBlocks?readBlocks():[];
+ let list=$('blockList');list.replaceChildren();
+ if(showBlocks&&!window.sdCloudBlocksReady){let note=document.createElement('p');note.className='muted';note.textContent='Φόρτωση αποκλεισμών από Google Calendar…';list.append(note)}
+ else if(showBlocks&&!blocks.length){let note=document.createElement('p');note.className='muted';note.textContent='Δεν υπάρχουν αποκλεισμοί.';list.append(note)}
+ else if(showBlocks)blocks.forEach(b=>list.append(blockCard(b)));
+ const legacy=readLegacyBlocks().filter(b=>!new Set((window.sdCloudBlocks||[]).map(x=>String(x.legacyId||''))).has(String(b.id)));
+ if($('migrateLocalBlocks'))$('migrateLocalBlocks').hidden=!(showBlocks&&window.sdCloudBlocksReady&&legacy.length);
+ if($('localBlocksHint'))$('localBlocksHint').hidden=!(showBlocks&&legacy.length);
+ if($('blockCloudRefresh'))$('blockCloudRefresh').hidden=!showBlocks;
+ let legend=document.createElement('p');legend.className='muted';legend.textContent='Πράσινο: διαθέσιμο · Λευκό: καθαρισμός / έλεγχος · Κόκκινο: χειρουργικά · Μπλε: εμφράξεις ΣΡ / προσθετική · Κίτρινο: ενδοδοντία · Γκρι: χωρίς καταχωρημένη πράξη · Μαύρο: αποκλεισμοί και αργίες.';box.append(legend);if(window.sdGoogleRequest)window.sdGoogleRequest(lo,hi);box.append(buildTimeboard(from,v==='week'?5:1,items,blocks));const note=document.createElement('p');note.className='timeboard-note';note.textContent='Σε κινητό ή tablet, σύρε τον πίνακα οριζόντια για να δεις όλες τις ημέρες.';box.append(note)}
+$('date').value=iso(selected);$('blockDate').value=iso(selected);$('blockType').onchange=()=>{let weekly=$('blockType').value==='weekly';$('blockDateWrap').hidden=weekly;$('blockWeekWrap').hidden=!weekly;$('blockDate').required=!weekly};$('blockAll').onchange=()=>{$('blockHours').hidden=$('blockAll').checked};$('blockForm').addEventListener('submit',async ev=>{
+ ev.preventDefault();
+ if(!window.sdBlocksConnected?.()||!window.sdCloudBlocksReady){alert('Συνδέσου με Google και περίμενε να ολοκληρωθεί ο συγχρονισμός αποκλεισμών.');return;}
+ let weekly=$('blockType').value==='weekly';
+ let b={type:weekly?'weekly':'once',reason:$('blockReason').value,all:$('blockAll').checked,
+  start:$('blockStart').value,end:$('blockEnd').value,date:$('blockDate').value,
+  week:$('blockWeek').value,from:iso(new Date()),until:$('blockUntil').value};
+ if(!b.all&&(mins(b.start)<510||mins(b.end)>1260||mins(b.start)>=mins(b.end)||mins(b.start)%15||mins(b.end)%15)){alert('Επίλεξε έγκυρο διάστημα εντός 08:30–21:00 ανά 15 λεπτά.');return}
+ if(weekly&&b.until&&b.until<b.from){alert('Η ημερομηνία λήξης είναι πριν την έναρξη.');return}
+ const conflict=(window.sdGoogleBusy||[]).some(e=>matchesBlock(b,e.date)&&blocked(b,mins(e.time),mins(e.end)));
+ if(conflict&&!confirm('Υπάρχουν ήδη κρατήσεις στο ημερολόγιο που ίσως συμπίπτουν με αυτόν τον αποκλεισμό. Θα παραμείνουν ορατές. Συνέχεια;'))return;
+ let btn=$('blockForm').querySelector('button[type="submit"]');btn.disabled=true;
+ try{await window.sdCreateCloudBlock(b);}
+ catch(err){alert('Δεν επιβεβαιώθηκε η αποθήκευση αποκλεισμού στη Google: '+err.message+'. Έλεγξε πρώτα το Google Calendar πριν επαναλάβεις.');}
+ finally{btn.disabled=false;}
+});$('cancelEdit').onclick=resetEditor;$('form').addEventListener('submit',ev=>{ev.preventDefault();let e={id:editingId===null?Date.now()+Math.random():editingId,patient:$('patient').value.trim(),date:$('date').value,time:$('time').value,category:$('category').value,notes:$('notes').value,phone:$('phone').value.trim(),end:$('end').value};if(!e.patient)return;let start=mins(e.time),finish=mins(e.end);if(start<510||finish>1260||finish<=start||start%15!==0||finish%15!==0){alert('Επίλεξε ώρες ανά 15 λεπτά, εντός 08:30–21:00, με λήξη μετά την έναρξη.');return}if(readBlocks().some(b=>matchesBlock(b,e.date)&&blocked(b,start,finish))){alert("Η ώρα είναι αποκλεισμένη. Αφαίρεσε πρώτα τον αποκλεισμό.");return}let arr=read();let googleConflict=(window.sdGoogleBusy||[]).some(g=>g.date===e.date&&start<mins(g.end)&&finish>mins(g.time));if(googleConflict){alert('Η ώρα είναι δεσμευμένη στο Google Calendar.');return}let overlap=arr.some(x=>x.id!==editingId&&x.date===e.date&&start<mins(x.end||clock(mins(x.time)+60))&&finish>mins(x.time));if(overlap){alert('Δεν επιτρέπεται: το διάστημα συμπίπτει με υπάρχον ραντεβού. Επίλεξε άλλη ώρα.');return}if(editingId!==null)arr=arr.filter(x=>x.id!==editingId);arr.push(e);write(arr);selected=new Date(e.date+'T12:00:00');resetEditor();render()});$('prev').onclick=()=>{selected.setDate(selected.getDate()-($('view').value==='week'?7:1));$('date').value=iso(selected);render()};$('next').onclick=()=>{selected.setDate(selected.getDate()+($('view').value==='week'?7:1));$('date').value=iso(selected);render()};$('view').onchange=render;$('time').addEventListener('change',syncEnd);$('duration').addEventListener('change',syncEnd);$('end').addEventListener('change',syncDuration);syncEnd();window.sdRender=render;window.sdSelectCalendarDate=date=>{selected=new Date(date+'T12:00:00');$('view').value='day';render();$('calendarPanel').scrollIntoView({behavior:'smooth',block:'start'});};render();if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('./sw.js').catch(()=>{});</script><script async="" defer="" src="https://accounts.google.com/gsi/client"></script><script>
 /* OAuth access token held in memory only; never saved in localStorage or sent to own backend. */
 (()=>{
  const CLIENT_ID='8853896894-t4lkmlampib4mq2qvujp8ke3uv95fc7q.apps.googleusercontent.com';
  const SCOPE='https://www.googleapis.com/auth/calendar.calendarlist.readonly https://www.googleapis.com/auth/calendar.events https://www.googleapis.com/auth/contacts';
  let tokenClient=null, accessToken=null, targetCalendarId=null, currentRange="", requestId=0;window.sdGoogleBusy=[];window.sdGoogleCancelled=[];window.sdUnifiedToken=null;window.sdUnifiedExpiry=0;window.sdUnifiedValid=()=>!!window.sdUnifiedToken&&Date.now()<window.sdUnifiedExpiry;
  window.sdGoogleTarget=()=>targetCalendarId;window.sdBlocksConnected=()=>!!targetCalendarId&&!!accessToken&&window.sdUnifiedValid();window.sdRefreshGoogle=()=>{currentRange='';window.sdRender?.()};
+ window.sdInvalidateGoogleGrid=()=>{currentRange='';requestId++;window.sdRender?.()};
  const byId=id=>document.getElementById(id);
- const status=msg=>byId('googleStatus').textContent=msg;
+ const status=msg=>{const el=byId('googleStatus');el.textContent=msg;el.hidden=msg.startsWith('✓');};
+ const setGridStatus=msg=>{const el=byId('googleGridStatus');el.textContent=msg;el.hidden=msg.startsWith('Google Calendar: ')||msg.startsWith('Έλεγχος δεσμευμένων ωρών');};
  function disconnect(){
    if(accessToken && window.google?.accounts?.oauth2) google.accounts.oauth2.revoke(accessToken,()=>{});
-   accessToken=null;window.sdUnifiedToken=null;window.sdUnifiedExpiry=0;window.sdPeopleOff?.();window.sdUnifiedOff?.();targetCalendarId=null;window.sdGoogleBusy=[];window.sdGoogleCancelled=[];currentRange='';requestId++;byId('googleGridStatus').textContent='Χωρίς σύνδεση Google — οι διαθέσιμες ώρες δεν έχουν ελεγχθεί.';window.sdRender?.();byId('googleDisconnect').hidden=true;byId('googleCalendars').replaceChildren();byId('googleConnect').textContent='Σύνδεση Google — Ημερολόγιο & Επαφές';byId('googleConnect').style.background='';status('Αποσυνδέθηκε η δοκιμαστική σύνδεση Google.');window.sdV20Ready?.();
+   accessToken=null;window.sdUnifiedToken=null;window.sdUnifiedExpiry=0;window.sdPeopleOff?.();window.sdUnifiedOff?.();targetCalendarId=null;window.sdCloudBlocksOff?.();window.sdGoogleBusy=[];window.sdGoogleCancelled=[];currentRange='';requestId++;setGridStatus('Χωρίς σύνδεση Google — οι διαθέσιμες ώρες δεν έχουν ελεγχθεί.');window.sdRender?.();byId('googleDisconnect').hidden=true;byId('googleCalendars').replaceChildren();byId('googleConnect').textContent='Σύνδεση Google — Ημερολόγιο & Επαφές';byId('googleConnect').style.background='';status('Αποσυνδέθηκε η δοκιμαστική σύνδεση Google.');window.sdV20Ready?.();
  }
  async function listCalendars(){
    status('Ελέγχουμε τη λίστα ημερολογίων…');
@@ -354,19 +437,19 @@ $('date').value=iso(selected);$('blockDate').value=iso(selected);$('blockType').
      }while(pageToken);
      const matches=all.filter(c=>c.summary?.trim().toLocaleLowerCase('el')==='south dental calendar');
      targetCalendarId=matches.length===1?matches[0].id:null;const list=byId('googleCalendars');list.replaceChildren();
-     const p=document.createElement('p');p.textContent=matches.length?'✓ Βρέθηκε το ημερολόγιο «South Dental Calendar».':'Δεν βρέθηκε ημερολόγιο με ακριβές όνομα «South Dental Calendar» στον συνδεδεμένο λογαριασμό.';list.append(p);
-     status('✓ Συνδεδεμένος με Google — ημερολόγιο και επαφές (δοκιμή).');byId('googleConnect').textContent='✓ Συνδεδεμένος με Google';byId('googleConnect').style.background='#25834b';currentRange='';window.sdRender?.();window.sdV20Ready?.();
+     if(matches.length!==1){const p=document.createElement('p');p.textContent=matches.length?'Προσοχή: βρέθηκαν περισσότερα από ένα ημερολόγια με το ίδιο όνομα.':'Δεν βρέθηκε ημερολόγιο «South Dental Calendar» στον συνδεδεμένο λογαριασμό.';list.append(p);}
+     status('✓ Συνδεδεμένος με Google — ημερολόγιο και επαφές (δοκιμή).');byId('googleConnect').textContent='✓ Συνδεδεμένος με Google';byId('googleConnect').style.background='#25834b';currentRange='';await window.sdLoadCloudBlocks?.();window.sdRender?.();window.sdV20Ready?.();
    }catch(e){status('Αδυναμία ανάγνωσης ημερολογίων: '+e.message+' — δοκίμασε ξανά ή έλεγξε τον λογαριασμό Google.');}
  }
 
  // Only events tagged as our OWN demo appointments display demo names; other Google events remain anonymous. No persistent patient list is created.
  window.sdGoogleRequest=async(lo,hi)=>{
-   if(!accessToken||!targetCalendarId){byId('googleGridStatus').textContent='Χωρίς σύνδεση Google — οι πράσινες ώρες δεν είναι επιβεβαιωμένα ελεύθερες.';return;}
+   if(!accessToken||!targetCalendarId){setGridStatus('Χωρίς σύνδεση Google — οι πράσινες ώρες δεν είναι επιβεβαιωμένα ελεύθερες.');return;}
    const range=lo+'|'+hi;
    if(currentRange===range)return;
    currentRange=range;const id=++requestId;
    window.sdGoogleBusy=[];window.sdGoogleCancelled=[];
-   byId('googleGridStatus').textContent='Έλεγχος δεσμευμένων ωρών Google Calendar…';
+   setGridStatus('Έλεγχος δεσμευμένων ωρών Google Calendar…');
    try{
      const u=new URL('https://www.googleapis.com/calendar/v3/calendars/'+encodeURIComponent(targetCalendarId)+'/events');
      const first=new Date(lo+'T00:00:00');const last=new Date(hi+'T00:00:00');last.setDate(last.getDate()+1);
@@ -384,7 +467,13 @@ $('date').value=iso(selected);$('blockDate').value=iso(selected);$('blockType').
      const clock=d=>new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Athens',hour:'2-digit',minute:'2-digit',hour12:false}).format(d);
      for(const e of entries){
        if(e.status==='cancelled')continue;
-       const isOwnDemo=e.extendedProperties?.private?.southDentalDemo==='v20';
+        // Our calendar exclusions are drawn as black blocks from synced Google metadata.
+        if(e.extendedProperties?.private?.sdBlockV1==='yes'||
+           (String(e.summary||'').startsWith('South Dental • Αποκλεισμός:')&&
+            (window.sdCloudBlocks||[]).some(x=>x.googleId===(e.recurringEventId||e.id))))continue;
+        // If a block was restored from a plain .ics file, its hidden marker is gone:
+        // keep it as a generic opaque Google booking (never show a false green slot).
+        const isOwnDemo=e.extendedProperties?.private?.southDentalDemo==='v20';
        const isCancelledDemo=isOwnDemo&&e.extendedProperties?.private?.southDentalCancelled==='yes';
        if(e.transparency==='transparent'&&!isCancelledDemo)continue;
        let a=e.start?.dateTime?new Date(e.start.dateTime):e.start?.date?new Date(e.start.date+'T00:00:00+02:00'):null;
@@ -400,12 +489,12 @@ $('date').value=iso(selected);$('blockDate').value=iso(selected);$('blockType').
      }
      window.sdGoogleBusy=busy.filter(x=>x.time<x.end&&!x.cancelled);
      window.sdGoogleCancelled=busy.filter(x=>x.time<x.end&&x.cancelled);
-     byId('googleGridStatus').textContent='Google Calendar: '+window.sdGoogleBusy.length+' δεσμευμένα διαστήματα • μόνο δοκιμαστικά ονόματα ραντεβού της εφαρμογής.';
+     setGridStatus('Google Calendar: '+window.sdGoogleBusy.length+' δεσμευμένα διαστήματα • μόνο δοκιμαστικά ονόματα ραντεβού της εφαρμογής.');
      window.sdRender?.();
    }catch(e){
      if(id!==requestId)return;
      currentRange='';window.sdGoogleBusy=[];window.sdGoogleCancelled=[];
-     byId('googleGridStatus').textContent='ΠΡΟΣΟΧΗ: Απέτυχε ο έλεγχος Google ('+e.message+'). Μην θεωρείς τις πράσινες ώρες διαθέσιμες.';
+     setGridStatus('ΠΡΟΣΟΧΗ: Απέτυχε ο έλεγχος Google ('+e.message+'). Μην θεωρείς τις πράσινες ώρες διαθέσιμες.');
    }
  };
  byId('googleConnect').addEventListener('click',()=>{
@@ -421,6 +510,118 @@ $('date').value=iso(selected);$('blockDate').value=iso(selected);$('blockType').
    tokenClient.requestAccessToken({prompt:''});
  });
  byId('googleDisconnect').addEventListener('click',disconnect);
+})();
+</script><script>
+/* South Dental v38.16 — Google-synced availability blocks.
+ * Nothing is silently migrated or deleted: legacy browser blocks move only after confirmation.
+ */
+(()=>{
+ const byId=id=>document.getElementById(id);
+ const LABEL='sdBlockV1';
+ window.sdCloudBlocks=[];
+ window.sdCloudBlocksReady=false;
+ let requestGeneration=0, loading=null;
+ const status=msg=>{if(byId('blockSyncStatus'))byId('blockSyncStatus').textContent=msg;};
+ function auth(){const token=window.sdUnifiedToken,cal=window.sdGoogleTarget?.();if(!token||!cal||!window.sdUnifiedValid?.())throw Error('Η σύνδεση Google έχει λήξει. Συνδέσου ξανά.');return {token,cal};}
+ async function request(url,method='GET',body){
+  const {token}=auth();
+  const r=await fetch(url,{method,headers:{Authorization:'Bearer '+token,...(body?{'Content-Type':'application/json'}:{})},body:body?JSON.stringify(body):undefined,cache:'no-store'});
+  if(!r.ok){const err=await r.json().catch(()=>({}));throw Error('Google HTTP '+r.status+' '+(err.error?.message||''));}
+  return r.status===204?null:await r.json();
+ }
+ const base=()=>{const {cal}=auth();return 'https://www.googleapis.com/calendar/v3/calendars/'+encodeURIComponent(cal)+'/events';};
+ const two=n=>String(n).padStart(2,'0');
+ const dateStr=d=>[d.getFullYear(),two(d.getMonth()+1),two(d.getDate())].join('-');
+ const nextDay=date=>{const d=new Date(date+'T12:00:00');d.setDate(d.getDate()+1);return dateStr(d);};
+ const firstWeekday=(date,week)=>{const d=new Date(date+'T12:00:00');d.setDate(d.getDate()+(Number(week)-d.getDay()+7)%7);return dateStr(d);};
+ const weekdayMap={1:'MO',2:'TU',3:'WE',4:'TH',5:'FR',6:'SA',0:'SU'};
+ function blockShape(b){return [b.type,b.date||'',b.from||'',b.week||'',b.until||'',b.all?'yes':'no',b.start||'',b.end||'',b.reason||''].join('|');}
+ function buildEvent(b,legacyId){
+  const day=b.type==='weekly'?firstWeekday(b.from,b.week):b.date;
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(day))throw Error('Επίλεξε έγκυρη ημερομηνία.');
+  const start=b.all?{date:day}:{dateTime:day+'T'+b.start+':00',timeZone:'Europe/Athens'};
+  const end=b.all?{date:nextDay(day)}:{dateTime:day+'T'+b.end+':00',timeZone:'Europe/Athens'};
+  const event={summary:'South Dental • Αποκλεισμός: '+b.reason,description:'Αποκλεισμός διαθεσιμότητας South Dental Calendar. Όχι ραντεβού ασθενούς.',start,end,transparency:'opaque',visibility:'private',
+   extendedProperties:{private:{sdBlockV1:'yes',sdBlockType:b.type,sdBlockReason:b.reason||'',sdBlockAll:b.all?'yes':'no',sdBlockDate:b.date||'',sdBlockFrom:b.from||'',sdBlockWeek:String(b.week||''),sdBlockUntil:b.until||'',sdBlockStart:b.start||'09:00',sdBlockEnd:b.end||'21:00',sdBlockLegacyId:legacyId?String(legacyId):''}}};
+  if(b.type==='weekly'){
+   if(b.until&&b.until<day)throw Error('Η επανάληψη λήγει πριν από την πρώτη εμφάνιση.');
+   const rule=['FREQ=WEEKLY','BYDAY='+weekdayMap[Number(b.week)]];
+   if(b.until){const last=Date.parse(b.until+'T12:00:00Z'),first=Date.parse(day+'T12:00:00Z');rule.push('COUNT='+(Math.floor((last-first)/(7*86400000))+1));}
+   event.recurrence=['RRULE:'+rule.join(';')];
+  }
+  return event;
+ }
+ function parseBlock(e){
+  const p=e.extendedProperties?.private||{};
+  if(p.sdBlockV1!=='yes')return null;
+  const all=p.sdBlockAll==='yes',type=p.sdBlockType==='weekly'?'weekly':'once';
+  return {source:'google',id:e.id,googleId:e.id,legacyId:p.sdBlockLegacyId||'',type,all,
+   reason:p.sdBlockReason||'Κλειστό',date:p.sdBlockDate||e.start?.date||e.start?.dateTime?.slice(0,10)||'',
+   week:p.sdBlockWeek||'',from:p.sdBlockFrom||'',until:p.sdBlockUntil||'',start:p.sdBlockStart||'09:00',end:p.sdBlockEnd||'21:00'};
+ }
+ function hasEquivalent(candidate,cloud){return cloud.some(b=>blockShape(b)===blockShape(candidate)||String(b.legacyId||'')===String(candidate.id));}
+ window.sdCloudBlocksOff=()=>{requestGeneration++;window.sdCloudBlocks=[];window.sdCloudBlocksReady=false;status('Συνδέσου με Google για συγχρονισμό αποκλεισμών.');};
+ window.sdLoadCloudBlocks=async()=>{
+  if(loading)return loading;
+  const generation=++requestGeneration;
+  window.sdCloudBlocksReady=false;status('Φόρτωση αποκλεισμών από Google Calendar…');
+  loading=(async()=>{
+   let next='',all=[],pages=0;
+   do{
+    const u=new URL(base());u.searchParams.set('privateExtendedProperty',LABEL+'=yes');u.searchParams.set('singleEvents','false');u.searchParams.set('maxResults','2500');u.searchParams.set('showDeleted','false');
+    if(next)u.searchParams.set('pageToken',next);
+    const data=await request(u);
+    all.push(...(data.items||[]));next=data.nextPageToken||'';
+    if(++pages>50)throw Error('Πάρα πολλές σελίδες αποκλεισμών.');
+   }while(next);
+   if(generation!==requestGeneration)return;
+   window.sdCloudBlocks=all.map(parseBlock).filter(Boolean);
+   window.sdCloudBlocksReady=true;
+   const local=readLegacyBlocks().filter(b=>!hasEquivalent(b,window.sdCloudBlocks));
+   status('✓ Google Calendar: '+window.sdCloudBlocks.length+' συγχρονισμένοι αποκλεισμοί.'+(local.length?' '+local.length+' παλιοί τοπικοί μόνο σε αυτή τη συσκευή.':''));
+   window.sdRender?.();
+  })().catch(e=>{if(generation===requestGeneration){window.sdCloudBlocksReady=false;status('ΠΡΟΣΟΧΗ: Απέτυχε η ανάγνωση αποκλεισμών Google: '+e.message+'. Μην καταχωρίσεις ραντεβού μέχρι να λυθεί.');window.sdRender?.();}throw e}).finally(()=>{loading=null});
+  return loading;
+ };
+ window.sdCreateCloudBlock=async(b,legacyId)=>{
+  if(!window.sdCloudBlocksReady)throw Error('Δεν έχει φορτωθεί ο κατάλογος αποκλεισμών Google.');
+  const event=buildEvent(b,legacyId);
+  const saved=await request(base(),'POST',event);
+  if(!saved?.id)throw Error('Δεν επιβεβαιώθηκε η αποθήκευση στη Google.');
+  if(legacyId!==undefined)writeLegacyBlocks(readLegacyBlocks().filter(x=>String(x.id)!==String(legacyId)));
+  await window.sdLoadCloudBlocks();
+  window.sdInvalidateGoogleGrid?.();
+  status('✓ Ο αποκλεισμός αποθηκεύτηκε στο κοινό Google Calendar.');
+  return saved;
+ };
+ window.sdDeleteCloudBlock=async b=>{
+  if(!b.googleId)throw Error('Λείπει η ταυτότητα του αποκλεισμού Google.');
+  await request(base()+'/'+encodeURIComponent(b.googleId),'DELETE');
+  await window.sdLoadCloudBlocks();window.sdInvalidateGoogleGrid?.();
+  status('✓ Ο αποκλεισμός αφαιρέθηκε από το Google Calendar.');
+ };
+ byId('migrateLocalBlocks').addEventListener('click',async()=>{
+  if(!window.sdCloudBlocksReady){alert('Περίμενε να ολοκληρωθεί ο συγχρονισμός.');return;}
+  const local=readLegacyBlocks().filter(b=>!hasEquivalent(b,window.sdCloudBlocks));
+  if(!local.length){status('Δεν υπάρχουν τοπικοί αποκλεισμοί για μεταφορά.');return;}
+  if(!confirm('Να μεταφερθούν '+local.length+' τοπικοί αποκλεισμοί στο κοινό Google Calendar; Θα είναι ορατοί και στο ASUS και στο Samsung. Δεν θα δημιουργηθούν ραντεβού.'))return;
+  const btn=byId('migrateLocalBlocks');btn.disabled=true;let done=0;
+  try{
+   for(const b of local){
+    // Re-check the cloud to avoid duplicates after a partial earlier transfer.
+    if(!hasEquivalent(b,window.sdCloudBlocks))await window.sdCreateCloudBlock(b,b.id);
+    else{writeLegacyBlocks(readLegacyBlocks().filter(x=>String(x.id)!==String(b.id)));}
+    done++;status('Μεταφέρθηκαν '+done+' από '+local.length+' αποκλεισμοί…');
+   }
+   await window.sdLoadCloudBlocks();window.sdInvalidateGoogleGrid?.();
+   status('✓ Μεταφέρθηκαν '+done+' τοπικοί αποκλεισμοί στο Google Calendar. Έλεγξε τους και στις δύο συσκευές.');
+  }catch(e){status('Η μεταφορά σταμάτησε μετά από '+done+' επιτυχείς αποκλεισμούς: '+e.message+' — έλεγξε το Google Calendar πριν την επανάληψη.');}
+  finally{btn.disabled=false;window.sdRender?.()}
+ });
+ byId('blockCloudRefresh').onclick=async()=>{try{await window.sdLoadCloudBlocks();window.sdInvalidateGoogleGrid?.();}catch(e){alert('Αποτυχία συγχρονισμού: '+e.message)}};
+ // When returning to the app from another device, pull new cloud blocks.
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&window.sdBlocksConnected?.())window.sdLoadCloudBlocks().then(()=>window.sdInvalidateGoogleGrid?.()).catch(()=>{})});
+ window.addEventListener('focus',()=>{if(window.sdBlocksConnected?.())window.sdLoadCloudBlocks().then(()=>window.sdInvalidateGoogleGrid?.()).catch(()=>{})});
 })();
 </script><script>
 (()=>{
@@ -639,11 +840,27 @@ const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//South Dental//Demo Backu
 (()=>{
  const $=id=>document.getElementById(id);let ready=false;
  const message=x=>$('printStatus').textContent=x;
+ // A completely separate body-level print root avoids printing the onscreen calendar.
+ let printOnlyRoot=document.getElementById('sdPrintOnly');
+ if(!printOnlyRoot){printOnlyRoot=document.createElement('div');printOnlyRoot.id='sdPrintOnly';document.body.appendChild(printOnlyRoot)}
+ const syncPrintOnly=()=>{
+   printOnlyRoot.replaceChildren();
+   if(!ready||$('printSheet').hidden){
+     const p=document.createElement('p');p.className='print-not-ready';
+     p.textContent='Δεν έχει φορτωθεί ημερήσιο πρόγραμμα για εκτύπωση. Επίλεξε ημερομηνία και πάτησε «Προβολή προγράμματος ημέρας».';
+     printOnlyRoot.appendChild(p);return;
+   }
+   const report=$('printSheet').cloneNode(true);report.id='sdPrintDaily';
+   report.hidden=false;
+   printOnlyRoot.appendChild(report);
+ };
+ window.addEventListener('beforeprint',syncPrintOnly);
+
  const own=e=>e.extendedProperties?.private?.southDentalDemo==='v20';
  const pad=x=>String(x).padStart(2,'0');
  const today=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
  $('printDate').value=today();
- $('printDate').addEventListener('input',()=>{ready=false;$('printGo').hidden=true;$('printSheet').hidden=true;message('Φόρτωσε το πρόγραμμα για τη νέα ημερομηνία.')});
+ $('printDate').addEventListener('input',()=>{ready=false;$('printGo').hidden=true;$('printSheet').hidden=true;printOnlyRoot.replaceChildren();message('Φόρτωσε το πρόγραμμα για τη νέα ημερομηνία.')});
  $('printLoad').onclick=async()=>{
   const date=$('printDate').value,token=window.sdUnifiedToken,cal=window.sdGoogleTarget?.();
   if(!token||!cal){message('Συνδέσου πρώτα με Google στο ημερολόγιο South Dental Calendar.');return}
@@ -661,7 +878,7 @@ const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//South Dental//Demo Backu
    $('printSheet').hidden=false;ready=true;$('printGo').hidden=false;message('Το πρόγραμμα φορτώθηκε ('+events.length+' δοκιμαστικά ραντεβού). Πάτησε Εκτύπωση σε Α4. Παλαιότερα ραντεβού ενδέχεται να μην έχουν αποθηκευμένο τηλέφωνο.');
   }catch(err){message('Αποτυχία φόρτωσης: '+err.message)}finally{$('printLoad').disabled=false}
  };
- $('printGo').onclick=()=>{if(!ready||$('printSheet').hidden)return;window.print()};
+ $('printGo').onclick=()=>{if(!ready||$('printSheet').hidden)return;syncPrintOnly();window.print()};
 })();
 </script><script>
 (()=>{

@@ -241,7 +241,25 @@ body.sd-sms-phone .time-busy.own-appointment .busy-title,body.sd-sms-phone .time
 #writeForm .quick-move-bar{margin-top:8px;gap:8px}
 #writeForm .quick-move-bar button{min-height:40px}
 @media (max-width:720px){#writeForm #writeSave{min-height:47px;font-size:15px}}
-</style></head><body data-mobile-more="availability" data-mobile-tab="calendar"><header><h1>🦷 South Dental Calendar</h1><div>Δοκιμαστική έκδοση • v38.21</div></header><main><div class="panel warning" id="trialBanner"><span class="full-warning"><strong>Δοκιμαστική έκδοση.</strong> Μην καταχωρείτε πραγματικά στοιχεία ασθενών.</span><span class="mobile-warning"><strong>Δοκιμαστική έκδοση:</strong> όχι πραγματικά στοιχεία ασθενών.</span></div><nav aria-label="Επιλογές εργαλείων" id="mobileMoreNav"><button data-more="availability" type="button">Άδεια</button><button data-more="google" type="button">Google</button><button data-more="print" type="button">Εκτύπωση</button><button data-more="backup" type="button">Backup</button></nav><section class="panel" id="googlePanel"><h2>Σύνδεση Google</h2><button id="googleConnect" type="button">Σύνδεση Google — Ημερολόγιο &amp; Επαφές</button><button hidden="" id="googleDisconnect" style="background:#687786" type="button">Αποσύνδεση Google</button><p class="muted" id="googleStatus" role="status">Δεν έχει πραγματοποιηθεί σύνδεση Google.</p><div id="googleCalendars"></div></section><section class="panel" id="calendarPanel"><h2 class="calendar-title">Πρόγραμμα ραντεβού</h2><button class="mobile-google-jump" id="mobileGoogleJump" type="button">Google: σύνδεση / ρυθμίσεις</button><div class="nav"><button aria-label="Προηγούμενη ημέρα" id="prev">‹</button><strong id="dayLabel"></strong><button aria-label="Επόμενη ημέρα" id="next">›</button></div><label for="view">Προβολή</label><select id="view"><option value="day">Ημέρα</option><option value="week">Εβδομάδα</option></select><p class="muted" id="googleGridStatus">Συνδέσου με Google για να εμφανιστούν οι δεσμευμένες ώρες.</p>
+/* v38.23: keep long explanations accessible without crowding the screen. */
+.sd-visually-hidden{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+#notesVaultStatus[hidden]{display:none!important}
+
+/* v38.24: keep local-notes UI on computers only; Samsung Android and tablets
+   must never show the password/backup/restore/textarea controls. */
+html.sd-mobile-no-notes #notesVault,
+html.sd-mobile-no-notes #writeNotesLabel,
+html.sd-mobile-no-notes #writeNotes,
+html.sd-mobile-no-notes #writeNotesLocalHint,
+html.sd-mobile-no-notes #backupNotesArea{display:none!important}
+</style><script>/* v38.24: phone/tablet-only concealment (also works in Desktop site mode). */
+(function(){
+  var ua=navigator.userAgent||'';
+  var mobile=/(Android|iPhone|iPad|iPod)/i.test(ua) ||
+    !!(navigator.userAgentData && navigator.userAgentData.mobile);
+  if(mobile)document.documentElement.classList.add('sd-mobile-no-notes');
+})();
+</script></head><body data-mobile-more="availability" data-mobile-tab="calendar"><header><h1>🦷 South Dental Calendar</h1><div>Δοκιμαστική έκδοση • v38.24</div></header><main><div class="panel warning" id="trialBanner"><span class="full-warning"><strong>Δοκιμαστική έκδοση.</strong> Μην καταχωρείτε πραγματικά στοιχεία ασθενών.</span><span class="mobile-warning"><strong>Δοκιμαστική έκδοση:</strong> όχι πραγματικά στοιχεία ασθενών.</span></div><nav aria-label="Επιλογές εργαλείων" id="mobileMoreNav"><button data-more="availability" type="button">Άδεια</button><button data-more="google" type="button">Google</button><button data-more="print" type="button">Εκτύπωση</button><button data-more="backup" type="button">Backup</button></nav><section class="panel" id="googlePanel"><h2>Σύνδεση Google</h2><button id="googleConnect" type="button">Σύνδεση Google — Ημερολόγιο &amp; Επαφές</button><button hidden="" id="googleDisconnect" style="background:#687786" type="button">Αποσύνδεση Google</button><p class="muted" id="googleStatus" role="status">Δεν έχει πραγματοποιηθεί σύνδεση Google.</p><div id="googleCalendars"></div></section><section class="panel" id="calendarPanel"><h2 class="calendar-title">Πρόγραμμα ραντεβού</h2><button class="mobile-google-jump" id="mobileGoogleJump" type="button">Google: σύνδεση / ρυθμίσεις</button><div class="nav"><button aria-label="Προηγούμενη ημέρα" id="prev">‹</button><strong id="dayLabel"></strong><button aria-label="Επόμενη ημέρα" id="next">›</button></div><label for="view">Προβολή</label><select id="view"><option value="day">Ημέρα</option><option value="week">Εβδομάδα</option></select><p class="muted" id="googleGridStatus">Συνδέσου με Google για να εμφανιστούν οι δεσμευμένες ώρες.</p>
 <div class="grid-calendar-tools">
 <label for="calendarSearch">Αναζήτηση ραντεβού με επώνυμο ή όνομα</label>
 <input aria-controls="calendarSearchResults" autocomplete="off" id="calendarSearch" placeholder="π.χ. TEST ή ΠΑΠΑΔΟ" type="search"/>
@@ -275,7 +293,7 @@ body.sd-sms-phone .time-busy.own-appointment .busy-title,body.sd-sms-phone .time
  <label for="notesVaultImport">Επαναφορά κρυπτογραφημένων σημειώσεων (προαιρετικά)</label>
  <input id="notesVaultImport" type="file" accept=".json,application/json"/>
  <button id="notesRestore" type="button">Επαναφορά από αρχείο</button>
- <small>Ο κωδικός δεν αποθηκεύεται ούτε συγχρονίζεται. Αν τον χάσεις, δεν ανακτώνται οι σημειώσεις. Οι παλιές σημειώσεις μεταφέρονται κρυπτογραφημένες μετά το πρώτο ξεκλείδωμα. Φύλαξε αντίγραφο με ασφάλεια. Δεν αποτελεί ακόμη έγκριση για στοιχεία ασθενών.</small>
+ <small class="sd-visually-hidden">Ο κωδικός δεν αποθηκεύεται ούτε συγχρονίζεται. Αν τον χάσεις, δεν ανακτώνται οι σημειώσεις. Οι παλιές σημειώσεις μεταφέρονται κρυπτογραφημένες μετά το πρώτο ξεκλείδωμα. Φύλαξε αντίγραφο με ασφάλεια. Δεν αποτελεί ακόμη έγκριση για στοιχεία ασθενών.</small>
 </div><label for="writeNotes" id="writeNotesLabel">Σημειώσεις (μόνο εδώ)</label><textarea autocomplete="off" id="writeNotes" maxlength="500" placeholder="" rows="3"></textarea>
 
 
@@ -303,7 +321,7 @@ body.sd-sms-phone .time-busy.own-appointment .busy-title,body.sd-sms-phone .time
 <p class="warning" id="localBlocksHint" hidden>Υπάρχουν παλιοί αποκλεισμοί μόνο σε αυτή τη συσκευή. Για να φανούν και αλλού, μετέφερέ τους στο Google Calendar με το κουμπί παρακάτω. <strong>Μη διαγράψεις δεδομένα του Chrome πριν γίνει η μεταφορά.</strong></p>
 <button type="button" id="migrateLocalBlocks" hidden>Μεταφορά τοπικών αποκλεισμών στο Google Calendar</button>
 
-<div id="blockList"></div></div></section><section class="panel" id="backupPanel"><h2>Αντίγραφο ημερολογίου</h2><button id="backupCalendar" type="button">Λήψη ημερολογίου (.ics)</button><p class="muted" id="backupStatus" role="status"></p><p class="muted" style="font-size:12px">Το .ics επαναφέρει βασικά συμβάντα, όχι τα εσωτερικά πεδία επεξεργασίας/τηλεφώνων, τις επαφές ή τις τοπικές σημειώσεις. Μη χρησιμοποιηθεί ως μοναδικό αντίγραφο πραγματικού ιατρείου.</p></section></main><nav aria-label="Πλοήγηση South Dental" id="mobileTabs"><button aria-label="Πρόγραμμα" data-tab="calendar" type="button"><span class="nav-emoji">📅</span><span>Πρόγραμμα</span></button><button aria-label="Νέο ραντεβού" data-tab="new" type="button"><span class="nav-emoji">＋</span><span>Νέο</span></button><button aria-label="Υπενθυμίσεις SMS" data-tab="sms" type="button"><span class="nav-emoji">✉</span><span>SMS</span></button><button aria-label="Περισσότερα" data-tab="more" type="button"><span class="nav-emoji">☰</span><span>Περισσότερα</span></button></nav><script>const $=id=>document.getElementById(id),key='south-dental-demo-v1',colors={clean:'#b9c1c8',surgery:'#df4949',restorative:'#3678d4',endo:'#e4c343'},names={clean:'Καθαρισμός / Έλεγχος',surgery:'Εξαγωγή / Χειρουργικό',restorative:'Σφράγισμα / Προσθετική',endo:'Ενδοδοντία'};let selected=new Date(),editingId=null;const blockKey="south-dental-demo-blocks-v1";
+<div id="blockList"></div></div></section><section class="panel" id="backupPanel"><h2>Αντίγραφο ημερολογίου</h2><button id="backupCalendar" type="button">Λήψη ημερολογίου (.ics)</button><p class="muted" id="backupStatus" role="status"></p><p class="muted sd-visually-hidden" style="font-size:12px">Το .ics επαναφέρει βασικά συμβάντα, όχι τα εσωτερικά πεδία επεξεργασίας/τηλεφώνων, τις επαφές ή τις τοπικές σημειώσεις. Μη χρησιμοποιηθεί ως μοναδικό αντίγραφο πραγματικού ιατρείου.</p></section></main><nav aria-label="Πλοήγηση South Dental" id="mobileTabs"><button aria-label="Πρόγραμμα" data-tab="calendar" type="button"><span class="nav-emoji">📅</span><span>Πρόγραμμα</span></button><button aria-label="Νέο ραντεβού" data-tab="new" type="button"><span class="nav-emoji">＋</span><span>Νέο</span></button><button aria-label="Υπενθυμίσεις SMS" data-tab="sms" type="button"><span class="nav-emoji">✉</span><span>SMS</span></button><button aria-label="Περισσότερα" data-tab="more" type="button"><span class="nav-emoji">☰</span><span>Περισσότερα</span></button></nav><script>const $=id=>document.getElementById(id),key='south-dental-demo-v1',colors={clean:'#b9c1c8',surgery:'#df4949',restorative:'#3678d4',endo:'#e4c343'},names={clean:'Καθαρισμός / Έλεγχος',surgery:'Εξαγωγή / Χειρουργικό',restorative:'Σφράγισμα / Προσθετική',endo:'Ενδοδοντία'};let selected=new Date(),editingId=null;const blockKey="south-dental-demo-blocks-v1";
 function readLegacyBlocks(){try{const a=JSON.parse(localStorage.getItem(blockKey)||"[]");return Array.isArray(a)?a:[]}catch{return []}}
 function writeLegacyBlocks(x){localStorage.setItem(blockKey,JSON.stringify(x))}
 // Calendar API blocks are authoritative once signed in; local pre-v38.16 entries are
@@ -706,7 +724,7 @@ async function deriveVaultKey(password,salt,rounds){const raw=await crypto.subtl
 async function encryptVault(notes,key,salt,rounds=NOTES_ITERATIONS){const iv=rand(12);const payload=JSON.stringify({marker:'South Dental local notes v1',notes});const encrypted=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,utf8.encode(payload));return {version:1,rounds,salt:b64(salt),iv:b64(iv),ciphertext:b64(new Uint8Array(encrypted))}}
 async function decryptVault(vault,key){let raw;try{raw=await crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(vault.iv)},key,unb64(vault.ciphertext))}catch{throw Error('Λάθος κωδικός ή κατεστραμμένο αντίγραφο σημειώσεων.')}const data=JSON.parse(decoder.decode(raw));if(data.marker!=='South Dental local notes v1'||typeof data.notes!=='object'||!data.notes||Array.isArray(data.notes))throw Error('Το αρχείο δεν περιέχει έγκυρες σημειώσεις.');return Object.fromEntries(Object.entries(data.notes).filter(([id,val])=>id.length<256&&typeof val==='string'&&val.length<=500))}
 function legacyNotes(){try{const o=JSON.parse(localStorage.getItem(notesKey)||'{}');return o&&typeof o==='object'&&!Array.isArray(o)?Object.fromEntries(Object.entries(o).filter(([id,val])=>typeof val==='string'&&id.length<256).map(([id,val])=>[id,val.slice(0,500)])):{} }catch{return {}}}
-function vaultState(message){const s=$('notesVaultStatus');s.textContent=message||((vaultKey)?'✓ Οι σημειώσεις είναι ξεκλείδωτες σε αυτή τη συνεδρία.':(localStorage.getItem(notesKey)?'ΠΡΟΣΟΧΗ: υπάρχουν παλιές σημειώσεις χωρίς κρυπτογράφηση· ξεκλείδωσέ τες για μεταφορά.':'Οι σημειώσεις είναι κλειδωμένες.'));$('writeNotes').disabled=!vaultKey;$('writeNotes').placeholder=vaultKey?'':'Ξεκλείδωσε πρώτα τις σημειώσεις';$('notesUnlock').hidden=!!vaultKey;$('notesLock').hidden=!vaultKey;$('notesBackup').disabled=!vaultKey;}
+function vaultState(message){const s=$('notesVaultStatus');const pending=!vaultKey&&Object.keys(legacyNotes()).length>0;const display=message===undefined?(pending?'Παλιές σημειώσεις: ξεκλείδωσε για ασφαλή μεταφορά.':''):String(message||'');s.textContent=display;s.hidden=!display;$('writeNotes').disabled=!vaultKey;$('writeNotes').placeholder=vaultKey?'':'Ξεκλείδωσε πρώτα τις σημειώσεις';$('notesUnlock').hidden=!!vaultKey;$('notesLock').hidden=!vaultKey;$('notesBackup').disabled=!vaultKey;}
 function readNotes(){return vaultKey?notesCache:{}}
 window.sdVaultUnlocked=()=>!!vaultKey;
 async function saveNote(id,value){if(!vaultKey)return;const next={...notesCache};if(String(value).trim())next[id]=String(value).trim().slice(0,500);else delete next[id];const prior=safeVaultParse(localStorage.getItem(vaultStorageKey));const saved=await encryptVault(next,vaultKey,unb64(prior.salt),prior.rounds);localStorage.setItem(vaultStorageKey,JSON.stringify(saved));notesCache=next;}
@@ -725,7 +743,7 @@ $('notesUnlock').addEventListener('click',async()=>{
   // Migrate old plaintext ONLY after encryption has been saved successfully.
   const old=legacyNotes();if(Object.keys(old).length){notes={...old,...notes};vault=await encryptVault(notes,key,unb64(vault.salt),vault.rounds);localStorage.setItem(vaultStorageKey,JSON.stringify(vault));localStorage.removeItem(notesKey);}
   vaultKey=key;notesCache=notes;$('notesVaultPass').value='';$('writeNotes').value=readNotes()[$('writeId').value]||'';
-  vaultState('✓ Κρυπτογραφημένες σημειώσεις ενεργές. Ο κωδικός παραμένει μόνο στη μνήμη μέχρι να κλειδώσεις ή να κλείσεις τη σελίδα.');
+  vaultState('✓ Οι σημειώσεις ξεκλειδώθηκαν.');
  }catch(err){vaultKey=null;notesCache=Object.create(null);vaultState('Αδυναμία ξεκλειδώματος: '+err.message)}finally{$('notesUnlock').disabled=false;}
 });
 window.sdLockLocalNotes=()=>{vaultKey=null;notesCache=Object.create(null);$('notesVaultPass').value='';$('writeNotes').value='';vaultState('Οι σημειώσεις κλειδώθηκαν.');};
@@ -768,6 +786,10 @@ function readEditingFields(){return {
  phone:$('contactPhone').value.replace(/[\s()-]/g,''),home:$('contactHome').value.replace(/[\s()-]/g,'')
 };}
 function sameEditingFields(a,b){return !!a&&!!b&&Object.keys(a).every(k=>a[k]===b[k]);}
+// Editing an appointment's date/time/procedure is independent of Google Contacts.
+// Compare the contact fields with the values loaded when THIS appointment was opened,
+// not with the current Google Contacts entry (which may have changed elsewhere).
+function sameEditingContact(a,b){return !!a&&!!b&&['first','last','phone','home'].every(k=>a[k]===b[k]);}
 function reset(){
  editBaseline=null;
  const form=$('writeForm');form.classList.remove('is-moving');form.reset();
@@ -916,7 +938,11 @@ $('writeForm').onsubmit=async ev=>{
  if(a<510||b>1260||b<=a||a%15||b%15){status('Επίλεξε διάστημα 08:30–21:00, ανά 15 λεπτά.');return;}
  const startISO=date+'T'+start+':00',endISO=date+'T'+end+':00';
  const contactData={first,last,mobile:phone,home};
- const localNoteOnly=!!(id&&editBaseline?.id===id&&sameEditingFields(editBaseline.fields,readEditingFields()));
+ const activeFields=readEditingFields();
+ const localNoteOnly=!!(id&&editBaseline?.id===id&&sameEditingFields(editBaseline.fields,activeFields));
+ // A previously booked appointment may contain an old phone number. Simply moving
+ // that appointment must never trigger contact matching or overwrite Google Contacts.
+ const contactUnchanged=!!(id&&editBaseline?.id===id&&sameEditingContact(editBaseline.fields,activeFields));
  bookingBusy=true;
  $('writeSave').disabled=true;
  let contactResult=null;
@@ -941,10 +967,17 @@ $('writeForm').onsubmit=async ev=>{
   const conflict=entries.some(e=>e.id!==id&&e.status!=='cancelled'&&e.transparency!=='transparent'&&(e.start?.date||new Date(e.start.dateTime)<new Date(endISO))&&(e.end?.date||new Date(e.end.dateTime)>new Date(startISO)));
   if(conflict)throw Error('Η ώρα είναι ήδη δεσμευμένη στο Google Calendar.');
   let old=null;if(id){old=await api('/'+encodeURIComponent(id));if(!own(old)||old.extendedProperties?.private?.southDentalCancelled==='yes')throw Error('Δεν επιτρέπεται η αλλαγή ακυρωμένου ή ξένου συμβάντος.');}
-  if(typeof window.sdEnsureDemoContact!=='function')throw Error('Δεν φορτώθηκε η σύνδεση Google Contacts. Δεν έγινε αποθήκευση.');
-  status('Έλεγχος αν υπάρχει ήδη επαφή στο Google Contacts…');
-  contactResult=await window.sdEnsureDemoContact(contactData,window.sdUnifiedToken);
-  status(contactResult.state==='created'?'Νέα δοκιμαστική επαφή δημιουργήθηκε. Αποθήκευση ραντεβού…':'Η επαφή ελέγχθηκε. Αποθήκευση ραντεβού…');
+  if(contactUnchanged){
+   // No name or phone edits: keep the booking's identity and stored details exactly
+   // as they are; no Google People API call is needed.
+   contactResult={state:'unchanged'};
+   status('Αποθήκευση αλλαγών στο ίδιο ραντεβού Google Calendar…');
+  }else{
+   if(typeof window.sdEnsureDemoContact!=='function')throw Error('Δεν φορτώθηκε η σύνδεση Google Contacts. Δεν έγινε αποθήκευση.');
+   status('Έλεγχος αν υπάρχει ήδη επαφή στο Google Contacts…');
+   contactResult=await window.sdEnsureDemoContact(contactData,window.sdUnifiedToken);
+   status(contactResult.state==='created'?'Νέα δοκιμαστική επαφή δημιουργήθηκε. Αποθήκευση ραντεβού…':'Η επαφή ελέγχθηκε. Αποθήκευση ραντεβού…');
+  }
   const details={summary:name,visibility:'private',start:{dateTime:startISO,timeZone:'Europe/Athens'},end:{dateTime:endISO,timeZone:'Europe/Athens'},extendedProperties:{private:{...(id?old?.extendedProperties?.private:{}),southDentalDemo:'v20',sdFirstDemo:first,sdLastDemo:last,sdProcedureDemo:procedure,sdMobileDemo:phone,sdHomeDemo:home}}};
   const body=id?details:{...details,description:'Δοκιμαστική καταχώριση South Dental Calendar — όχι πραγματικό ραντεβού'};
   const saved=await api(id?'/'+encodeURIComponent(id):'',id?'PATCH':'POST',body);
@@ -954,7 +987,7 @@ $('writeForm').onsubmit=async ev=>{
     try{await saveNote(saved.id,$('writeNotes').value);}catch(err){notesWarning=' ΠΡΟΣΟΧΗ: οι τοπικές σημειώσεις ΔΕΝ αποθηκεύτηκαν ('+err.message+').';}
   }
   reset();selectedEvent=null;$('gridAppointmentActions').hidden=true;
-  const contactMessage=contactResult.state==='created'?'Δημιουργήθηκε και η νέα επαφή Google.':contactResult.state==='updated'?'Η υπάρχουσα επαφή Google ενημερώθηκε.':contactResult.state==='exists'||contactResult.state==='exists-selected'?'Η επαφή υπάρχει ήδη.':'Δεν δημιουργήθηκε επαφή επειδή δεν δόθηκε τηλέφωνο.';
+  const contactMessage=contactResult.state==='created'?'Δημιουργήθηκε και η νέα επαφή Google.':contactResult.state==='updated'?'Η υπάρχουσα επαφή Google ενημερώθηκε.':contactResult.state==='exists'||contactResult.state==='exists-selected'?'Η επαφή υπάρχει ήδη.':contactResult.state==='unchanged'?'Τα στοιχεία επικοινωνίας παρέμειναν αμετάβλητα.':'Δεν δημιουργήθηκε επαφή επειδή δεν δόθηκε τηλέφωνο.';
   status('✓ '+(id?'Οι αλλαγές αποθηκεύτηκαν στο ίδιο ραντεβού.':'Το ραντεβού αποθηκεύτηκε.')+' '+contactMessage+' Έτοιμο για νέα καταχώριση.'+notesWarning);
   window.sdRefreshGoogle?.();await load();
   // After successful new booking OR edit, return to the top of the application.

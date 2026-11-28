@@ -246,7 +246,7 @@ body.sd-sms-phone .time-busy.own-appointment .busy-title,body.sd-sms-phone .time
 #notesVaultStatus[hidden],#notesPinSetup[hidden]{display:none!important}
 #notesPinSetup{border-top:1px solid #aebac7;padding-top:10px;margin-top:8px}
 #notesPinSetup button{margin-top:8px}
-#notesVaultPass,#notesPinNew,#notesPinConfirm{font-variant-numeric:tabular-nums}
+#notesVaultPass,#notesPinNew,#notesPinConfirm,#notesRestorePass{font-variant-numeric:tabular-nums}
 
 /* v38.24: keep local-notes UI on computers only; Samsung Android and tablets
    must never show the password/backup/restore/textarea controls. */
@@ -272,7 +272,7 @@ html.sd-mobile-no-notes #backupNotesArea{display:none!important}
       (window.matchMedia('(pointer:coarse)').matches || window.matchMedia('(hover:none)').matches));
   if(mobile)document.documentElement.classList.add('sd-mobile-no-notes');
 })();
-</script></head><body data-mobile-more="availability" data-mobile-tab="calendar"><header><h1>🦷 South Dental Calendar</h1><div>Δοκιμαστική έκδοση • v38.28</div></header><main><div class="panel warning" id="trialBanner"><span class="full-warning"><strong>Δοκιμαστική έκδοση.</strong> Μην καταχωρείτε πραγματικά στοιχεία ασθενών.</span><span class="mobile-warning"><strong>Δοκιμαστική έκδοση:</strong> όχι πραγματικά στοιχεία ασθενών.</span></div><nav aria-label="Επιλογές εργαλείων" id="mobileMoreNav"><button data-more="availability" type="button">Άδεια</button><button data-more="google" type="button">Google</button><button data-more="print" type="button">Εκτύπωση</button><button data-more="backup" type="button">Backup</button></nav><section class="panel" id="googlePanel"><h2>Σύνδεση Google</h2><button id="googleConnect" type="button">Σύνδεση Google — Ημερολόγιο &amp; Επαφές</button><button hidden="" id="googleDisconnect" style="background:#687786" type="button">Αποσύνδεση Google</button><p class="muted" id="googleStatus" role="status">Δεν έχει πραγματοποιηθεί σύνδεση Google.</p><div id="googleCalendars"></div></section><section class="panel" id="calendarPanel"><h2 class="calendar-title">Πρόγραμμα ραντεβού</h2><button class="mobile-google-jump" id="mobileGoogleJump" type="button">Google: σύνδεση / ρυθμίσεις</button><div class="nav"><button aria-label="Προηγούμενη ημέρα" id="prev">‹</button><strong id="dayLabel"></strong><button aria-label="Επόμενη ημέρα" id="next">›</button></div><label for="view">Προβολή</label><select id="view"><option value="day">Ημέρα</option><option value="week">Εβδομάδα</option></select><p class="muted" id="googleGridStatus">Συνδέσου με Google για να εμφανιστούν οι δεσμευμένες ώρες.</p>
+</script></head><body data-mobile-more="availability" data-mobile-tab="calendar"><header><h1>🦷 South Dental Calendar</h1><div>Δοκιμαστική έκδοση • v38.29</div></header><main><div class="panel warning" id="trialBanner"><span class="full-warning"><strong>Δοκιμαστική έκδοση.</strong> Μην καταχωρείτε πραγματικά στοιχεία ασθενών.</span><span class="mobile-warning"><strong>Δοκιμαστική έκδοση:</strong> όχι πραγματικά στοιχεία ασθενών.</span></div><nav aria-label="Επιλογές εργαλείων" id="mobileMoreNav"><button data-more="availability" type="button">Άδεια</button><button data-more="google" type="button">Google</button><button data-more="print" type="button">Εκτύπωση</button><button data-more="backup" type="button">Backup</button></nav><section class="panel" id="googlePanel"><h2>Σύνδεση Google</h2><button id="googleConnect" type="button">Σύνδεση Google — Ημερολόγιο &amp; Επαφές</button><button hidden="" id="googleDisconnect" style="background:#687786" type="button">Αποσύνδεση Google</button><p class="muted" id="googleStatus" role="status">Δεν έχει πραγματοποιηθεί σύνδεση Google.</p><div id="googleCalendars"></div></section><section class="panel" id="calendarPanel"><h2 class="calendar-title">Πρόγραμμα ραντεβού</h2><button class="mobile-google-jump" id="mobileGoogleJump" type="button">Google: σύνδεση / ρυθμίσεις</button><div class="nav"><button aria-label="Προηγούμενη ημέρα" id="prev">‹</button><strong id="dayLabel"></strong><button aria-label="Επόμενη ημέρα" id="next">›</button></div><label for="view">Προβολή</label><select id="view"><option value="day">Ημέρα</option><option value="week">Εβδομάδα</option></select><p class="muted" id="googleGridStatus">Συνδέσου με Google για να εμφανιστούν οι δεσμευμένες ώρες.</p>
 <div class="grid-calendar-tools">
 <label for="calendarSearch">Αναζήτηση ραντεβού με επώνυμο ή όνομα</label>
 <input aria-controls="calendarSearchResults" autocomplete="off" id="calendarSearch" placeholder="π.χ. TEST ή ΠΑΠΑΔΟ" type="search"/>
@@ -311,7 +311,9 @@ html.sd-mobile-no-notes #backupNotesArea{display:none!important}
  <small>Το 4ψήφιο PIN είναι πρακτικό αλλά ασθενές σε περίπτωση κλοπής δεδομένων. Μόνο για δοκιμές· για πραγματικές σημειώσεις χρειάζεται ισχυρότερη προστασία.</small>
  <label for="notesVaultImport">Επαναφορά κρυπτογραφημένων σημειώσεων (προαιρετικά)</label>
  <input id="notesVaultImport" type="file" accept=".json,application/json"/>
- <button id="notesRestore" type="button">Επαναφορά από αρχείο</button>
+ <label for="notesRestorePass">Κωδικός αρχείου αντιγράφου (όχι το PIN ξεκλειδώματος)</label>
+ <input id="notesRestorePass" type="password" autocomplete="off" spellcheck="false" maxlength="200" placeholder="Ισχυρός κωδικός αντιγράφου"/>
+ <div class="sd-vault-actions"><button id="notesVerify" type="button" class="sd-secondary">Έλεγχος αντιγράφου</button><button id="notesRestore" type="button">Επαναφορά από αρχείο</button></div>
  <small class="sd-visually-hidden">Ο κωδικός δεν αποθηκεύεται ούτε συγχρονίζεται. Αν τον χάσεις, δεν ανακτώνται οι σημειώσεις. Οι παλιές σημειώσεις μεταφέρονται κρυπτογραφημένες μετά το πρώτο ξεκλείδωμα. Φύλαξε αντίγραφο με ασφάλεια. Δεν αποτελεί ακόμη έγκριση για στοιχεία ασθενών.</small>
 </div><label for="writeNotes" id="writeNotesLabel">Σημειώσεις (μόνο εδώ)</label><textarea autocomplete="off" id="writeNotes" maxlength="500" placeholder="" rows="3"></textarea>
 
@@ -828,30 +830,65 @@ $('notesBackup').addEventListener('click',async()=>{
  downloadVaultData(exportData,'south-dental-encrypted-notes-'+new Date().toISOString().slice(0,10)+'.json');
  vaultState('✓ Κατέβηκε το κρυπτογραφημένο αντίγραφο σημειώσεων.');
 });
-$('notesRestore').addEventListener('click',async()=>{
- const file=$('notesVaultImport').files?.[0],pass=$('notesVaultPass').value;
- if(!file){vaultState('Επίλεξε πρώτα αρχείο σημειώσεων.');return;}
- if(file.size>2_000_000){vaultState('Το αρχείο είναι υπερβολικά μεγάλο.');return;}
- // The old backups use the original strong passphrase; new protected backups do too.
- // A legacy PIN-only export, if one exists, may be restored with its exact PIN.
- const inputIsPin=isFourPin(pass);
- if(!inputIsPin&&pass.length<12){vaultState('Γράψε τον κωδικό του αντιγράφου (τουλάχιστον 12 χαρακτήρες).');return;}
+// Verify a strong-passphrase backup WITHOUT modifying the current local vault.
+// This also accepts a historical, explicitly PIN-marked file if the user has one.
+async function readVerifiedNotesBackup(){
+ const file=$('notesVaultImport').files?.[0],pass=$('notesRestorePass').value;
+ if(!file)throw Error('Επίλεξε πρώτα αρχείο .json σημειώσεων.');
+ if(!file.size||file.size>2_000_000)throw Error('Το αρχείο έχει μη αποδεκτό μέγεθος.');
+ const vault=safeVaultParse(await file.text());
+ if(vault.pinMode===true?!isFourPin(pass):pass.length<12){
+  throw Error(vault.pinMode===true?'Αυτό το παλιό αρχείο χρειάζεται το τετραψήφιο PIN του.':'Χρειάζεται ο ισχυρός κωδικός του αρχείου (12+ χαρακτήρες), όχι το PIN.');
+ }
+ const key=await deriveVaultKey(pass,unb64(vault.salt),vault.rounds);
+ const notes=await decryptVault(vault,key);
+ return {notes,vault};
+}
+$('notesVerify').addEventListener('click',async()=>{
+ const button=$('notesVerify');button.disabled=true;
  try{
-  const vault=safeVaultParse(await file.text());
-  if(vault.pinMode===true?!isFourPin(pass):pass.length<12)throw Error('Ο κωδικός δεν έχει τη σωστή μορφή για αυτό το αρχείο.');
-  const key=await deriveVaultKey(pass,unb64(vault.salt),vault.rounds);const notes=await decryptVault(vault,key);
-  if(!confirm('ΠΡΟΣΟΧΗ: η επαναφορά θα αντικαταστήσει όλες τις τοπικές σημειώσεις αυτής της συσκευής. Να συνεχίσει;'))return;
+  const {notes}=await readVerifiedNotesBackup();
+  vaultState('✓ Το αντίγραφο επαληθεύτηκε: '+Object.keys(notes).length+' σημειώσεις. Δεν αντικαταστάθηκε κανένα δεδομένο.');
+ }catch(err){vaultState('Ο έλεγχος απέτυχε: '+err.message)}
+ finally{button.disabled=false;$('notesRestorePass').value='';}
+});
+$('notesRestore').addEventListener('click',async()=>{
+ const button=$('notesRestore');button.disabled=true;
+ try{
+  // Prevent a restored backup from silently changing the existing PIN or password.
   const existing=currentVault();
-  if(existing?.pinMode===true&&vaultKey){
-    // Keep the 4-digit local unlock even when restoring a strong-passphrase backup.
-    const next=await encryptVault(notes,vaultKey,unb64(existing.salt),existing.rounds);next.pinMode=true;
-    localStorage.setItem(vaultStorageKey,JSON.stringify(next));
-  }else{
-    localStorage.setItem(vaultStorageKey,JSON.stringify(vault));vaultKey=key;
-  }
-  localStorage.removeItem(notesKey);notesCache=notes;$('notesRestorePass').value='';$('notesVaultImport').value='';$('writeNotes').value=notes[$('writeId').value]||'';
-  vaultState('✓ Επανήλθαν '+Object.keys(notes).length+' κρυπτογραφημένες σημειώσεις. Έλεγξε τη σωστή αντιστοίχιση με τα ραντεβού.');
- }catch(err){vaultState('Αποτυχία επαναφοράς: '+err.message)}
+  if(!vaultKey||!existing)throw Error('Ξεκλείδωσε πρώτα τις τρέχουσες σημειώσεις με το PIN στο ASUS.');
+  const {notes}=await readVerifiedNotesBackup();
+  const number=Object.keys(notes).length;
+  if(!confirm('Θα αντικατασταθούν οι τοπικές σημειώσεις με '+number+' σημειώσεις του αρχείου. Να συνεχίσει;'))return;
+  // A pre-restore backup of the current notes uses its OWN strong password;
+  // it is never exported under the weaker four-digit PIN.
+  const backupPass=prompt('Πριν την επαναφορά, όρισε ισχυρό κωδικό 12+ χαρακτήρων για το αντίγραφο των ΤΩΡΙΝΩΝ σημειώσεων:');
+  if(backupPass===null)return;
+  if(backupPass.length<12)throw Error('Δεν έγινε επαναφορά: το αντίγραφο προστασίας απαιτεί κωδικό 12+ χαρακτήρων.');
+  if(prompt('Επανάλαβε τον κωδικό του αντιγράφου προστασίας:')!==backupPass)throw Error('Δεν έγινε επαναφορά: οι κωδικοί του αντιγράφου δεν ταιριάζουν.');
+  const snapshotSalt=rand(16),snapshotKey=await deriveVaultKey(backupPass,snapshotSalt,NOTES_ITERATIONS);
+  const snapshot=JSON.stringify(await encryptVault(notesCache,snapshotKey,snapshotSalt));
+  downloadVaultData(snapshot,'south-dental-notes-before-restore-'+new Date().toISOString().slice(0,10)+'.json');
+  if(!confirm('Κατέβηκε το αντίγραφο ΠΡΙΝ την επαναφορά; Επιβεβαίωσε ότι βρίσκεται στις Λήψεις για να συνεχίσει η αντικατάσταση.'))return;
+  const original=localStorage.getItem(vaultStorageKey);
+  const next=await encryptVault(notes,vaultKey,unb64(existing.salt),existing.rounds);
+  if(existing.pinMode===true)next.pinMode=true;
+  // Verify new encryption BEFORE overwriting any existing data.
+  const verified=await decryptVault(next,vaultKey);
+  if(JSON.stringify(verified)!==JSON.stringify(notes))throw Error('Δεν επιβεβαιώθηκε το νέο κρυπτογραφημένο αρχείο.');
+  try{
+   localStorage.setItem(vaultStorageKey,JSON.stringify(next));
+   const reloaded=safeVaultParse(localStorage.getItem(vaultStorageKey));
+   if(JSON.stringify(await decryptVault(reloaded,vaultKey))!==JSON.stringify(notes))throw Error('Η εγγραφή δεν επαληθεύτηκε.');
+  }catch(e){try{localStorage.setItem(vaultStorageKey,original)}catch{}throw e}
+  localStorage.removeItem(notesKey);
+  notesCache=notes;
+  $('notesRestorePass').value='';$('notesVaultImport').value='';
+  $('writeNotes').value=notes[$('writeId').value]||'';
+  vaultState('✓ Επανήλθαν '+number+' σημειώσεις. Το υπάρχον PIN διατηρήθηκε.');
+ }catch(err){vaultState('Δεν έγινε επαναφορά: '+err.message)}
+ finally{button.disabled=false;}
 });
 vaultState();
 const fmtTime=x=>new Date(x).toLocaleTimeString("en-GB",{timeZone:"Europe/Athens",hour:"2-digit",minute:"2-digit",hour12:false});

@@ -274,7 +274,7 @@ html.sd-mobile-no-notes #backupNotesArea{display:none!important}
       (window.matchMedia('(pointer:coarse)').matches || window.matchMedia('(hover:none)').matches));
   if(mobile)document.documentElement.classList.add('sd-mobile-no-notes');
 })();
-</script></head><body data-mobile-more="availability" data-mobile-tab="calendar"><header><h1>🦷 South Dental Calendar</h1><div>Δοκιμαστική έκδοση • v38.31</div></header><main><div class="panel warning" id="trialBanner"><span class="full-warning"><strong>Δοκιμαστική έκδοση.</strong> Μην καταχωρείτε πραγματικά στοιχεία ασθενών.</span><span class="mobile-warning"><strong>Δοκιμαστική έκδοση:</strong> όχι πραγματικά στοιχεία ασθενών.</span></div><nav aria-label="Επιλογές εργαλείων" id="mobileMoreNav"><button data-more="availability" type="button">Άδεια</button><button data-more="google" type="button">Google</button><button data-more="print" type="button">Εκτύπωση</button><button data-more="backup" type="button">Backup</button></nav><section class="panel" id="googlePanel"><h2>Σύνδεση Google</h2><button id="googleConnect" type="button">Σύνδεση Google — Ημερολόγιο &amp; Επαφές</button><button hidden="" id="googleDisconnect" style="background:#687786" type="button">Αποσύνδεση Google</button><p class="muted" id="googleStatus" role="status">Δεν έχει πραγματοποιηθεί σύνδεση Google.</p><div id="googleCalendars"></div></section><section class="panel" id="calendarPanel"><h2 class="calendar-title">Πρόγραμμα ραντεβού</h2><button class="mobile-google-jump" id="mobileGoogleJump" type="button">Google: σύνδεση / ρυθμίσεις</button><div class="nav"><button aria-label="Προηγούμενη ημέρα" id="prev">‹</button><strong id="dayLabel"></strong><button aria-label="Επόμενη ημέρα" id="next">›</button></div><label for="view">Προβολή</label><select id="view"><option value="day">Ημέρα</option><option value="week">Εβδομάδα</option></select><p class="muted" id="googleGridStatus">Συνδέσου με Google για να εμφανιστούν οι δεσμευμένες ώρες.</p>
+</script></head><body data-mobile-more="availability" data-mobile-tab="calendar"><header><h1>🦷 South Dental Calendar</h1><div>v39.0 • South Dental</div></header><main><nav aria-label="Επιλογές εργαλείων" id="mobileMoreNav"><button data-more="availability" type="button">Άδεια</button><button data-more="google" type="button">Google</button><button data-more="print" type="button">Εκτύπωση</button><button data-more="backup" type="button">Backup</button></nav><section class="panel" id="googlePanel"><h2>Σύνδεση Google</h2><button id="googleConnect" type="button">Σύνδεση Google — Ημερολόγιο &amp; Επαφές</button><button hidden="" id="googleDisconnect" style="background:#687786" type="button">Αποσύνδεση Google</button><p class="muted" id="googleStatus" role="status">Δεν έχει πραγματοποιηθεί σύνδεση Google.</p><div id="googleCalendars"></div></section><section class="panel" id="calendarPanel"><h2 class="calendar-title">Πρόγραμμα ραντεβού</h2><button class="mobile-google-jump" id="mobileGoogleJump" type="button">Google: σύνδεση / ρυθμίσεις</button><div class="nav"><button aria-label="Προηγούμενη ημέρα" id="prev">‹</button><strong id="dayLabel"></strong><button aria-label="Επόμενη ημέρα" id="next">›</button></div><label for="view">Προβολή</label><select id="view"><option value="day">Ημέρα</option><option value="week">Εβδομάδα</option></select><p class="muted" id="googleGridStatus">Συνδέσου με Google για να εμφανιστούν οι δεσμευμένες ώρες.</p>
 <div class="grid-calendar-tools">
 <label for="calendarSearch">Αναζήτηση ραντεβού με επώνυμο ή όνομα</label>
 <input aria-controls="calendarSearchResults" autocomplete="off" id="calendarSearch" placeholder="π.χ. TEST ή ΠΑΠΑΔΟ" type="search"/>
@@ -289,11 +289,11 @@ html.sd-mobile-no-notes #backupNotesArea{display:none!important}
 <button hidden="" id="gridRestore" type="button">Επαναφορά</button>
 <button class="secondary-action" id="gridClose" type="button">Κλείσιμο</button>
 </div>
-</div><div id="events"></div></section><section class="panel" id="writePanel"><div class="new-appointment-area"><h2 id="bookingFormTitle">Νέο ραντεβού</h2><p class="muted" id="writeStatus" role="status">Για καταχώριση, συνδέσου από την ενότητα Google στην αρχή της εφαρμογής.</p><form hidden="" id="writeForm"><p class="warning" hidden="" id="writeEditInfo">Επεξεργασία ραντεβού: μπορείς να αλλάξεις ημερομηνία, ώρες, πράξη και στοιχεία δοκιμαστικού ασθενούς.</p><input id="writeId" type="hidden"/><input id="writeName" type="hidden" value="ΔΟΚΙΜΗ V20"/><div class="row" id="writeScheduleStart"><div><label for="writeDate">Ημερομηνία</label><input id="writeDate" required="" type="date"/></div><div><label for="writeStart">Έναρξη</label><select aria-label="Ώρα σε 24ωρη μορφή" id="writeStart" required=""><option value="08:30">08:30</option><option value="08:45">08:45</option><option selected="" value="09:00">09:00</option><option value="09:15">09:15</option><option value="09:30">09:30</option><option value="09:45">09:45</option><option value="10:00">10:00</option><option value="10:15">10:15</option><option value="10:30">10:30</option><option value="10:45">10:45</option><option value="11:00">11:00</option><option value="11:15">11:15</option><option value="11:30">11:30</option><option value="11:45">11:45</option><option value="12:00">12:00</option><option value="12:15">12:15</option><option value="12:30">12:30</option><option value="12:45">12:45</option><option value="13:00">13:00</option><option value="13:15">13:15</option><option value="13:30">13:30</option><option value="13:45">13:45</option><option value="14:00">14:00</option><option value="14:15">14:15</option><option value="14:30">14:30</option><option value="14:45">14:45</option><option value="15:00">15:00</option><option value="15:15">15:15</option><option value="15:30">15:30</option><option value="15:45">15:45</option><option value="16:00">16:00</option><option value="16:15">16:15</option><option value="16:30">16:30</option><option value="16:45">16:45</option><option value="17:00">17:00</option><option value="17:15">17:15</option><option value="17:30">17:30</option><option value="17:45">17:45</option><option value="18:00">18:00</option><option value="18:15">18:15</option><option value="18:30">18:30</option><option value="18:45">18:45</option><option value="19:00">19:00</option><option value="19:15">19:15</option><option value="19:30">19:30</option><option value="19:45">19:45</option><option value="20:00">20:00</option><option value="20:15">20:15</option><option value="20:30">20:30</option><option value="20:45">20:45</option><option value="21:00">21:00</option></select></div></div><div class="row"><div><label for="writeProcedure">Οδοντιατρική πράξη</label><select id="writeProcedure"><option value="Καθαρισμός / Έλεγχος">Καθαρισμός / Έλεγχος</option><option value="Εξαγωγή / Χειρουργική">Εξαγωγή / Χειρουργική</option><option value="Εμφράξεις ΣΡ / Προσθετική">Εμφράξεις ΣΡ / Προσθετική</option><option value="Ενδοδοντία">Ενδοδοντία</option><option value="">Χωρίς καταχωρημένη πράξη</option></select></div><div><label for="writeDuration">Διάρκεια</label><select id="writeDuration"><option value="15">15 λεπτά</option><option value="30">30 λεπτά</option><option value="45">45 λεπτά</option><option selected="" value="60">60 λεπτά</option><option value="75">75 λεπτά</option><option value="90">90 λεπτά</option><option value="105">105 λεπτά</option><option value="120">120 λεπτά</option><option value="150">150 λεπτά</option><option value="180">180 λεπτά</option></select></div></div><label for="writeEnd">Λήξη</label><select aria-label="Ώρα σε 24ωρη μορφή" id="writeEnd" required=""><option value="08:30">08:30</option><option value="08:45">08:45</option><option value="09:00">09:00</option><option value="09:15">09:15</option><option value="09:30">09:30</option><option value="09:45">09:45</option><option selected="" value="10:00">10:00</option><option value="10:15">10:15</option><option value="10:30">10:30</option><option value="10:45">10:45</option><option value="11:00">11:00</option><option value="11:15">11:15</option><option value="11:30">11:30</option><option value="11:45">11:45</option><option value="12:00">12:00</option><option value="12:15">12:15</option><option value="12:30">12:30</option><option value="12:45">12:45</option><option value="13:00">13:00</option><option value="13:15">13:15</option><option value="13:30">13:30</option><option value="13:45">13:45</option><option value="14:00">14:00</option><option value="14:15">14:15</option><option value="14:30">14:30</option><option value="14:45">14:45</option><option value="15:00">15:00</option><option value="15:15">15:15</option><option value="15:30">15:30</option><option value="15:45">15:45</option><option value="16:00">16:00</option><option value="16:15">16:15</option><option value="16:30">16:30</option><option value="16:45">16:45</option><option value="17:00">17:00</option><option value="17:15">17:15</option><option value="17:30">17:30</option><option value="17:45">17:45</option><option value="18:00">18:00</option><option value="18:15">18:15</option><option value="18:30">18:30</option><option value="18:45">18:45</option><option value="19:00">19:00</option><option value="19:15">19:15</option><option value="19:30">19:30</option><option value="19:45">19:45</option><option value="20:00">20:00</option><option value="20:15">20:15</option><option value="20:30">20:30</option><option value="20:45">20:45</option><option value="21:00">21:00</option></select>
+</div><div id="events"></div></section><section class="panel" id="writePanel"><div class="new-appointment-area"><h2 id="bookingFormTitle">Νέο ραντεβού</h2><p class="muted" id="writeStatus" role="status">Για καταχώριση, συνδέσου από την ενότητα Google στην αρχή της εφαρμογής.</p><form hidden="" id="writeForm"><p class="warning" hidden="" id="writeEditInfo">Επεξεργασία ραντεβού: μπορείς να αλλάξεις ημερομηνία, ώρες, πράξη και στοιχεία ασθενούς.</p><input id="writeId" type="hidden"/><input id="writeName" type="hidden" value=""/><div class="row" id="writeScheduleStart"><div><label for="writeDate">Ημερομηνία</label><input id="writeDate" required="" type="date"/></div><div><label for="writeStart">Έναρξη</label><select aria-label="Ώρα σε 24ωρη μορφή" id="writeStart" required=""><option value="08:30">08:30</option><option value="08:45">08:45</option><option selected="" value="09:00">09:00</option><option value="09:15">09:15</option><option value="09:30">09:30</option><option value="09:45">09:45</option><option value="10:00">10:00</option><option value="10:15">10:15</option><option value="10:30">10:30</option><option value="10:45">10:45</option><option value="11:00">11:00</option><option value="11:15">11:15</option><option value="11:30">11:30</option><option value="11:45">11:45</option><option value="12:00">12:00</option><option value="12:15">12:15</option><option value="12:30">12:30</option><option value="12:45">12:45</option><option value="13:00">13:00</option><option value="13:15">13:15</option><option value="13:30">13:30</option><option value="13:45">13:45</option><option value="14:00">14:00</option><option value="14:15">14:15</option><option value="14:30">14:30</option><option value="14:45">14:45</option><option value="15:00">15:00</option><option value="15:15">15:15</option><option value="15:30">15:30</option><option value="15:45">15:45</option><option value="16:00">16:00</option><option value="16:15">16:15</option><option value="16:30">16:30</option><option value="16:45">16:45</option><option value="17:00">17:00</option><option value="17:15">17:15</option><option value="17:30">17:30</option><option value="17:45">17:45</option><option value="18:00">18:00</option><option value="18:15">18:15</option><option value="18:30">18:30</option><option value="18:45">18:45</option><option value="19:00">19:00</option><option value="19:15">19:15</option><option value="19:30">19:30</option><option value="19:45">19:45</option><option value="20:00">20:00</option><option value="20:15">20:15</option><option value="20:30">20:30</option><option value="20:45">20:45</option><option value="21:00">21:00</option></select></div></div><div class="row"><div><label for="writeProcedure">Οδοντιατρική πράξη</label><select id="writeProcedure"><option value="Καθαρισμός / Έλεγχος">Καθαρισμός / Έλεγχος</option><option value="Εξαγωγή / Χειρουργική">Εξαγωγή / Χειρουργική</option><option value="Εμφράξεις ΣΡ / Προσθετική">Εμφράξεις ΣΡ / Προσθετική</option><option value="Ενδοδοντία">Ενδοδοντία</option><option value="">Χωρίς καταχωρημένη πράξη</option></select></div><div><label for="writeDuration">Διάρκεια</label><select id="writeDuration"><option value="15">15 λεπτά</option><option value="30">30 λεπτά</option><option value="45">45 λεπτά</option><option selected="" value="60">60 λεπτά</option><option value="75">75 λεπτά</option><option value="90">90 λεπτά</option><option value="105">105 λεπτά</option><option value="120">120 λεπτά</option><option value="150">150 λεπτά</option><option value="180">180 λεπτά</option></select></div></div><label for="writeEnd">Λήξη</label><select aria-label="Ώρα σε 24ωρη μορφή" id="writeEnd" required=""><option value="08:30">08:30</option><option value="08:45">08:45</option><option value="09:00">09:00</option><option value="09:15">09:15</option><option value="09:30">09:30</option><option value="09:45">09:45</option><option selected="" value="10:00">10:00</option><option value="10:15">10:15</option><option value="10:30">10:30</option><option value="10:45">10:45</option><option value="11:00">11:00</option><option value="11:15">11:15</option><option value="11:30">11:30</option><option value="11:45">11:45</option><option value="12:00">12:00</option><option value="12:15">12:15</option><option value="12:30">12:30</option><option value="12:45">12:45</option><option value="13:00">13:00</option><option value="13:15">13:15</option><option value="13:30">13:30</option><option value="13:45">13:45</option><option value="14:00">14:00</option><option value="14:15">14:15</option><option value="14:30">14:30</option><option value="14:45">14:45</option><option value="15:00">15:00</option><option value="15:15">15:15</option><option value="15:30">15:30</option><option value="15:45">15:45</option><option value="16:00">16:00</option><option value="16:15">16:15</option><option value="16:30">16:30</option><option value="16:45">16:45</option><option value="17:00">17:00</option><option value="17:15">17:15</option><option value="17:30">17:30</option><option value="17:45">17:45</option><option value="18:00">18:00</option><option value="18:15">18:15</option><option value="18:30">18:30</option><option value="18:45">18:45</option><option value="19:00">19:00</option><option value="19:15">19:15</option><option value="19:30">19:30</option><option value="19:45">19:45</option><option value="20:00">20:00</option><option value="20:15">20:15</option><option value="20:30">20:30</option><option value="20:45">20:45</option><option value="21:00">21:00</option></select>
 <div id="writeContactBlock">
 
-<div class="panel" style="background:#f3f7fb;padding:12px;margin:10px 0"><strong>Επιλογή από Google Contacts — δοκιμαστικές επαφές</strong><label for="peopleSearch">Αναζήτηση δοκιμαστικής επαφής</label><input autocomplete="off" disabled="" id="peopleSearch" placeholder="Γράψε επώνυμο ή όνομα" type="search"/><div id="peopleResults" role="listbox"></div><p class="muted" id="peopleStatus" role="status" hidden></p></div><div class="row"><div><label for="contactFirst">Όνομα (δοκιμαστικό)</label><input autocomplete="off" id="contactFirst" maxlength="60" placeholder="ΔΟΚΙΜΗ"/></div><div><label for="contactLast">Επώνυμο (δοκιμαστικό)</label><input autocomplete="off" id="contactLast" maxlength="60" placeholder="ΕΠΑΦΗ"/></div></div>
-<div class="row"><div><label for="contactPhone">Κινητό (δοκιμαστικό)</label><input autocomplete="off" id="contactPhone" maxlength="18" placeholder="6900000000" type="tel"/></div><div><label for="contactHome">Οικία (προαιρετικό)</label><input autocomplete="off" id="contactHome" maxlength="18" placeholder="2100000000" type="tel"/></div></div>
+<div class="panel" style="background:#f3f7fb;padding:12px;margin:10px 0"><strong>Επιλογή από Google Contacts</strong><label for="peopleSearch">Αναζήτηση επαφής</label><input autocomplete="off" disabled="" id="peopleSearch" placeholder="Γράψε επώνυμο ή όνομα" type="search"/><div id="peopleResults" role="listbox"></div><p class="muted" id="peopleStatus" role="status" hidden></p></div><div class="row"><div><label for="contactFirst">Όνομα</label><input autocomplete="off" id="contactFirst" maxlength="60" placeholder="Όνομα"/></div><div><label for="contactLast">Επώνυμο</label><input autocomplete="off" id="contactLast" maxlength="60" placeholder="Επώνυμο"/></div></div>
+<div class="row"><div><label for="contactPhone">Κινητό</label><input autocomplete="off" id="contactPhone" maxlength="18" placeholder="69XXXXXXXX" type="tel"/></div><div><label for="contactHome">Οικία (προαιρετικό)</label><input autocomplete="off" id="contactHome" maxlength="18" placeholder="2XXXXXXXXX" type="tel"/></div></div>
 <div class="sd-contact-edit" id="selectedContactBox" hidden>
  <div id="selectedContactName" class="sd-contact-name"></div>
  <div class="sd-contact-actions"><button id="updateSelectedContact" type="button">Ενημέρωση επαφής Google</button><button id="clearSelectedContact" type="button" class="sd-secondary">Αποεπιλογή</button></div>
@@ -310,7 +310,7 @@ html.sd-mobile-no-notes #backupNotesArea{display:none!important}
   <label for="notesPinConfirm">Επιβεβαίωση PIN</label><input id="notesPinConfirm" type="password" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="••••"/>
   <button id="notesSetPin" type="button">Αλλαγή σε 4ψήφιο PIN</button>
  </div>
- <small>Το 4ψήφιο PIN είναι πρακτικό αλλά ασθενές σε περίπτωση κλοπής δεδομένων. Μόνο για δοκιμές· για πραγματικές σημειώσεις χρειάζεται ισχυρότερη προστασία.</small>
+ <small>Το 4ψήφιο PIN είναι πρακτικό αλλά ασθενές σε περίπτωση κλοπής δεδομένων. Χρησιμοποίησε κρυπτογράφηση δίσκου, κωδικό Windows και ασφαλή φύλαξη των αντιγράφων. Μην καταχωρείς ευαίσθητο ιατρικό ιστορικό με αυτή την προστασία μόνο.</small>
  <label for="notesVaultImport">Επαναφορά κρυπτογραφημένων σημειώσεων (προαιρετικά)</label>
  <input id="notesVaultImport" type="file" accept=".json,application/json"/>
  <label for="notesRestorePass">PIN αντιγράφου (ίδιο 4ψήφιο PIN)</label>
@@ -321,34 +321,26 @@ html.sd-mobile-no-notes #backupNotesArea{display:none!important}
 </div><label for="writeNotes" id="writeNotesLabel">Σημειώσεις (μόνο εδώ)</label><textarea autocomplete="off" id="writeNotes" maxlength="500" placeholder="" rows="3"></textarea>
 
 
-</div><button id="writeSave" type="submit">Αποθήκευση ραντεβού</button><div class="quick-move-bar" hidden="" id="quickMoveBar"><button id="writeCancelQuick" type="button">Κλείσιμο χωρίς αποθήκευση</button><button id="writeCancelAppointment" class="danger-action" type="button">Ακύρωση ραντεβού</button></div><button hidden="" id="writeCancel" style="background:#687786" type="button">Ακύρωση επεξεργασίας</button></form></div></section><section aria-hidden="true" class="panel" hidden=""><h2 id="formTitle">Νέο δοκιμαστικό ραντεβού</h2><form id="form"><label for="patient">Όνομα (μόνο ψεύτικο/δοκιμαστικό)</label><input id="patient" maxlength="80" placeholder="π.χ. ΔΟΚΙΜΗ Α" required=""/><div class="row"><div><label for="date">Ημερομηνία</label><input id="date" required="" type="date"/></div><div><label for="time">Ώρα έναρξης (24ωρη)</label><select aria-label="Ώρα σε 24ωρη μορφή" id="time"><option value="08:30">08:30</option><option value="08:45">08:45</option><option selected="" value="09:00">09:00</option><option value="09:15">09:15</option><option value="09:30">09:30</option><option value="09:45">09:45</option><option value="10:00">10:00</option><option value="10:15">10:15</option><option value="10:30">10:30</option><option value="10:45">10:45</option><option value="11:00">11:00</option><option value="11:15">11:15</option><option value="11:30">11:30</option><option value="11:45">11:45</option><option value="12:00">12:00</option><option value="12:15">12:15</option><option value="12:30">12:30</option><option value="12:45">12:45</option><option value="13:00">13:00</option><option value="13:15">13:15</option><option value="13:30">13:30</option><option value="13:45">13:45</option><option value="14:00">14:00</option><option value="14:15">14:15</option><option value="14:30">14:30</option><option value="14:45">14:45</option><option value="15:00">15:00</option><option value="15:15">15:15</option><option value="15:30">15:30</option><option value="15:45">15:45</option><option value="16:00">16:00</option><option value="16:15">16:15</option><option value="16:30">16:30</option><option value="16:45">16:45</option><option value="17:00">17:00</option><option value="17:15">17:15</option><option value="17:30">17:30</option><option value="17:45">17:45</option><option value="18:00">18:00</option><option value="18:15">18:15</option><option value="18:30">18:30</option><option value="18:45">18:45</option><option value="19:00">19:00</option><option value="19:15">19:15</option><option value="19:30">19:30</option><option value="19:45">19:45</option><option value="20:00">20:00</option><option value="20:15">20:15</option><option value="20:30">20:30</option><option value="20:45">20:45</option></select></div></div><div class="row"><div><label for="duration">Διάρκεια</label><select id="duration"><option value="15">15 λεπτά</option><option value="30">30 λεπτά</option><option value="45">45 λεπτά</option><option selected="" value="60">60 λεπτά</option><option value="90">90 λεπτά</option><option value="105">105 λεπτά (1ω 45λ)</option><option value="120">120 λεπτά</option><option value="custom">Άλλη διάρκεια</option></select></div><div><label for="end">Ώρα λήξης (24ωρη)</label><select aria-label="Ώρα σε 24ωρη μορφή" id="end"><option value="08:30">08:30</option><option value="08:45">08:45</option><option value="09:15">09:15</option><option value="09:30">09:30</option><option value="09:45">09:45</option><option selected="" value="10:00">10:00</option><option value="10:15">10:15</option><option value="10:30">10:30</option><option value="10:45">10:45</option><option value="11:00">11:00</option><option value="11:15">11:15</option><option value="11:30">11:30</option><option value="11:45">11:45</option><option value="12:00">12:00</option><option value="12:15">12:15</option><option value="12:30">12:30</option><option value="12:45">12:45</option><option value="13:00">13:00</option><option value="13:15">13:15</option><option value="13:30">13:30</option><option value="13:45">13:45</option><option value="14:00">14:00</option><option value="14:15">14:15</option><option value="14:30">14:30</option><option value="14:45">14:45</option><option value="15:00">15:00</option><option value="15:15">15:15</option><option value="15:30">15:30</option><option value="15:45">15:45</option><option value="16:00">16:00</option><option value="16:15">16:15</option><option value="16:30">16:30</option><option value="16:45">16:45</option><option value="17:00">17:00</option><option value="17:15">17:15</option><option value="17:30">17:30</option><option value="17:45">17:45</option><option value="18:00">18:00</option><option value="18:15">18:15</option><option value="18:30">18:30</option><option value="18:45">18:45</option><option value="19:00">19:00</option><option value="19:15">19:15</option><option value="19:30">19:30</option><option value="19:45">19:45</option><option value="20:00">20:00</option><option value="20:15">20:15</option><option value="20:30">20:30</option><option value="20:45">20:45</option><option value="21:00">21:00</option></select></div></div><p aria-live="polite" class="muted" id="durationInfo"></p><label for="category">Πράξη</label><select id="category"><option value="clean">Καθαρισμός / Έλεγχος</option><option value="surgery">Εξαγωγή / Χειρουργικό</option><option value="restorative">Σφράγισμα / Προσθετική</option><option value="endo">Ενδοδοντία</option></select><label for="phone">Κινητό (μόνο δοκιμαστικός αριθμός)</label><input id="phone" inputmode="tel" maxlength="20" placeholder="69XXXXXXXX" type="tel"/><label for="notes">Δοκιμαστική σημείωση (όχι ιατρικά δεδομένα)</label><textarea id="notes" maxlength="250" rows="2"></textarea><button id="saveButton" type="submit">Προσθήκη ραντεβού</button><button hidden="" id="cancelEdit" style="background:#687786" type="button">Ακύρωση αλλαγών</button></form></section><section class="panel" id="smsDashboard" aria-labelledby="smsDashboardTitle">
+</div><button id="writeSave" type="submit">Αποθήκευση ραντεβού</button><div class="quick-move-bar" hidden="" id="quickMoveBar"><button id="writeCancelQuick" type="button">Κλείσιμο χωρίς αποθήκευση</button><button id="writeCancelAppointment" class="danger-action" type="button">Ακύρωση ραντεβού</button></div><button hidden="" id="writeCancel" style="background:#687786" type="button">Ακύρωση επεξεργασίας</button></form></div></section><section aria-hidden="true" class="panel" hidden=""><h2 id="formTitle">Νέο ραντεβού</h2><form id="form"><label for="patient">Όνομα</label><input id="patient" maxlength="80" placeholder="Όνομα" required=""/><div class="row"><div><label for="date">Ημερομηνία</label><input id="date" required="" type="date"/></div><div><label for="time">Ώρα έναρξης (24ωρη)</label><select aria-label="Ώρα σε 24ωρη μορφή" id="time"><option value="08:30">08:30</option><option value="08:45">08:45</option><option selected="" value="09:00">09:00</option><option value="09:15">09:15</option><option value="09:30">09:30</option><option value="09:45">09:45</option><option value="10:00">10:00</option><option value="10:15">10:15</option><option value="10:30">10:30</option><option value="10:45">10:45</option><option value="11:00">11:00</option><option value="11:15">11:15</option><option value="11:30">11:30</option><option value="11:45">11:45</option><option value="12:00">12:00</option><option value="12:15">12:15</option><option value="12:30">12:30</option><option value="12:45">12:45</option><option value="13:00">13:00</option><option value="13:15">13:15</option><option value="13:30">13:30</option><option value="13:45">13:45</option><option value="14:00">14:00</option><option value="14:15">14:15</option><option value="14:30">14:30</option><option value="14:45">14:45</option><option value="15:00">15:00</option><option value="15:15">15:15</option><option value="15:30">15:30</option><option value="15:45">15:45</option><option value="16:00">16:00</option><option value="16:15">16:15</option><option value="16:30">16:30</option><option value="16:45">16:45</option><option value="17:00">17:00</option><option value="17:15">17:15</option><option value="17:30">17:30</option><option value="17:45">17:45</option><option value="18:00">18:00</option><option value="18:15">18:15</option><option value="18:30">18:30</option><option value="18:45">18:45</option><option value="19:00">19:00</option><option value="19:15">19:15</option><option value="19:30">19:30</option><option value="19:45">19:45</option><option value="20:00">20:00</option><option value="20:15">20:15</option><option value="20:30">20:30</option><option value="20:45">20:45</option></select></div></div><div class="row"><div><label for="duration">Διάρκεια</label><select id="duration"><option value="15">15 λεπτά</option><option value="30">30 λεπτά</option><option value="45">45 λεπτά</option><option selected="" value="60">60 λεπτά</option><option value="90">90 λεπτά</option><option value="105">105 λεπτά (1ω 45λ)</option><option value="120">120 λεπτά</option><option value="custom">Άλλη διάρκεια</option></select></div><div><label for="end">Ώρα λήξης (24ωρη)</label><select aria-label="Ώρα σε 24ωρη μορφή" id="end"><option value="08:30">08:30</option><option value="08:45">08:45</option><option value="09:15">09:15</option><option value="09:30">09:30</option><option value="09:45">09:45</option><option selected="" value="10:00">10:00</option><option value="10:15">10:15</option><option value="10:30">10:30</option><option value="10:45">10:45</option><option value="11:00">11:00</option><option value="11:15">11:15</option><option value="11:30">11:30</option><option value="11:45">11:45</option><option value="12:00">12:00</option><option value="12:15">12:15</option><option value="12:30">12:30</option><option value="12:45">12:45</option><option value="13:00">13:00</option><option value="13:15">13:15</option><option value="13:30">13:30</option><option value="13:45">13:45</option><option value="14:00">14:00</option><option value="14:15">14:15</option><option value="14:30">14:30</option><option value="14:45">14:45</option><option value="15:00">15:00</option><option value="15:15">15:15</option><option value="15:30">15:30</option><option value="15:45">15:45</option><option value="16:00">16:00</option><option value="16:15">16:15</option><option value="16:30">16:30</option><option value="16:45">16:45</option><option value="17:00">17:00</option><option value="17:15">17:15</option><option value="17:30">17:30</option><option value="17:45">17:45</option><option value="18:00">18:00</option><option value="18:15">18:15</option><option value="18:30">18:30</option><option value="18:45">18:45</option><option value="19:00">19:00</option><option value="19:15">19:15</option><option value="19:30">19:30</option><option value="19:45">19:45</option><option value="20:00">20:00</option><option value="20:15">20:15</option><option value="20:30">20:30</option><option value="20:45">20:45</option><option value="21:00">21:00</option></select></div></div><p aria-live="polite" class="muted" id="durationInfo"></p><label for="category">Πράξη</label><select id="category"><option value="clean">Καθαρισμός / Έλεγχος</option><option value="surgery">Εξαγωγή / Χειρουργικό</option><option value="restorative">Σφράγισμα / Προσθετική</option><option value="endo">Ενδοδοντία</option></select><label for="phone">Κινητό</label><input id="phone" inputmode="tel" maxlength="20" placeholder="69XXXXXXXX" type="tel"/><label for="notes">Σημείωση</label><textarea id="notes" maxlength="250" rows="2"></textarea><button id="saveButton" type="submit">Προσθήκη ραντεβού</button><button hidden="" id="cancelEdit" style="background:#687786" type="button">Ακύρωση αλλαγών</button></form></section><section class="panel" id="smsDashboard" aria-labelledby="smsDashboardTitle">
 <h2 id="smsDashboardTitle">SMS υπενθυμίσεων</h2>
 <p class="muted">Μόνο στο Samsung κινητό. Η εφαρμογή ετοιμάζει τα μηνύματα· εσύ τα ελέγχεις και τα στέλνεις ξεχωριστά από τα Μηνύματα. Δεν γίνεται μαζική αυτόματη αποστολή.</p>
 <button id="smsPrepareTomorrow" type="button">Προετοιμασία SMS αυριανών ραντεβού</button>
 <p id="smsTomorrowDate" class="muted"></p>
 <p id="smsBatchStatus" class="muted" role="status">Για να εμφανιστούν τα αυριανά ραντεβού, συνδέσου με Google.</p>
 <div id="smsRows" aria-live="polite"></div>
-<details id="smsFamilyTestDetails">
-<summary>Δοκιμαστικό SMS σε συγγενή / οικείο</summary>
-<p class="muted">Για 2–3 άτομα που έχουν συμφωνήσει. Δεν δημιουργείται ραντεβού ή επαφή Google, ούτε αποθηκεύεται ο αριθμός τους. Τα SMS έχουν ένδειξη «ΔΟΚΙΜΑΣΤΙΚΟ».</p>
-<label for="smsTestPhone">Πραγματικό κινητό οικείου</label>
-<input id="smsTestPhone" type="tel" inputmode="tel" autocomplete="off" maxlength="20" placeholder="69XXXXXXXX" />
-<div class="row"><div><label for="smsTestDate">Δοκιμαστική ημερομηνία</label><input id="smsTestDate" type="date" /></div><div><label for="smsTestTime">Δοκιμαστική ώρα</label><select id="smsTestTime" aria-label="Δοκιμαστική ώρα (24ωρη)"><option value="10:00">10:00</option></select></div></div>
-<button id="smsTestPrepare" type="button">Προετοιμασία δοκιμαστικού SMS</button>
-<p class="muted" id="smsTestStatus" role="status" aria-live="polite"></p>
-</details>
+
 <details id="smsTemplateDetails"><summary>Επεξεργασία μόνιμου προτύπου SMS</summary>
 <p class="muted">Οι λέξεις <code>{{ΠΟΤΕ}}</code> και <code>{{ΩΡΑ}}</code> συμπληρώνονται αυτόματα από το ραντεβού. Το πρότυπο αποθηκεύεται μόνο στον browser του κινητού.</p>
 <label for="smsTemplateEditor">Κείμενο προτύπου</label>
 <textarea id="smsTemplateEditor" rows="12" spellcheck="false"></textarea>
 <div class="sms-template-buttons"><button id="smsTemplateSave" type="button">Αποθήκευση προτύπου</button><button id="smsTemplateReset" type="button">Αρχικό κείμενο</button></div>
 <p class="muted" id="smsTemplateStatus" role="status"></p></details>
-</section><section class="panel" hidden="" id="smsPanel"><h2>Επεξεργασία SMS υπενθύμισης</h2><p class="muted">Το μήνυμα είναι προσυμπληρωμένο. Μπορείς να αλλάξεις οποιοδήποτε σημείο πριν ανοίξεις την εφαρμογή Μηνύματα.</p><label for="smsPhone" id="smsPhoneLabel">Παραλήπτης (δοκιμαστικός αριθμός)</label><input id="smsPhone" inputmode="tel" type="tel" autocomplete="off"/><label for="smsText">Κείμενο SMS</label><textarea id="smsText" rows="10"></textarea><button id="openSMS" type="button">Άνοιγμα πρόχειρου στα Μηνύματα</button><button id="closeSMS" style="background:#687786" type="button">Ακύρωση</button><p class="muted">Δοκιμαστική έκδοση: μην αποστείλεις πραγματικό SMS σε τυχαίο ή δοκιμαστικό αριθμό. Η εφαρμογή δημιουργεί μόνο προσχέδιο και δεν γνωρίζει αν στάλθηκε.</p></section><section class="panel" id="printPanel"><h2>Εκτύπωση ημερήσιου προγράμματος (Α4)</h2>
+</section><section class="panel" hidden="" id="smsPanel"><h2>Επεξεργασία SMS υπενθύμισης</h2><p class="muted">Το μήνυμα είναι προσυμπληρωμένο. Μπορείς να αλλάξεις οποιοδήποτε σημείο πριν ανοίξεις την εφαρμογή Μηνύματα.</p><label for="smsPhone" id="smsPhoneLabel">Παραλήπτης</label><input id="smsPhone" inputmode="tel" type="tel" autocomplete="off"/><label for="smsText">Κείμενο SMS</label><textarea id="smsText" rows="10"></textarea><button id="openSMS" type="button">Άνοιγμα πρόχειρου στα Μηνύματα</button><button id="closeSMS" style="background:#687786" type="button">Ακύρωση</button><p class="muted">Επιβεβαίωσε τον παραλήπτη πριν από την αποστολή. Η εφαρμογή δημιουργεί μόνο προσχέδιο και δεν γνωρίζει αν στάλθηκε.</p></section><section class="panel" id="printPanel"><h2>Εκτύπωση ημερήσιου προγράμματος (Α4)</h2>
 
 <div class="row"><div><label for="printDate">Ημερομηνία</label><input id="printDate" type="date"/></div><div><button id="printLoad" type="button">Προβολή προγράμματος ημέρας</button></div></div>
 <p class="muted" id="printStatus" role="status"></p>
 <button hidden="" id="printGo" type="button">Εκτύπωση σε Α4</button>
-<div hidden="" id="printSheet"><h3>South Dental Calendar — Ημερήσιο πρόγραμμα</h3><div id="printHeading"></div><table><thead><tr><th>Ώρα</th><th>Ασθενής (δοκιμή)</th><th>Πράξη</th><th>Τηλέφωνο</th></tr></thead><tbody id="printRows"></tbody></table><div class="print-foot">Δοκιμαστικό πρόγραμμα • Φυλάξτε τις εκτυπώσεις με ασφάλεια • Δεν περιλαμβάνονται σημειώσεις</div></div>
+<div hidden="" id="printSheet"><h3>South Dental Calendar — Ημερήσιο πρόγραμμα</h3><div id="printHeading"></div><table><thead><tr><th>Ώρα</th><th>Ασθενής</th><th>Πράξη</th><th>Τηλέφωνο</th></tr></thead><tbody id="printRows"></tbody></table><div class="print-foot">Ημερήσιο πρόγραμμα • Φυλάξτε τις εκτυπώσεις με ασφάλεια • Δεν περιλαμβάνονται σημειώσεις</div></div>
 </section><section class="panel" id="availabilityPanel"><h2>Αποκλεισμός διαθεσιμότητας</h2><p class="muted" id="blockNeedsGoogle">Συνδέσου πρώτα με Google, για να εμφανιστούν οι αποκλεισμοί και οι επιλογές διαχείρισής τους.</p><div id="blockAuthArea" hidden><form id="blockForm"><div class="block-field"><label for="blockReason">Αιτία</label><select id="blockReason"><option value="Αργία / Κλειστό ιατρείο">Αργία / Κλειστό</option><option>Άδεια</option><option>Προσωπική δραστηριότητα</option><option>Άλλο</option></select></div><div class="block-field"><label for="blockType">Επανάληψη</label><select id="blockType"><option value="once">Συγκεκριμένη ημερομηνία</option><option value="weekly">Κάθε εβδομάδα</option></select></div><div id="blockDateWrap"><label for="blockDate">Ημερομηνία</label><input id="blockDate" required="" type="date"/></div><div hidden="" id="blockWeekWrap"><label for="blockWeek">Ημέρα εβδομάδας</label><select id="blockWeek"><option value="1">Δευτέρα</option><option value="2">Τρίτη</option><option value="3">Τετάρτη</option><option value="4">Πέμπτη</option><option value="5">Παρασκευή</option></select><label for="blockUntil">Έως (προαιρετικό)</label><input id="blockUntil" type="date"/></div><div class="block-all"><label><input checked="" id="blockAll" style="width:auto" type="checkbox"/> Ολόκληρη ημέρα</label></div><div class="row" hidden="" id="blockHours"><div><label for="blockStart">Από</label><select aria-label="Ώρα σε 24ωρη μορφή" id="blockStart"><option value="08:30">08:30</option><option value="08:45">08:45</option><option selected="" value="09:00">09:00</option><option value="09:15">09:15</option><option value="09:30">09:30</option><option value="09:45">09:45</option><option value="10:00">10:00</option><option value="10:15">10:15</option><option value="10:30">10:30</option><option value="10:45">10:45</option><option value="11:00">11:00</option><option value="11:15">11:15</option><option value="11:30">11:30</option><option value="11:45">11:45</option><option value="12:00">12:00</option><option value="12:15">12:15</option><option value="12:30">12:30</option><option value="12:45">12:45</option><option value="13:00">13:00</option><option value="13:15">13:15</option><option value="13:30">13:30</option><option value="13:45">13:45</option><option value="14:00">14:00</option><option value="14:15">14:15</option><option value="14:30">14:30</option><option value="14:45">14:45</option><option value="15:00">15:00</option><option value="15:15">15:15</option><option value="15:30">15:30</option><option value="15:45">15:45</option><option value="16:00">16:00</option><option value="16:15">16:15</option><option value="16:30">16:30</option><option value="16:45">16:45</option><option value="17:00">17:00</option><option value="17:15">17:15</option><option value="17:30">17:30</option><option value="17:45">17:45</option><option value="18:00">18:00</option><option value="18:15">18:15</option><option value="18:30">18:30</option><option value="18:45">18:45</option><option value="19:00">19:00</option><option value="19:15">19:15</option><option value="19:30">19:30</option><option value="19:45">19:45</option><option value="20:00">20:00</option><option value="20:15">20:15</option><option value="20:30">20:30</option><option value="20:45">20:45</option><option value="21:00">21:00</option></select></div><div><label for="blockEnd">Έως</label><select aria-label="Ώρα σε 24ωρη μορφή" id="blockEnd"><option value="08:30">08:30</option><option value="08:45">08:45</option><option value="09:00">09:00</option><option value="09:15">09:15</option><option value="09:30">09:30</option><option value="09:45">09:45</option><option value="10:00">10:00</option><option value="10:15">10:15</option><option value="10:30">10:30</option><option value="10:45">10:45</option><option value="11:00">11:00</option><option value="11:15">11:15</option><option value="11:30">11:30</option><option value="11:45">11:45</option><option value="12:00">12:00</option><option value="12:15">12:15</option><option value="12:30">12:30</option><option value="12:45">12:45</option><option value="13:00">13:00</option><option value="13:15">13:15</option><option value="13:30">13:30</option><option value="13:45">13:45</option><option value="14:00">14:00</option><option value="14:15">14:15</option><option value="14:30">14:30</option><option value="14:45">14:45</option><option value="15:00">15:00</option><option value="15:15">15:15</option><option value="15:30">15:30</option><option value="15:45">15:45</option><option value="16:00">16:00</option><option value="16:15">16:15</option><option value="16:30">16:30</option><option value="16:45">16:45</option><option value="17:00">17:00</option><option value="17:15">17:15</option><option value="17:30">17:30</option><option value="17:45">17:45</option><option value="18:00">18:00</option><option value="18:15">18:15</option><option value="18:30">18:30</option><option value="18:45">18:45</option><option value="19:00">19:00</option><option value="19:15">19:15</option><option value="19:30">19:30</option><option value="19:45">19:45</option><option value="20:00">20:00</option><option value="20:15">20:15</option><option value="20:30">20:30</option><option value="20:45">20:45</option><option selected="" value="21:00">21:00</option></select></div></div><button type="submit">Αποκλεισμός</button></form><h3>Ενεργοί αποκλεισμοί</h3>
 <p class="muted" id="blockSyncStatus" role="status">Συνδέσου με Google για συγχρονισμό αποκλεισμών.</p>
 <p class="warning" id="localBlocksHint" hidden>Υπάρχουν παλιοί αποκλεισμοί μόνο σε αυτή τη συσκευή. Για να φανούν και αλλού, μετέφερέ τους στο Google Calendar με το κουμπί παρακάτω. <strong>Μη διαγράψεις δεδομένα του Chrome πριν γίνει η μεταφορά.</strong></p>
@@ -384,12 +376,12 @@ function readBlocks(){
  d.append(btn);return d;
 }function iso(d){return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}function read(){return []}
 // Legacy local appointments are hidden, but remain in local storage.
-function write(x){localStorage.setItem(key,JSON.stringify(x))}function mins(t){let [h,m]=t.split(':').map(Number);return h*60+m}function clock(m){return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')}function syncEnd(){if($('duration').value!=='custom')$('end').value=clock(mins($('time').value)+Number($('duration').value));syncDuration()}function syncDuration(){let n=mins($('end').value)-mins($('time').value);$('durationInfo').textContent=n>0?'Διάρκεια: '+n+' λεπτά':'Η λήξη πρέπει να είναι μετά την έναρξη.';if(String(n)!==$('duration').value)$('duration').value='custom'}function resetEditor(){editingId=null;$('form').reset();$('formTitle').textContent='Νέο δοκιμαστικό ραντεβού';$('saveButton').textContent='Προσθήκη ραντεβού';$('cancelEdit').hidden=true;$('date').value=iso(selected);$('time').value='09:00';$('duration').value='60';syncEnd()}
+function write(x){localStorage.setItem(key,JSON.stringify(x))}function mins(t){let [h,m]=t.split(':').map(Number);return h*60+m}function clock(m){return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')}function syncEnd(){if($('duration').value!=='custom')$('end').value=clock(mins($('time').value)+Number($('duration').value));syncDuration()}function syncDuration(){let n=mins($('end').value)-mins($('time').value);$('durationInfo').textContent=n>0?'Διάρκεια: '+n+' λεπτά':'Η λήξη πρέπει να είναι μετά την έναρξη.';if(String(n)!==$('duration').value)$('duration').value='custom'}function resetEditor(){editingId=null;$('form').reset();$('formTitle').textContent='Νέο ραντεβού';$('saveButton').textContent='Προσθήκη ραντεβού';$('cancelEdit').hidden=true;$('date').value=iso(selected);$('time').value='09:00';$('duration').value='60';syncEnd()}
 function editEvent(e){editingId=e.id;$('formTitle').textContent='Αλλαγή ραντεβού';$('saveButton').textContent='Αποθήκευση αλλαγών';$('cancelEdit').hidden=false;$('patient').value=e.patient;$('date').value=e.date;$('time').value=e.time;$('end').value=e.end||clock(mins(e.time)+60);$('category').value=e.category;$('notes').value=e.notes||'';$('phone').value=e.phone||'';let duration=mins($('end').value)-mins(e.time);$('duration').value=String(duration);if($('duration').value!==String(duration))$('duration').value='custom';syncDuration();$('formTitle').scrollIntoView({behavior:'smooth',block:'start'});$('patient').focus()}
 function eventCard(e){let div=document.createElement('div');div.className='event';div.style.borderLeftColor=colors[e.category];let title=document.createElement('strong');title.textContent=`${e.time}–${e.end||clock(mins(e.time)+60)}`;title.style.display='block';let patient=document.createElement('div');patient.textContent=e.patient;patient.style.marginTop='4px';let detail=document.createElement('small');detail.textContent=names[e.category]+' • '+(mins(e.end||clock(mins(e.time)+60))-mins(e.time))+' λεπτά';div.append(title,patient,detail);if(e.notes){let p=document.createElement('p');p.textContent=e.notes;div.append(p)}let actions=document.createElement('div');actions.className='actions';let edit=document.createElement('button');edit.type='button';edit.textContent='Αλλαγή';edit.addEventListener('click',()=>editEvent(e));let del=document.createElement('button');del.type='button';del.textContent='Διαγραφή';del.style.background='#b32626';del.addEventListener('click',()=>{if(!confirm('Να διαγραφεί το ραντεβού '+e.time+' – '+e.patient+';'))return;write(read().filter(x=>x.id!==e.id));if(editingId===e.id)resetEditor();render()});actions.append(edit,del);div.append(actions);if(e.phone){let sms=document.createElement('button');sms.type='button';sms.textContent='Προετοιμασία SMS';sms.style.background='#34715b';sms.addEventListener('click',()=>prepareSMS(e));div.append(sms)}return div}
-function prepareSMS(e){let phone=(e.phone||'').replace(/[\s()-]/g,'');if(!/^\+?[0-9]{10,15}$/.test(phone)){alert('Χρειάζεται έγκυρος δοκιμαστικός αριθμός κινητού.');return}let d=new Date(e.date+'T12:00:00'),today=new Date();today.setHours(12,0,0,0);let tomorrow=new Date(today);tomorrow.setDate(tomorrow.getDate()+1);let dateLabel=d.toLocaleDateString('el-GR',{day:'2-digit',month:'2-digit'});let when=d.getTime()===tomorrow.getTime()?'αύριο '+dateLabel:dateLabel;let msg='Καλησπέρα,\n\nΘα θέλαμε να σας υπενθυμίσουμε το ραντεβού σας '+when+' στις '+e.time+'.\nΠαρακαλώ όπως μας ενημερώσετε σε περίπτωση συμπτωμάτων γρίπης.\n\nΒ.Γιαννάκος, Οδοντίατρος\nΔ: Λ. Κύπρου 69, Αργυρούπολη\nΤ: 6976426004 - 2109931432';$('smsPhone').value=phone;$('smsText').value=msg;$('smsPanel').hidden=false;$('smsPanel').scrollIntoView({behavior:'smooth',block:'start'})}function closeSMS(){ $('smsPanel').hidden=true }$('closeSMS').onclick=closeSMS;$('openSMS').onclick=()=>{let phone=$('smsPhone').value.replace(/[\s()-]/g,'');if(!/^\+?[0-9]{10,15}$/.test(phone)){alert('Έλεγξε τον αριθμό παραλήπτη.');return}let msg=$('smsText').value;if(!msg.trim()){alert('Το μήνυμα είναι κενό.');return}location.href='sms:'+phone+'?body='+encodeURIComponent(msg)};
+function prepareSMS(e){let phone=(e.phone||'').replace(/[\s()-]/g,'');if(!/^\+?[0-9]{10,15}$/.test(phone)){alert('Χρειάζεται έγκυρος αριθμός κινητού.');return}let d=new Date(e.date+'T12:00:00'),today=new Date();today.setHours(12,0,0,0);let tomorrow=new Date(today);tomorrow.setDate(tomorrow.getDate()+1);let dateLabel=d.toLocaleDateString('el-GR',{day:'2-digit',month:'2-digit'});let when=d.getTime()===tomorrow.getTime()?'αύριο '+dateLabel:dateLabel;let msg='Καλησπέρα,\n\nΘα θέλαμε να σας υπενθυμίσουμε το ραντεβού σας '+when+' στις '+e.time+'.\nΠαρακαλώ όπως μας ενημερώσετε σε περίπτωση συμπτωμάτων γρίπης.\n\nΒ.Γιαννάκος, Οδοντίατρος\nΔ: Λ. Κύπρου 69, Αργυρούπολη\nΤ: 6976426004 - 2109931432';$('smsPhone').value=phone;$('smsText').value=msg;$('smsPanel').hidden=false;$('smsPanel').scrollIntoView({behavior:'smooth',block:'start'})}function closeSMS(){ $('smsPanel').hidden=true }$('closeSMS').onclick=closeSMS;$('openSMS').onclick=()=>{let phone=$('smsPhone').value.replace(/[\s()-]/g,'');if(!/^\+?[0-9]{10,15}$/.test(phone)){alert('Έλεγξε τον αριθμό παραλήπτη.');return}let msg=$('smsText').value;if(!msg.trim()){alert('Το μήνυμα είναι κενό.');return}location.href='sms:'+phone+'?body='+encodeURIComponent(msg)};
 function scheduleFor(date,items,blocks){let ds=iso(date),events=items.filter(e=>e.date===ds),busy=[];for(let e of events)busy.push({start:mins(e.time),end:mins(e.end||clock(mins(e.time)+60)),kind:'event',item:e});for(let g of (window.sdGoogleBusy||[]).filter(g=>g.date===ds))busy.push({start:mins(g.time),end:mins(g.end),kind:'google',item:g});for(let b of blocks.filter(b=>matchesBlock(b,ds)))busy.push({start:b.all?510:mins(b.start),end:b.all?1260:mins(b.end),kind:'block',item:b});let boundaries=[510,1260];for(let x of busy){boundaries.push(Math.max(510,Math.min(1260,x.start)),Math.max(510,Math.min(1260,x.end)))}boundaries=[...new Set(boundaries)].sort((a,b)=>a-b);let sections=[];for(let i=0;i<boundaries.length-1;i++){let start=boundaries[i],end=boundaries[i+1];if(start===end)continue;let occupied=busy.some(x=>x.start<end&&x.end>start);if(!occupied&&sections.length&&sections[sections.length-1].kind==='free'&&sections[sections.length-1].end===start)sections[sections.length-1].end=end;else if(!occupied)sections.push({start,end,kind:'free'});else sections.push({start,end,kind:'busy'})}return sections}
-function freeCard(s,date){let d=document.createElement('div');d.className='free-slot';d.textContent=clock(s.start)+'–'+clock(s.end)+' · Διαθέσιμο';d.setAttribute('role','button');d.setAttribute('tabindex','0');d.setAttribute('aria-label','Νέο ραντεβού '+iso(date)+' '+clock(s.start));let choose=()=>{const dateText=iso(date),startText=clock(s.start),available=s.end-s.start;const preferred=[60,45,30,15].find(n=>n<=available)||15;const form=$('writeForm');if(form.hidden){$('googleConnect').scrollIntoView({behavior:'smooth',block:'start'});alert('Συνδέσου πρώτα με Google για να δημιουργήσεις δοκιμαστικό ραντεβού.');return;}window.sdResetGoogleBookingForm?.();window.sdClearGridSelection?.();$('writeDate').value=dateText;$('writeStart').value=startText;$('writeDuration').value=String(preferred);$('writeStart').dispatchEvent(new Event('change'));$('writeDuration').dispatchEvent(new Event('change'));window.sdShowNewAppointment ? window.sdShowNewAppointment() : $('writePanel').scrollIntoView({behavior:'smooth',block:'start'})};d.addEventListener('click',choose);d.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();choose()}});return d}
+function freeCard(s,date){let d=document.createElement('div');d.className='free-slot';d.textContent=clock(s.start)+'–'+clock(s.end)+' · Διαθέσιμο';d.setAttribute('role','button');d.setAttribute('tabindex','0');d.setAttribute('aria-label','Νέο ραντεβού '+iso(date)+' '+clock(s.start));let choose=()=>{const dateText=iso(date),startText=clock(s.start),available=s.end-s.start;const preferred=[60,45,30,15].find(n=>n<=available)||15;const form=$('writeForm');if(form.hidden){$('googleConnect').scrollIntoView({behavior:'smooth',block:'start'});alert('Συνδέσου πρώτα με Google για να δημιουργήσεις ραντεβού.');return;}window.sdResetGoogleBookingForm?.();window.sdClearGridSelection?.();$('writeDate').value=dateText;$('writeStart').value=startText;$('writeDuration').value=String(preferred);$('writeStart').dispatchEvent(new Event('change'));$('writeDuration').dispatchEvent(new Event('change'));window.sdShowNewAppointment ? window.sdShowNewAppointment() : $('writePanel').scrollIntoView({behavior:'smooth',block:'start'})};d.addEventListener('click',choose);d.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();choose()}});return d}
 function daySchedule(date,items,blocks,compact){let ds=iso(date),wrap=document.createElement('div');let sections=scheduleFor(date,items,blocks);let events=items.filter(e=>e.date===ds).sort((a,b)=>a.time.localeCompare(b.time));let dayBlocks=blocks.filter(b=>matchesBlock(b,ds));let googleSlots=(window.sdGoogleBusy||[]).filter(g=>g.date===ds);let rendered=new Set();for(let s of sections){if(s.kind==='free'){wrap.append(freeCard(s,date));continue}let overlappingEvents=events.filter(e=>mins(e.time)<s.end&&mins(e.end||clock(mins(e.time)+60))>s.start);for(let e of overlappingEvents){let id='e'+e.id;if(!rendered.has(id)){wrap.append(eventCard(e));rendered.add(id)}}let overlappingGoogle=googleSlots.filter(g=>mins(g.time)<s.end&&mins(g.end)>s.start);for(let g of overlappingGoogle){let id='g'+g.id;if(!rendered.has(id)){let el=document.createElement('div');el.className='google-card';el.textContent=g.allDay?'Google Calendar • Ολοήμερη δέσμευση':'Google Calendar • '+g.time+'–'+g.end+' • Δεσμευμένο (μόνο ανάγνωση)';wrap.append(el);rendered.add(id)}}let overlappingBlocks=dayBlocks.filter(b=>(b.all||mins(b.start)<s.end&&mins(b.end)>s.start));for(let b of overlappingBlocks){let id='b'+b.id;if(!rendered.has(id)){wrap.append(blockCard(b));rendered.add(id)}}}return wrap}
 function procedureCode(value){
  const x=String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('el-GR');
@@ -436,7 +428,7 @@ function buildTimeboard(from,days,items,blocks){
   for(const b of busy){const st=Math.max(OPEN,b.start),en=Math.min(CLOSE,b.end);if(en<=st)continue;const el=document.createElement('div');el.className='time-busy'+(b.kind==='blocked'?' blocked':'');el.style.top=((st-OPEN)/15*STEP+1)+'px';el.style.height=Math.max(20,(en-st)/15*STEP-2)+'px';const a=document.createElement('span');a.className='busy-title';a.textContent=b.title;const sub=document.createElement('span');sub.className='busy-sub';sub.textContent=b.sub;el.title=b.title+' · '+b.sub;el.append(a,sub);
    if(b.kind==='google'&&b.own&&b.eventId){
     el.classList.add('own-appointment','procedure-'+procedureCode(b.procedure));el.tabIndex=0;el.setAttribute('role','button');
-    el.setAttribute('aria-label','Διαχείριση δοκιμαστικού ραντεβού '+b.title);
+    el.setAttribute('aria-label','Διαχείριση ραντεβού '+b.title);
     const open=()=>window.sdOpenGridAppointment?.(b.eventId);
     el.addEventListener('click',open);
     el.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();open()}});
@@ -509,7 +501,7 @@ $('date').value=iso(selected);$('blockDate').value=iso(selected);$('blockType').
  const setGridStatus=msg=>{const el=byId('googleGridStatus');el.textContent=msg;el.hidden=msg.startsWith('Google Calendar: ')||msg.startsWith('Έλεγχος δεσμευμένων ωρών');};
  function disconnect(){
    if(accessToken && window.google?.accounts?.oauth2) google.accounts.oauth2.revoke(accessToken,()=>{});
-   accessToken=null;window.sdUnifiedToken=null;window.sdUnifiedExpiry=0;window.sdPeopleOff?.();window.sdUnifiedOff?.();targetCalendarId=null;window.sdCloudBlocksOff?.();window.sdGoogleBusy=[];window.sdGoogleCancelled=[];window.sdGoogleGridReady=false;currentRange='';requestId++;setGridStatus('Χωρίς σύνδεση Google — οι διαθέσιμες ώρες δεν έχουν ελεγχθεί.');window.sdRender?.();byId('googleDisconnect').hidden=true;byId('googleCalendars').replaceChildren();byId('googleConnect').textContent='Σύνδεση Google — Ημερολόγιο & Επαφές';byId('googleConnect').style.background='';status('Αποσυνδέθηκε η δοκιμαστική σύνδεση Google.');window.sdV20Ready?.();
+   accessToken=null;window.sdUnifiedToken=null;window.sdUnifiedExpiry=0;window.sdPeopleOff?.();window.sdUnifiedOff?.();targetCalendarId=null;window.sdCloudBlocksOff?.();window.sdGoogleBusy=[];window.sdGoogleCancelled=[];window.sdGoogleGridReady=false;currentRange='';requestId++;setGridStatus('Χωρίς σύνδεση Google — οι διαθέσιμες ώρες δεν έχουν ελεγχθεί.');window.sdRender?.();byId('googleDisconnect').hidden=true;byId('googleCalendars').replaceChildren();byId('googleConnect').textContent='Σύνδεση Google — Ημερολόγιο & Επαφές';byId('googleConnect').style.background='';status('Αποσυνδέθηκε η σύνδεση Google.');window.sdV20Ready?.();
  }
  async function listCalendars(){
    status('Ελέγχουμε τη λίστα ημερολογίων…');
@@ -525,7 +517,7 @@ $('date').value=iso(selected);$('blockDate').value=iso(selected);$('blockType').
      const matches=all.filter(c=>c.summary?.trim().toLocaleLowerCase('el')==='south dental calendar');
      targetCalendarId=matches.length===1?matches[0].id:null;const list=byId('googleCalendars');list.replaceChildren();
      if(matches.length!==1){const p=document.createElement('p');p.textContent=matches.length?'Προσοχή: βρέθηκαν περισσότερα από ένα ημερολόγια με το ίδιο όνομα.':'Δεν βρέθηκε ημερολόγιο «South Dental Calendar» στον συνδεδεμένο λογαριασμό.';list.append(p);}
-     status('✓ Συνδεδεμένος με Google — ημερολόγιο και επαφές (δοκιμή).');byId('googleConnect').textContent='✓ Συνδεδεμένος με Google';byId('googleConnect').style.background='#25834b';currentRange='';await window.sdLoadCloudBlocks?.();window.sdRender?.();window.sdV20Ready?.();
+     status('✓ Συνδεδεμένος με Google — ημερολόγιο και επαφές.');byId('googleConnect').textContent='✓ Συνδεδεμένος με Google';byId('googleConnect').style.background='#25834b';currentRange='';await window.sdLoadCloudBlocks?.();window.sdRender?.();window.sdV20Ready?.();
    }catch(e){status('Αδυναμία ανάγνωσης ημερολογίων: '+e.message+' — δοκίμασε ξανά ή έλεγξε τον λογαριασμό Google.');}
  }
 
@@ -571,13 +563,13 @@ $('date').value=iso(selected);$('blockDate').value=iso(selected);$('blockType').
          const s=new Date(Math.max(a,start)),t=new Date(Math.min(b,end));
          if(t<=s)continue;
          const allDay=!!e.start?.date;
-         busy.push({id:(e.id||'unknown')+'-'+ds,eventId:e.id||'',date:ds,time:allDay?'08:30':clock(s),end:allDay?'21:00':clock(t),allDay,own:isOwnDemo,label:isOwnDemo?(e.summary||'ΔΟΚΙΜΗ'):'',procedure:isOwnDemo?(e.extendedProperties?.private?.sdProcedureDemo||String(e.summary||'').split(' — ').slice(1).join(' — ')):'',cancelled:isCancelledDemo});
+         busy.push({id:(e.id||'unknown')+'-'+ds,eventId:e.id||'',date:ds,time:allDay?'08:30':clock(s),end:allDay?'21:00':clock(t),allDay,own:isOwnDemo,label:isOwnDemo?(e.summary||'Ραντεβού'):'',procedure:isOwnDemo?(e.extendedProperties?.private?.sdProcedureDemo||String(e.summary||'').split(' — ').slice(1).join(' — ')):'',cancelled:isCancelledDemo});
        }
      }
      window.sdGoogleBusy=busy.filter(x=>x.time<x.end&&!x.cancelled);
      window.sdGoogleCancelled=busy.filter(x=>x.time<x.end&&x.cancelled);
      window.sdGoogleGridReady=true;
-     setGridStatus('Google Calendar: '+window.sdGoogleBusy.length+' δεσμευμένα διαστήματα • μόνο δοκιμαστικά ονόματα ραντεβού της εφαρμογής.');
+     setGridStatus('Google Calendar: '+window.sdGoogleBusy.length+' δεσμευμένα διαστήματα • ονόματα ραντεβού της εφαρμογής.');
      window.sdRender?.();
    }catch(e){
      if(id!==requestId)return;
@@ -898,7 +890,7 @@ const calendar=()=>window.sdGoogleTarget?.();
 window.sdV20Ready=()=>{
  if(window.sdUnifiedValid?.()&&calendar()){
   token=window.sdUnifiedToken;$('writeForm').hidden=false;
-  status('✓ Έτοιμο για δοκιμαστική καταχώριση στο Google Calendar.');load();
+  status('✓ Έτοιμο για καταχώριση στο Google Calendar.');load();
  }else{
   token=null;$('writeForm').hidden=true;
   status('Συνδέσου μία φορά από την ενότητα Google για τα ραντεβού και τις επαφές.');
@@ -919,7 +911,7 @@ function reset(){
  $('bookingFormTitle').textContent='Νέο ραντεβού';
  editBaseline=null;
  const form=$('writeForm');form.classList.remove('is-moving');form.reset();
- $('writeId').value='';$('writeName').value='ΔΟΚΙΜΗ V20';
+ $('writeId').value='';$('writeName').value='';
  $('writeDate').value=dateToday();$('writeStart').value='09:00';$('writeDuration').value='60';$('writeEnd').value='10:00';
  $('writeProcedure').selectedIndex=0;$('writeNotes').value='';
  for(const id of ['contactFirst','contactLast','contactPhone','contactHome'])$(id).value='';
@@ -954,7 +946,7 @@ async function load(){
   do{let q=new URLSearchParams({timeMin:from.toISOString(),timeMax:to.toISOString(),singleEvents:'true',maxResults:'250',showDeleted:'false'});if(page)q.set('pageToken',page);let r=await api('?'+q);all.push(...(r.items||[]));page=r.nextPageToken||'';}while(page);
   loaded=all.filter(own).sort((a,b)=>new Date(a.start.dateTime)-new Date(b.start.dateTime));
   renderSearch();
- }catch(err){status('Αποτυχία ανάγνωσης δοκιμών: '+err.message)}
+ }catch(err){status('Αποτυχία ανάγνωσης ραντεβού: '+err.message)}
 }
 function procedureFromEvent(e){
  const prop=e.extendedProperties?.private||{};
@@ -981,14 +973,14 @@ function editManaged(e){
  if(e.extendedProperties?.private?.southDentalCancelled==='yes'){status('Το ραντεβού είναι ακυρωμένο. Πρώτα επίλεξε Επαναφορά.');return;}
  const fmt=x=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Athens',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date(x)).replace(' ','T');
  const s=fmt(e.start.dateTime),t=fmt(e.end.dateTime),prop=e.extendedProperties?.private||{};
- const base=String(e.summary||'ΔΟΚΙΜΗ V20').split(' — ')[0].trim();
+ const base=String(e.summary||'').split(' — ')[0].trim();
  const words=base.split(/\s+/).filter(Boolean);
- const first=prop.sdFirstDemo||(words.length>1?words.slice(0,-1).join(' '):words[0]||'ΔΟΚΙΜΗ');
+ const first=prop.sdFirstDemo||(words.length>1?words.slice(0,-1).join(' '):words[0]||'Ραντεβού');
  const last=prop.sdLastDemo||(words.length>1?words.at(-1):'ΕΠΑΦΗ');
  const procedure=procedureFromEvent(e);
  $('bookingFormTitle').textContent='Επεξεργασία ραντεβού';
  $('writeForm').classList.add('is-moving');
- $('writeId').value=e.id;$('writeName').value=e.summary||'ΔΟΚΙΜΗ V20';
+ $('writeId').value=e.id;$('writeName').value=e.summary||'';
  $('writeDate').value=s.slice(0,10);$('writeStart').value=s.slice(11,16);$('writeEnd').value=t.slice(11,16);
  const duration=Math.round((new Date(e.end.dateTime)-new Date(e.start.dateTime))/60000);
  $('writeDuration').value=String(duration);
@@ -1007,23 +999,23 @@ function editManaged(e){
  showEditFormFromTop(e.id);
 }
  async function cancelManaged(e){
-  if(!confirm('Να ΑΚΥΡΩΘΕΙ αυτό το δοκιμαστικό ραντεβού; Θα διατηρηθεί στη Google ως ακυρωμένο και η ώρα θα ελευθερωθεί.'))return;
+  if(!confirm('Να ΑΚΥΡΩΘΕΙ αυτό το ραντεβού; Θα διατηρηθεί στη Google ως ακυρωμένο και η ώρα θα ελευθερωθεί.'))return;
   try{
    let fresh=await api('/'+encodeURIComponent(e.id));if(!own(fresh))throw Error('Δεν ανήκει στο South Dental Calendar.');
    if(fresh.extendedProperties?.private?.southDentalCancelled==='yes')throw Error('Το ραντεβού έχει ήδη ακυρωθεί.');
    await api('/'+encodeURIComponent(e.id),'PATCH',{transparency:'transparent',extendedProperties:{private:{...fresh.extendedProperties?.private,southDentalCancelled:'yes'}}});
-   reset();$('gridAppointmentActions').hidden=true;status('Το δοκιμαστικό ραντεβού ακυρώθηκε χωρίς οριστική διαγραφή. Η ώρα ελευθερώθηκε.');window.sdRefreshGoogle?.();await load();
+   reset();$('gridAppointmentActions').hidden=true;status('Το ραντεβού ακυρώθηκε χωρίς οριστική διαγραφή. Η ώρα ελευθερώθηκε.');window.sdRefreshGoogle?.();await load();
   }catch(err){status('Αποτυχία ακύρωσης: '+err.message)}
  }
  async function restoreManaged(e){
-  if(!confirm('Να ΕΠΑΝΑΦΕΡΘΕΙ το ακυρωμένο δοκιμαστικό ραντεβού; Θα ελεγχθεί πρώτα η διαθεσιμότητα.'))return;
+  if(!confirm('Να ΕΠΑΝΑΦΕΡΘΕΙ το ακυρωμένο ραντεβού; Θα ελεγχθεί πρώτα η διαθεσιμότητα.'))return;
   try{
    let fresh=await api('/'+encodeURIComponent(e.id));if(!own(fresh)||fresh.extendedProperties?.private?.southDentalCancelled!=='yes')throw Error('Το συμβάν δεν είναι ακυρωμένο ραντεβού της εφαρμογής.');
    const q=new URLSearchParams({timeMin:new Date(fresh.start.dateTime).toISOString(),timeMax:new Date(fresh.end.dateTime).toISOString(),singleEvents:'true',maxResults:'250',showDeleted:'false'});
    let entries=[],page='';do{let qp=new URLSearchParams(q);if(page)qp.set('pageToken',page);const r=await api('?'+qp);entries.push(...(r.items||[]));page=r.nextPageToken||'';}while(page);
    if(entries.some(x=>x.id!==fresh.id&&x.status!=='cancelled'&&x.transparency!=='transparent'&&(x.start?.date||new Date(x.start.dateTime)<new Date(fresh.end.dateTime))&&(x.end?.date||new Date(x.end.dateTime)>new Date(fresh.start.dateTime))))throw Error('Η αρχική ώρα είναι πλέον δεσμευμένη.');
    await api('/'+encodeURIComponent(e.id),'PATCH',{transparency:'opaque',extendedProperties:{private:{...fresh.extendedProperties?.private,southDentalCancelled:'no'}}});
-   $('gridAppointmentActions').hidden=true;status('Το δοκιμαστικό ραντεβού επανήλθε.');window.sdRefreshGoogle?.();await load();
+   $('gridAppointmentActions').hidden=true;status('Το ραντεβού επανήλθε.');window.sdRefreshGoogle?.();await load();
   }catch(err){status('Αποτυχία επαναφοράς: '+err.message)}
  }
 
@@ -1035,9 +1027,9 @@ function renderSearch(){
  if(term.length<2){result.hidden=true;return;}
  result.hidden=false;
  const found=loaded.filter(e=>normalize((e.summary||'')+' '+fmtTime(e.start.dateTime)).includes(term)).slice(0,10);
- if(!found.length){const p=document.createElement('p');p.textContent='Δεν βρέθηκαν δοκιμαστικά ραντεβού στο πρόσφατο διάστημα. Μπορείς να μεταβείς σε άλλη ημερομηνία.';p.className='muted';result.append(p);return;}
+ if(!found.length){const p=document.createElement('p');p.textContent='Δεν βρέθηκαν ραντεβού στο πρόσφατο διάστημα. Μπορείς να μεταβείς σε άλλη ημερομηνία.';p.className='muted';result.append(p);return;}
  for(const e of found){const btn=document.createElement('button');btn.type='button';btn.className='grid-search-hit';
-   btn.textContent=fmtDay(e)+' • '+fmtTime(e.start.dateTime)+' • '+(e.summary||'ΔΟΚΙΜΗ')+(e.extendedProperties?.private?.southDentalCancelled==='yes'?' (ακυρωμένο)':'');
+   btn.textContent=fmtDay(e)+' • '+fmtTime(e.start.dateTime)+' • '+(e.summary||'Ραντεβού')+(e.extendedProperties?.private?.southDentalCancelled==='yes'?' (ακυρωμένο)':'');
    btn.onclick=()=>{$('calendarSearch').value='';result.hidden=true;window.sdSelectCalendarDate?.(fmtDay(e));window.sdOpenGridAppointment?.(e.id);};result.append(btn);
  }
 }
@@ -1048,11 +1040,11 @@ window.sdOpenGridAppointment=async eventId=>{
  try{
    if(!window.sdUnifiedValid?.())throw Error('Η σύνδεση Google έχει λήξει.');
    const e=await api('/'+encodeURIComponent(eventId));
-   if(!own(e))throw Error('Η επεξεργασία επιτρέπεται μόνο για δοκιμαστικά ραντεβού που δημιουργήθηκαν από την εφαρμογή.');
+   if(!own(e))throw Error('Η επεξεργασία επιτρέπεται μόνο για ραντεβού που δημιουργήθηκαν από την εφαρμογή.');
    selectedEvent=e;
    const cancelled=e.extendedProperties?.private?.southDentalCancelled==='yes';
    if(cancelled){
-     $('gridAppointmentInfo').textContent=(e.summary||'ΔΟΚΙΜΗ')+' • '+fmtDay(e)+' • Ακυρωμένο';
+     $('gridAppointmentInfo').textContent=(e.summary||'Ραντεβού')+' • '+fmtDay(e)+' • Ακυρωμένο';
      $('gridMove').hidden=true;$('gridCancel').hidden=true;$('gridRestore').hidden=false;
      $('gridAppointmentActions').hidden=false;
      $('gridAppointmentActions').scrollIntoView({behavior:'smooth',block:'nearest'});
@@ -1068,7 +1060,7 @@ $('gridCancel').onclick=async()=>{if(selectedEvent)await cancelManaged(selectedE
 $('gridRestore').onclick=async()=>{if(selectedEvent)await restoreManaged(selectedEvent)};
 $('gridClose').onclick=()=>{$('gridAppointmentActions').hidden=true;selectedEvent=null;};
 $('writeCancel').onclick=reset;
-$('writeCancelQuick').onclick=()=>{reset();selectedEvent=null;status('Η επεξεργασία έκλεισε. Έτοιμο για νέο δοκιμαστικό ραντεβού.');};
+$('writeCancelQuick').onclick=()=>{reset();selectedEvent=null;status('Η επεξεργασία έκλεισε. Έτοιμο για νέο ραντεβού.');};
 $('writeCancelAppointment').onclick=async()=>{if(selectedEvent)await cancelManaged(selectedEvent);};
 $('writeForm').onsubmit=async ev=>{
  ev.preventDefault();
@@ -1076,7 +1068,7 @@ $('writeForm').onsubmit=async ev=>{
  const date=$('writeDate').value,start=$('writeStart').value,end=$('writeEnd').value,id=$('writeId').value;
  const first=$('contactFirst').value.trim(),last=$('contactLast').value.trim(),phone=$('contactPhone').value.trim().replace(/[\s()-]/g,''),home=$('contactHome').value.trim().replace(/[\s()-]/g,'');
  const procedure=$('writeProcedure').value;
- if(!/^(ΔΟΚΙΜΗ|TEST)(?:\s|$)/i.test(first)||!last||(phone&&!/^690000[0-9]{4}$/.test(phone))||(!id&&!phone&&!home)||(home&&!/^210000[0-9]{4}$/.test(home))){status('Συμπλήρωσε δοκιμαστικό Όνομα (ΔΟΚΙΜΗ ή TEST), Επώνυμο και τουλάχιστον ένα τηλέφωνο: κινητό 690000XXXX ή Οικία 210000XXXX.');return;}
+ if(!first||!last||/^(ΔΟΚΙΜΗ|TEST)(?:\s|$)/i.test(first)||! /^(?:(?:\+|00)30)?69[0-9]{8}$/.test(phone)||/^690000[0-9]{4}$/.test(phone.replace(/^(?:(?:\+|00)30)/,''))||(home&&!/^(?:(?:\+|00)30)?2[0-9]{9}$/.test(home))){status('Συμπλήρωσε όνομα, επώνυμο και έγκυρο ελληνικό κινητό (69XXXXXXXX). Το σταθερό είναι προαιρετικό.');return;}
  const name=(first+' '+last+(procedure?' — '+procedure:'')).trim();
  const mins=t=>Number(t.slice(0,2))*60+Number(t.slice(3,5)),a=mins(start),b=mins(end);
  if(a<510||b>1260||b<=a||a%15||b%15){status('Επίλεξε διάστημα 08:30–21:00, ανά 15 λεπτά.');return;}
@@ -1120,10 +1112,10 @@ $('writeForm').onsubmit=async ev=>{
    if(typeof window.sdEnsureDemoContact!=='function')throw Error('Δεν φορτώθηκε η σύνδεση Google Contacts. Δεν έγινε αποθήκευση.');
    status('Έλεγχος αν υπάρχει ήδη επαφή στο Google Contacts…');
    contactResult=await window.sdEnsureDemoContact(contactData,window.sdUnifiedToken);
-   status(contactResult.state==='created'?'Νέα δοκιμαστική επαφή δημιουργήθηκε. Αποθήκευση ραντεβού…':'Η επαφή ελέγχθηκε. Αποθήκευση ραντεβού…');
+   status(contactResult.state==='created'?'Νέα επαφή δημιουργήθηκε. Αποθήκευση ραντεβού…':'Η επαφή ελέγχθηκε. Αποθήκευση ραντεβού…');
   }
-  const details={summary:name,visibility:'private',start:{dateTime:startISO,timeZone:'Europe/Athens'},end:{dateTime:endISO,timeZone:'Europe/Athens'},extendedProperties:{private:{...(id?old?.extendedProperties?.private:{}),southDentalDemo:'v20',sdFirstDemo:first,sdLastDemo:last,sdProcedureDemo:procedure,sdMobileDemo:phone,sdHomeDemo:home}}};
-  const body=id?details:{...details,description:'Δοκιμαστική καταχώριση South Dental Calendar — όχι πραγματικό ραντεβού'};
+  const details={summary:name,visibility:'private',start:{dateTime:startISO,timeZone:'Europe/Athens'},end:{dateTime:endISO,timeZone:'Europe/Athens'},extendedProperties:{private:{...(id?old?.extendedProperties?.private:{}),southDentalDemo:'v20',sdProduction:'yes',sdFirstDemo:first,sdLastDemo:last,sdProcedureDemo:procedure,sdMobileDemo:phone,sdHomeDemo:home}}};
+  const body=id?details:{...details,description:'Ραντεβού South Dental Calendar'};
   const saved=await api(id?'/'+encodeURIComponent(id):'',id?'PATCH':'POST',body);
   if(!saved?.id)throw Error('Η Google δεν επιβεβαίωσε την αποθήκευση ραντεβού. Έλεγξε το ημερολόγιο πριν επαναλάβεις.');
   let notesWarning='';
@@ -1152,7 +1144,7 @@ function download(name,content,type){const u=URL.createObjectURL(new Blob([conte
 function escapeICS(v){return String(v||'').replace(/\\/g,'\\\\').replace(/\r?\n/g,'\\n').replace(/,/g,'\\,').replace(/;/g,'\\;')}
 function dateICS(s){if(!s)return '';return new Date(s).toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'')}
 $('backupCalendar').onclick=async()=>{const btn=$('backupCalendar');try{const token=window.sdUnifiedToken,cal=window.sdGoogleTarget?.();if(!token||!cal)throw Error('Συνδέσου πρώτα με Google.');btn.disabled=true;status('Λήψη συμβάντων από Google Calendar…');let events=[],page='',count=0;do{const u=new URL('https://www.googleapis.com/calendar/v3/calendars/'+encodeURIComponent(cal)+'/events');u.searchParams.set('maxResults','2500');u.searchParams.set('singleEvents','true');u.searchParams.set('showDeleted','false');if(page)u.searchParams.set('pageToken',page);const r=await fetch(u,{headers:{Authorization:'Bearer '+token},cache:'no-store'});if(!r.ok)throw Error('Google HTTP '+r.status);const data=await r.json();events.push(...(data.items||[]));page=data.nextPageToken||'';if(++count>100)throw Error('Υπερβολικά πολλές σελίδες δεδομένων.')}while(page);
-const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//South Dental//Demo Backup v33//EL','CALSCALE:GREGORIAN','METHOD:PUBLISH'];let included=0;for(const e of events){if(e.status==='cancelled'||!e.start||!e.end)continue;const start=e.start.dateTime||e.start.date,end=e.end.dateTime||e.end.date;if(!start||!end)continue;const allDay=!!e.start.date;lines.push('BEGIN:VEVENT','UID:'+escapeICS(e.iCalUID||e.id+'@south-dental-backup'),'DTSTAMP:'+dateICS(new Date().toISOString()),allDay?'DTSTART;VALUE=DATE:'+start.replace(/-/g,''):'DTSTART:'+dateICS(start),allDay?'DTEND;VALUE=DATE:'+end.replace(/-/g,''):'DTEND:'+dateICS(end),'SUMMARY:'+escapeICS(e.summary||'Δεσμευμένο'),'DESCRIPTION:'+escapeICS(e.description||''),'END:VEVENT');included++}lines.push('END:VCALENDAR');download('south-dental-calendar-backup-'+new Date().toISOString().slice(0,10)+'.ics',lines.join('\r\n')+'\r\n','text/calendar;charset=utf-8');status('Κατέβηκε αρχείο .ics με '+included+' συμβάντα. Φύλαξέ το με ασφάλεια. Επαναλαμβανόμενα συμβάντα εξάγονται ως εμφανίσεις.')}catch(e){status('Αποτυχία εξαγωγής ημερολογίου: '+e.message)}finally{btn.disabled=false}};
+const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//South Dental//Calendar Backup v39//EL','CALSCALE:GREGORIAN','METHOD:PUBLISH'];let included=0;for(const e of events){if(e.status==='cancelled'||!e.start||!e.end)continue;const start=e.start.dateTime||e.start.date,end=e.end.dateTime||e.end.date;if(!start||!end)continue;const allDay=!!e.start.date;lines.push('BEGIN:VEVENT','UID:'+escapeICS(e.iCalUID||e.id+'@south-dental-backup'),'DTSTAMP:'+dateICS(new Date().toISOString()),allDay?'DTSTART;VALUE=DATE:'+start.replace(/-/g,''):'DTSTART:'+dateICS(start),allDay?'DTEND;VALUE=DATE:'+end.replace(/-/g,''):'DTEND:'+dateICS(end),'SUMMARY:'+escapeICS(e.summary||'Δεσμευμένο'),'DESCRIPTION:'+escapeICS(e.description||''),'END:VEVENT');included++}lines.push('END:VCALENDAR');download('south-dental-calendar-backup-'+new Date().toISOString().slice(0,10)+'.ics',lines.join('\r\n')+'\r\n','text/calendar;charset=utf-8');status('Κατέβηκε αρχείο .ics με '+included+' συμβάντα. Φύλαξέ το με ασφάλεια. Επαναλαμβανόμενα συμβάντα εξάγονται ως εμφανίσεις.')}catch(e){status('Αποτυχία εξαγωγής ημερολογίου: '+e.message)}finally{btn.disabled=false}};
 
 })();
 </script><script>
@@ -1193,9 +1185,9 @@ const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//South Dental//Demo Backu
    events=events.filter(e=>own(e)&&e.start?.dateTime&&e.end?.dateTime&&e.status!=='cancelled'&&e.extendedProperties?.private?.southDentalCancelled!=='yes'&&e.transparency!=='transparent').sort((a,b)=>new Date(a.start.dateTime)-new Date(b.start.dateTime));
    const time=x=>new Date(x).toLocaleTimeString('el-GR',{timeZone:'Europe/Athens',hour:'2-digit',minute:'2-digit',hour12:false});
    $('printHeading').textContent='Ημερομηνία: '+new Date(date+'T12:00:00').toLocaleDateString('el-GR',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+' • '+events.length+' ραντεβού';
-   const table=$('printRows');table.replaceChildren();for(const e of events){const row=document.createElement('tr');const parts=String(e.summary||'ΔΟΚΙΜΗ').split(' — ');const prop=e.extendedProperties?.private||{};const values=[time(e.start.dateTime)+'–'+time(e.end.dateTime),parts[0],parts.slice(1).join(' — ')||'—',prop.sdMobileDemo||prop.sdHomeDemo||'—'];for(const v of values){const cell=document.createElement('td');cell.textContent=v;row.append(cell)}table.append(row)}
-   if(!events.length){const row=document.createElement('tr'),cell=document.createElement('td');cell.colSpan=4;cell.textContent='Δεν υπάρχουν ενεργά δοκιμαστικά ραντεβού για την ημέρα.';row.append(cell);table.append(row)}
-   $('printSheet').hidden=false;ready=true;$('printGo').hidden=false;message('Το πρόγραμμα φορτώθηκε ('+events.length+' δοκιμαστικά ραντεβού). Πάτησε Εκτύπωση σε Α4. Παλαιότερα ραντεβού ενδέχεται να μην έχουν αποθηκευμένο τηλέφωνο.');
+   const table=$('printRows');table.replaceChildren();for(const e of events){const row=document.createElement('tr');const parts=String(e.summary||'Ραντεβού').split(' — ');const prop=e.extendedProperties?.private||{};const values=[time(e.start.dateTime)+'–'+time(e.end.dateTime),parts[0],parts.slice(1).join(' — ')||'—',prop.sdMobileDemo||prop.sdHomeDemo||'—'];for(const v of values){const cell=document.createElement('td');cell.textContent=v;row.append(cell)}table.append(row)}
+   if(!events.length){const row=document.createElement('tr'),cell=document.createElement('td');cell.colSpan=4;cell.textContent='Δεν υπάρχουν ενεργά ραντεβού για την ημέρα.';row.append(cell);table.append(row)}
+   $('printSheet').hidden=false;ready=true;$('printGo').hidden=false;message('Το πρόγραμμα φορτώθηκε ('+events.length+' ραντεβού). Πάτησε Εκτύπωση σε Α4. Παλαιότερα ραντεβού ενδέχεται να μην έχουν αποθηκευμένο τηλέφωνο.');
   }catch(err){message('Αποτυχία φόρτωσης: '+err.message)}finally{$('printLoad').disabled=false}
  };
  $('printGo').onclick=()=>{if(!ready||$('printSheet').hidden)return;syncPrintOnly();window.print()};
@@ -1206,12 +1198,12 @@ const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//South Dental//Demo Backu
  const CLIENT_ID='8853896894-t4lkmlampib4mq2qvujp8ke3uv95fc7q.apps.googleusercontent.com';
  let contacts=[],seq=0;
  const norm=x=>String(x||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('el-GR');
- const testOnly=c=>/^(ΔΟΚΙΜΗ|TEST)(?:\s|$)/i.test(c.names?.[0]?.givenName||'');
+ const usableContact=c=>!!c.names?.[0]?.givenName&&!/^(ΔΟΚΙΜΗ|TEST)(?:\s|$)/i.test(c.names[0].givenName);
  const getPhone=(c,type)=>{const p=(c.phoneNumbers||[]).find(x=>x.type===type);return p?.value||''};
  function render(){const q=norm($('peopleSearch').value.trim()),box=$('peopleResults');box.replaceChildren();if(!q)return;
  const matches=contacts.filter(c=>norm([c.names?.[0]?.givenName,c.names?.[0]?.familyName].join(' ')).includes(q)).slice(0,12);
  for(const c of matches){const n=c.names?.[0]||{},b=document.createElement('button');b.type='button';b.style.cssText='display:block;margin:5px 0;background:#e5edf5;color:#17314c;text-align:left';b.textContent=[n.givenName,n.familyName].filter(Boolean).join(' ')+' · '+(getPhone(c,'mobile')||'χωρίς κινητό');b.onclick=()=>{$('contactFirst').value=n.givenName||'';$('contactLast').value=n.familyName||'';$('contactPhone').value=getPhone(c,'mobile');$('contactHome').value=getPhone(c,'home');box.replaceChildren();$('peopleSearch').value='';window.sdSelectDemoContact?.(c);status('');};box.append(b)}
- if(!matches.length)box.textContent='Δεν βρέθηκε δοκιμαστική επαφή.';
+ if(!matches.length)box.textContent='Δεν βρέθηκε επαφή.';
  }
  $('peopleSearch').addEventListener('input',render);
  async function loadContacts(){
@@ -1229,7 +1221,7 @@ const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//South Dental//Demo Backu
     if(!resp.ok)throw Error('Google HTTP '+resp.status);
     const data=await resp.json();
     if(window.sdUnifiedToken!==active)return;
-    contacts.push(...(data.connections||[]).filter(testOnly));
+    contacts.push(...(data.connections||[]).filter(usableContact));
     page=data.nextPageToken||'';
     if(++pages>30)throw Error('Πάρα πολλές σελίδες επαφών.');
    }while(page);
@@ -1251,9 +1243,9 @@ const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//South Dental//Demo Backu
  function auth(token){if(!token||!window.sdUnifiedValid?.()||token!==window.sdUnifiedToken)throw Error('Η σύνδεση Google Contacts έχει λήξει. Συνδέσου ξανά.');}
  function validate(data){
   const first=String(data.first||'').trim(),last=String(data.last||'').trim(),mobile=String(data.mobile||'').trim(),home=String(data.home||'').trim();
-  if(!isTest(first)||!last)throw Error('Η δοκιμαστική έκδοση επιτρέπει μόνο όνομα ΔΟΚΙΜΗ ή TEST και επώνυμο.');
-  if(mobile&&!/^690000[0-9]{4}$/.test(mobile.replace(/[\s()-]/g,'')))throw Error('Δοκιμαστικό κινητό: 690000XXXX.');
-  if(home&&!/^210000[0-9]{4}$/.test(home.replace(/[\s()-]/g,'')))throw Error('Δοκιμαστικό σταθερό: 210000XXXX.');
+  if(!first||!last||isTest(first))throw Error('Συμπλήρωσε πραγματικό όνομα και επώνυμο.');
+  if(!/^69[0-9]{8}$/.test(canon(mobile))||/^690000[0-9]{4}$/.test(canon(mobile)))throw Error('Χρειάζεται έγκυρο ελληνικό κινητό.');
+  if(home&&!/^2[0-9]{9}$/.test(canon(home)))throw Error('Έλεγξε το ελληνικό σταθερό τηλέφωνο.');
   return {first,last,mobile,home};
  }
  async function peopleAPI(url,token,options={}){
@@ -1277,7 +1269,7 @@ const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//South Dental//Demo Backu
  function clear(){selected=null;selectedBox.hidden=true;selectedName.textContent='';selectedStatus.textContent='';}
  window.sdClearSelectedContact=clear;
  window.sdSelectDemoContact=(person)=>{
-  if(!person?.resourceName||!/^people\/[\w-]+$/.test(person.resourceName)||!isTest(person.names?.[0]?.givenName))return clear();
+  if(!person?.resourceName||!/^people\/[\w-]+$/.test(person.resourceName)||isTest(person.names?.[0]?.givenName))return clear();
   selected={resourceName:person.resourceName,original:getFields(person)};
   selectedBox.hidden=false;selectedName.textContent='Επιλεγμένη Google επαφή: '+[selected.original.first,selected.original.last].filter(Boolean).join(' ');
   selectedStatus.textContent='';
@@ -1294,7 +1286,7 @@ const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//South Dental//Demo Backu
  async function updateSelected(fields,token){
   if(!selected)throw Error('Επίλεξε πρώτα την υπάρχουσα επαφή από την αναζήτηση.');
   auth(token);const d=validate(fields),selection={...selected};
-  if(!isTest(selection.original.first))throw Error('Δεν επιτρέπεται επεξεργασία μη δοκιμαστικής επαφής.');
+  if(isTest(selection.original.first))throw Error('Η επαφή δεν μπορεί να ενημερωθεί εδώ.');
   if(fieldsEqual(d,selection.original))return {state:'exists-selected'};
   const summary='Ενημέρωση υπάρχουσας επαφής Google:\n'+selection.original.first+' '+selection.original.last+'\n→ '+d.first+' '+d.last+'\nΚινητό: '+(d.mobile||'—')+'\nΟικία: '+(d.home||'—')+'\n\nΝα αποθηκευτούν οι αλλαγές;';
   if(!confirm(summary))throw Error('Ακυρώθηκε η ενημέρωση επαφής.');
@@ -1416,6 +1408,13 @@ const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//South Dental//Demo Backu
   // Android tablet user agents omit "Mobile". No phone SMS controls on Mac/ASUS/tablets.
   const isPhone=/Android/i.test(navigator.userAgent)&&/Mobile/i.test(navigator.userAgent)&&window.matchMedia('(max-width:720px)').matches;
   if(!isPhone)return;
+  const smsDeviceKey='south-dental-sms-enabled-v39';
+  const smsDeviceButton=document.createElement('button');smsDeviceButton.type='button';smsDeviceButton.style.marginTop='8px';
+  const smsEnabled=()=>{try{return localStorage.getItem(smsDeviceKey)==='yes'}catch{return false}};
+  smsDeviceButton.textContent=smsEnabled()?'Απενεργοποίηση SMS σε αυτή τη συσκευή':'Ενεργοποίηση SMS σε αυτή τη συσκευή (μόνο A57)';
+  document.getElementById('googlePanel').append(smsDeviceButton);
+  smsDeviceButton.onclick=()=>{try{if(smsEnabled()){localStorage.removeItem(smsDeviceKey)}else{if(!confirm('Ενεργοποίησε μόνο στο Samsung A57 του ιατρείου. Συνέχεια;'))return;localStorage.setItem(smsDeviceKey,'yes')}location.reload()}catch{alert('Δεν αποθηκεύτηκε η ρύθμιση.')}};
+  if(!smsEnabled())return;
   document.body.classList.add('sd-sms-phone');
   const TEMPLATE_KEY='south-dental-sms-template-v3814';
   const DEFAULT_TEMPLATE=`ΚΑΛΗΣΠΕΡΑ,\n\nΘΑ ΘΕΛΑΜΕ ΝΑ ΣΑΣ ΥΠΕΝΘΥΜΙΣΟΥΜΕ ΤΟ ΡΑΝΤΕΒΟΥ ΣΑΣ {{ΠΟΤΕ}} ΣΤΙΣ {{ΩΡΑ}}.\n\nΠΑΡΑΚΑΛΩ ΟΠΩΣ ΜΑΣ ΕΝΗΜΕΡΩΣΕΤΕ ΣΕ ΠΕΡΙΠΤΩΣΗ ΣΥΜΠΤΩΜΑΤΩΝ ΓΡΙΠΗΣ.\n\nΒ. ΓΙΑΝΝΑΚΟΣ, ΟΔΟΝΤΙΑΤΡΟΣ\nΔ: Λ. ΚΥΠΡΟΥ 69, ΑΡΓΥΡΟΥΠΟΛΗ\nΤ: 6976426004 - 2109931432`;
@@ -1437,32 +1436,26 @@ const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//South Dental//Demo Backu
     const when=(appointment.date===tomorrow()?'ΑΥΡΙΟ ':'')+niceDate(appointment.date);
     return template().split('{{ΠΟΤΕ}}').join(when).split('{{ΩΡΑ}}').join(appointment.time);
   }
-  const validDemoPhone=n=>/^690000\d{4}$/.test(String(n||'').replace(/[^0-9]/g,''));
-  // The explicitly opened family-test form is the ONLY route to a real number.
-  // Do not change the test-only appointment or Google Contacts validators.
   const normalizeGreekMobile=n=>String(n||'').trim().replace(/[\s().-]/g,'').replace(/^0030/,'+30');
-  const validFamilyPhone=n=>{
-    const v=normalizeGreekMobile(n);
-    return /^(?:\+30)?69\d{8}$/.test(v)&&!validDemoPhone(v.replace(/^\+30/,''));
-  };
-  let draftMode='appointment';
+  const validPatientPhone=n=>{const v=normalizeGreekMobile(n).replace(/^\+30/,'');return /^69[0-9]{8}$/.test(v)&&!/^690000[0-9]{4}$/.test(v);};
+  let draftEventId=null,draftDate=null,draftTime=null;
   const own=e=>e.extendedProperties?.private?.southDentalDemo==='v20';
   const active=e=>e.status!=='cancelled'&&e.extendedProperties?.private?.southDentalCancelled!=='yes'&&e.transparency!=='transparent';
   function asAppointment(e){
-    if(!own(e)||!active(e)||!e.start?.dateTime)return null;
+    if(!own(e)||!active(e)||e.extendedProperties?.private?.sdProduction!=='yes'||!e.start?.dateTime)return null;
     const start=new Date(e.start.dateTime),props=e.extendedProperties?.private||{};
     if(!Number.isFinite(start.getTime()))return null;
     const date=athensDate(start),time=athensTime(start);
-    const patient=[props.sdFirstDemo,props.sdLastDemo].filter(Boolean).join(' ')||(e.summary||'ΔΟΚΙΜΗ').split(' — ')[0];
+    const patient=[props.sdFirstDemo,props.sdLastDemo].filter(Boolean).join(' ')||(e.summary||'Ραντεβού').split(' — ')[0];
     return {id:e.id,date,time,patient,phone:props.sdMobileDemo||''};
   }
   function changeTab(){window.sdMobileTab?.('sms');}
   function draft(item){
-    if(!validDemoPhone(item.phone)){
-      setStatus('Δεν υπάρχει έγκυρο δοκιμαστικό κινητό για '+item.patient+'. Δεν δημιουργήθηκε SMS.');changeTab();return;
+    if(!validPatientPhone(item.phone)){
+      setStatus('Δεν υπάρχει έγκυρο κινητό για '+item.patient+'. Δεν δημιουργήθηκε SMS.');changeTab();return;
     }
-    draftMode='appointment';
-    $('smsPhoneLabel').textContent='Παραλήπτης (δοκιμαστικός αριθμός)';
+    draftEventId=item.id;draftDate=item.date;draftTime=item.time;
+    $('smsPhoneLabel').textContent='Παραλήπτης';
     $('smsPhone').value=item.phone;
     $('smsText').value=fillTemplate(item);
     $('smsPanel').hidden=false;changeTab();
@@ -1481,53 +1474,16 @@ const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//South Dental//Demo Backu
     $('smsTemplateEditor').value=DEFAULT_TEMPLATE;
     setTplStatus('Επανήλθε το αρχικό πρότυπο.');
   };
-  // A real mobile can be typed here ONLY for an explicitly marked family test.
-  // No Google APIs, localStorage or appointment/contacts write paths are used.
-  $('smsTestDate').value=tomorrow();
-  const smsTestTime=$('smsTestTime');smsTestTime.replaceChildren();
-  for(let m=8*60+30;m<=21*60;m+=15){
-    const t=String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
-    const option=document.createElement('option');option.value=t;option.textContent=t;
-    if(t==='10:00')option.selected=true;
-    smsTestTime.append(option);
-  }
-  $('smsTestPrepare').onclick=()=>{
-    const phone=normalizeGreekMobile($('smsTestPhone').value);
-    const date=$('smsTestDate').value,time=$('smsTestTime').value;
-    if(!validFamilyPhone(phone)){
-      $('smsTestStatus').textContent='Γράψε πραγματικό ελληνικό κινητό (69XXXXXXXX) οικείου που έχει συμφωνήσει. Όχι εικονικό αριθμό 690000XXXX.';return;
-    }
-    if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||!Number.isFinite(new Date(date+'T12:00:00').getTime())||!/^([01]\d|2[0-3]):[0-5]\d$/.test(time)){
-      $('smsTestStatus').textContent='Συμπλήρωσε ημερομηνία και ώρα για το δοκιμαστικό μήνυμα.';return;
-    }
-    draftMode='family';
-    $('smsPhoneLabel').textContent='Παραλήπτης (οικείο πρόσωπο — πραγματικό κινητό)';
-    $('smsPhone').value=phone;
-    $('smsText').value='ΔΟΚΙΜΑΣΤΙΚΟ ΜΗΝΥΜΑ — ΔΕΝ ΕΧΕΤΕ ΠΡΑΓΜΑΤΙΚΟ ΡΑΝΤΕΒΟΥ.\n\n'+fillTemplate({date,time});
-    $('smsPanel').hidden=false;
-    $('smsTestStatus').textContent='Το μήνυμα ετοιμάστηκε. Έλεγξε τον αριθμό και το κείμενο πριν ανοίξεις τα Μηνύματα.';
-    requestAnimationFrame(()=>$('smsPanel').scrollIntoView({behavior:'smooth',block:'start'}));
-  };
-  $('closeSMS').onclick=()=>{$('smsPanel').hidden=true;};
-  $('openSMS').onclick=()=>{
-    const phone=normalizeGreekMobile($('smsPhone').value);
-    const family=draftMode==='family';
-    if(family){
-      if(!validFamilyPhone(phone)){
-        alert('Για τη δοκιμή απαιτείται πραγματικό ελληνικό κινητό οικείου (69XXXXXXXX).');return;
-      }
-    }else if(!validDemoPhone(phone)){
-      alert('Για δοκιμαστικά ραντεβού επιτρέπεται μόνο αριθμός 690000XXXX.');return;
-    }
-    const message=$('smsText').value.trim();if(!message){alert('Το SMS είναι κενό.');return;}
-    if(family && !message.startsWith('ΔΟΚΙΜΑΣΤΙΚΟ ΜΗΝΥΜΑ — ΔΕΝ ΕΧΕΤΕ ΠΡΑΓΜΑΤΙΚΟ ΡΑΝΤΕΒΟΥ.')){
-      alert('Μην αφαιρείς την αρχική σήμανση δοκιμής. Προετοίμασε ξανά το SMS.');return;
-    }
-    const promptText=family
-      ?'Δοκιμαστικό SMS σε οικείο. Θα ανοίξει προσχέδιο στα Μηνύματα Samsung. ΚΑΜΙΑ αποστολή δεν γίνεται αυτόματα· εσύ πατάς «Αποστολή». Έχει συμφωνήσει ο παραλήπτης και έλεγξες τον αριθμό;'
-      :'ΔΟΚΙΜΗ: Θα ανοίξει μόνο προσχέδιο στα Μηνύματα. ΜΗΝ πατήσεις Αποστολή σε δοκιμαστικό αριθμό. Συνέχεια;';
-    if(!confirm(promptText))return;
-    window.location.href='sms:'+phone+'?body='+encodeURIComponent(message);
+  $('closeSMS').onclick=()=>{$('smsPanel').hidden=true;draftEventId=null;};
+  $('openSMS').onclick=async()=>{
+    const phone=normalizeGreekMobile($('smsPhone').value),message=$('smsText').value.trim();
+    if(!draftEventId||!validPatientPhone(phone)||!message){alert('Έλεγξε το ραντεβού, τον αριθμό και το μήνυμα.');return;}
+    try{
+      const current=asAppointment(await getEvent(draftEventId));
+      if(!current||current.date!==draftDate||current.time!==draftTime||!validPatientPhone(current.phone)||normalizeGreekMobile(current.phone).replace(/^\+30/,'')!==phone.replace(/^\+30/,'')){alert('Το ραντεβού ή το κινητό έχει αλλάξει. Άνοιξε ξανά την υπενθύμιση.');return;}
+      if(!confirm('Έλεγξε τον παραλήπτη και το κείμενο. Θα ανοίξουν τα Μηνύματα· η αποστολή γίνεται μόνο όταν πατήσεις Αποστολή.'))return;
+      window.location.href='sms:'+phone+'?body='+encodeURIComponent(message);
+    }catch(err){alert('Δεν έγινε άνοιγμα SMS: '+err.message);}
   };
   async function getEvent(id){
     const token=window.sdUnifiedToken,cal=window.sdGoogleTarget?.();
@@ -1538,10 +1494,10 @@ const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//South Dental//Demo Backu
     return res.json();
   }
   window.sdPhoneSmsForEvent=async id=>{
-    changeTab();setStatus('Ανάκτηση δοκιμαστικού ραντεβού…');
+    changeTab();setStatus('Ανάκτηση ραντεβού…');
     try{
       const event=await getEvent(id),item=asAppointment(event);
-      if(!item)throw Error('Το ραντεβού δεν είναι ενεργό δοκιμαστικό ραντεβού της εφαρμογής.');
+      if(!item)throw Error('Το ραντεβού δεν είναι ενεργό ραντεβού της εφαρμογής.');
       draft(item);setStatus('Προσχέδιο για '+item.patient+' · '+niceDate(item.date)+' '+item.time+'.');
     }catch(err){setStatus('Δεν δημιουργήθηκε SMS: '+err.message)}
   };
@@ -1553,7 +1509,7 @@ const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//South Dental//Demo Backu
     const target=tomorrow();$('smsTomorrowDate').textContent='Αυριανή ημέρα: '+niceDate(target);
     const token=window.sdUnifiedToken,cal=window.sdGoogleTarget?.();
     if(!window.sdUnifiedValid?.()||!token||!cal){setStatus('Συνδέσου πρώτα με Google από Περισσότερα → Google.');return;}
-    preparing=true;$('smsPrepareTomorrow').disabled=true;setStatus('Διαβάζουμε τα ενεργά δοκιμαστικά ραντεβού από το Google Calendar…');
+    preparing=true;$('smsPrepareTomorrow').disabled=true;setStatus('Διαβάζουμε τα ενεργά ραντεβού από το Google Calendar…');
     try{
       // Wide fetch range, then strict Athens-local date filter. No reliance on currently viewed week.
       const start=new Date(target+'T00:00:00Z');start.setUTCHours(start.getUTCHours()-18);
@@ -1570,15 +1526,15 @@ const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//South Dental//Demo Backu
         if(++pages>50)throw Error('Υπερβολικά πολλές σελίδες συμβάντων.');
       }while(page);
       const list=all.map(asAppointment).filter(x=>x&&x.date===target).sort((a,b)=>a.time.localeCompare(b.time));
-      if(!list.length){setStatus('Δεν βρέθηκαν ενεργά δοκιμαστικά ραντεβού για αύριο.');return;}
-      const available=list.filter(x=>validDemoPhone(x.phone)).length;
-      setStatus(list.length+' ενεργά δοκιμαστικά ραντεβού • '+available+' με δοκιμαστικό κινητό. Επίλεξε κάθε SMS για επεξεργασία και άνοιγμα στα Μηνύματα.');
+      if(!list.length){setStatus('Δεν βρέθηκαν ενεργά ραντεβού για αύριο.');return;}
+      const available=list.filter(x=>validPatientPhone(x.phone)).length;
+      setStatus(list.length+' ενεργά ραντεβού • '+available+' με κινητό. Επίλεξε κάθε SMS για επεξεργασία και άνοιγμα στα Μηνύματα.');
       for(const item of list){
         const row=document.createElement('div');row.className='sms-row';
         const title=document.createElement('strong');title.textContent=item.time+' · '+item.patient;
         const details=document.createElement('span');details.className='muted';details.textContent=item.phone?'Κινητό: '+item.phone:'Δεν υπάρχει αποθηκευμένο κινητό';
         const button=document.createElement('button');button.type='button';
-        button.textContent=validDemoPhone(item.phone)?'Προβολή / Επεξεργασία SMS':'Χωρίς δοκιμαστικό κινητό';button.disabled=!validDemoPhone(item.phone);
+        button.textContent=validPatientPhone(item.phone)?'Προβολή / Επεξεργασία SMS':'Χωρίς κινητό';button.disabled=!validPatientPhone(item.phone);
         button.onclick=()=>draft(item);
         row.append(title,details,button);$('smsRows').append(row);
       }

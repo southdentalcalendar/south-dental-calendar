@@ -176,7 +176,9 @@ body.sd-sms-phone .time-busy.own-appointment .busy-title,body.sd-sms-phone .time
 .sms-row strong,.sms-row span{display:block}
 .sms-row button{margin:7px 0 0;width:100%;background:#176d87}
 .sms-row .muted{color:#596c77;font-size:12px}
-#smsTemplateDetails{border:1px solid #d4e0e7;border-radius:9px;padding:9px 11px;margin:11px 0;background:#fcfdfe}
+#smsTemplateDetails,#smsFamilyTestDetails{border:1px solid #d4e0e7;border-radius:9px;padding:9px 11px;margin:11px 0;background:#fcfdfe}
+#smsFamilyTestDetails summary{cursor:pointer;font-weight:650}
+#smsFamilyTestDetails input{width:100%}
 #smsTemplateDetails summary{cursor:pointer;font-weight:650}
 #smsTemplateDetails textarea{width:100%;font-size:13px;line-height:1.55;margin-top:8px}
 #smsTemplateDetails .sms-template-buttons{display:flex;gap:8px;flex-wrap:wrap}
@@ -272,7 +274,7 @@ html.sd-mobile-no-notes #backupNotesArea{display:none!important}
       (window.matchMedia('(pointer:coarse)').matches || window.matchMedia('(hover:none)').matches));
   if(mobile)document.documentElement.classList.add('sd-mobile-no-notes');
 })();
-</script></head><body data-mobile-more="availability" data-mobile-tab="calendar"><header><h1>🦷 South Dental Calendar</h1><div>Δοκιμαστική έκδοση • v38.29</div></header><main><div class="panel warning" id="trialBanner"><span class="full-warning"><strong>Δοκιμαστική έκδοση.</strong> Μην καταχωρείτε πραγματικά στοιχεία ασθενών.</span><span class="mobile-warning"><strong>Δοκιμαστική έκδοση:</strong> όχι πραγματικά στοιχεία ασθενών.</span></div><nav aria-label="Επιλογές εργαλείων" id="mobileMoreNav"><button data-more="availability" type="button">Άδεια</button><button data-more="google" type="button">Google</button><button data-more="print" type="button">Εκτύπωση</button><button data-more="backup" type="button">Backup</button></nav><section class="panel" id="googlePanel"><h2>Σύνδεση Google</h2><button id="googleConnect" type="button">Σύνδεση Google — Ημερολόγιο &amp; Επαφές</button><button hidden="" id="googleDisconnect" style="background:#687786" type="button">Αποσύνδεση Google</button><p class="muted" id="googleStatus" role="status">Δεν έχει πραγματοποιηθεί σύνδεση Google.</p><div id="googleCalendars"></div></section><section class="panel" id="calendarPanel"><h2 class="calendar-title">Πρόγραμμα ραντεβού</h2><button class="mobile-google-jump" id="mobileGoogleJump" type="button">Google: σύνδεση / ρυθμίσεις</button><div class="nav"><button aria-label="Προηγούμενη ημέρα" id="prev">‹</button><strong id="dayLabel"></strong><button aria-label="Επόμενη ημέρα" id="next">›</button></div><label for="view">Προβολή</label><select id="view"><option value="day">Ημέρα</option><option value="week">Εβδομάδα</option></select><p class="muted" id="googleGridStatus">Συνδέσου με Google για να εμφανιστούν οι δεσμευμένες ώρες.</p>
+</script></head><body data-mobile-more="availability" data-mobile-tab="calendar"><header><h1>🦷 South Dental Calendar</h1><div>Δοκιμαστική έκδοση • v38.31</div></header><main><div class="panel warning" id="trialBanner"><span class="full-warning"><strong>Δοκιμαστική έκδοση.</strong> Μην καταχωρείτε πραγματικά στοιχεία ασθενών.</span><span class="mobile-warning"><strong>Δοκιμαστική έκδοση:</strong> όχι πραγματικά στοιχεία ασθενών.</span></div><nav aria-label="Επιλογές εργαλείων" id="mobileMoreNav"><button data-more="availability" type="button">Άδεια</button><button data-more="google" type="button">Google</button><button data-more="print" type="button">Εκτύπωση</button><button data-more="backup" type="button">Backup</button></nav><section class="panel" id="googlePanel"><h2>Σύνδεση Google</h2><button id="googleConnect" type="button">Σύνδεση Google — Ημερολόγιο &amp; Επαφές</button><button hidden="" id="googleDisconnect" style="background:#687786" type="button">Αποσύνδεση Google</button><p class="muted" id="googleStatus" role="status">Δεν έχει πραγματοποιηθεί σύνδεση Google.</p><div id="googleCalendars"></div></section><section class="panel" id="calendarPanel"><h2 class="calendar-title">Πρόγραμμα ραντεβού</h2><button class="mobile-google-jump" id="mobileGoogleJump" type="button">Google: σύνδεση / ρυθμίσεις</button><div class="nav"><button aria-label="Προηγούμενη ημέρα" id="prev">‹</button><strong id="dayLabel"></strong><button aria-label="Επόμενη ημέρα" id="next">›</button></div><label for="view">Προβολή</label><select id="view"><option value="day">Ημέρα</option><option value="week">Εβδομάδα</option></select><p class="muted" id="googleGridStatus">Συνδέσου με Google για να εμφανιστούν οι δεσμευμένες ώρες.</p>
 <div class="grid-calendar-tools">
 <label for="calendarSearch">Αναζήτηση ραντεβού με επώνυμο ή όνομα</label>
 <input aria-controls="calendarSearchResults" autocomplete="off" id="calendarSearch" placeholder="π.χ. TEST ή ΠΑΠΑΔΟ" type="search"/>
@@ -311,8 +313,9 @@ html.sd-mobile-no-notes #backupNotesArea{display:none!important}
  <small>Το 4ψήφιο PIN είναι πρακτικό αλλά ασθενές σε περίπτωση κλοπής δεδομένων. Μόνο για δοκιμές· για πραγματικές σημειώσεις χρειάζεται ισχυρότερη προστασία.</small>
  <label for="notesVaultImport">Επαναφορά κρυπτογραφημένων σημειώσεων (προαιρετικά)</label>
  <input id="notesVaultImport" type="file" accept=".json,application/json"/>
- <label for="notesRestorePass">Κωδικός αρχείου αντιγράφου (όχι το PIN ξεκλειδώματος)</label>
- <input id="notesRestorePass" type="password" autocomplete="off" spellcheck="false" maxlength="200" placeholder="Ισχυρός κωδικός αντιγράφου"/>
+ <label for="notesRestorePass">PIN αντιγράφου (ίδιο 4ψήφιο PIN)</label>
+ <input id="notesRestorePass" type="password" autocomplete="off" spellcheck="false" maxlength="200" placeholder="Το ίδιο 4ψήφιο PIN"/>
+ <small>Τα νέα αντίγραφα ανοίγουν με το ίδιο PIN. Μόνο παλιότερα αντίγραφα με διαφορετικό κωδικό χρειάζονται τον παλιό τους κωδικό.</small>
  <div class="sd-vault-actions"><button id="notesVerify" type="button" class="sd-secondary">Έλεγχος αντιγράφου</button><button id="notesRestore" type="button">Επαναφορά από αρχείο</button></div>
  <small class="sd-visually-hidden">Ο κωδικός δεν αποθηκεύεται ούτε συγχρονίζεται. Αν τον χάσεις, δεν ανακτώνται οι σημειώσεις. Οι παλιές σημειώσεις μεταφέρονται κρυπτογραφημένες μετά το πρώτο ξεκλείδωμα. Φύλαξε αντίγραφο με ασφάλεια. Δεν αποτελεί ακόμη έγκριση για στοιχεία ασθενών.</small>
 </div><label for="writeNotes" id="writeNotesLabel">Σημειώσεις (μόνο εδώ)</label><textarea autocomplete="off" id="writeNotes" maxlength="500" placeholder="" rows="3"></textarea>
@@ -325,13 +328,22 @@ html.sd-mobile-no-notes #backupNotesArea{display:none!important}
 <p id="smsTomorrowDate" class="muted"></p>
 <p id="smsBatchStatus" class="muted" role="status">Για να εμφανιστούν τα αυριανά ραντεβού, συνδέσου με Google.</p>
 <div id="smsRows" aria-live="polite"></div>
+<details id="smsFamilyTestDetails">
+<summary>Δοκιμαστικό SMS σε συγγενή / οικείο</summary>
+<p class="muted">Για 2–3 άτομα που έχουν συμφωνήσει. Δεν δημιουργείται ραντεβού ή επαφή Google, ούτε αποθηκεύεται ο αριθμός τους. Τα SMS έχουν ένδειξη «ΔΟΚΙΜΑΣΤΙΚΟ».</p>
+<label for="smsTestPhone">Πραγματικό κινητό οικείου</label>
+<input id="smsTestPhone" type="tel" inputmode="tel" autocomplete="off" maxlength="20" placeholder="69XXXXXXXX" />
+<div class="row"><div><label for="smsTestDate">Δοκιμαστική ημερομηνία</label><input id="smsTestDate" type="date" /></div><div><label for="smsTestTime">Δοκιμαστική ώρα</label><select id="smsTestTime" aria-label="Δοκιμαστική ώρα (24ωρη)"><option value="10:00">10:00</option></select></div></div>
+<button id="smsTestPrepare" type="button">Προετοιμασία δοκιμαστικού SMS</button>
+<p class="muted" id="smsTestStatus" role="status" aria-live="polite"></p>
+</details>
 <details id="smsTemplateDetails"><summary>Επεξεργασία μόνιμου προτύπου SMS</summary>
 <p class="muted">Οι λέξεις <code>{{ΠΟΤΕ}}</code> και <code>{{ΩΡΑ}}</code> συμπληρώνονται αυτόματα από το ραντεβού. Το πρότυπο αποθηκεύεται μόνο στον browser του κινητού.</p>
 <label for="smsTemplateEditor">Κείμενο προτύπου</label>
 <textarea id="smsTemplateEditor" rows="12" spellcheck="false"></textarea>
 <div class="sms-template-buttons"><button id="smsTemplateSave" type="button">Αποθήκευση προτύπου</button><button id="smsTemplateReset" type="button">Αρχικό κείμενο</button></div>
 <p class="muted" id="smsTemplateStatus" role="status"></p></details>
-</section><section class="panel" hidden="" id="smsPanel"><h2>Επεξεργασία SMS υπενθύμισης</h2><p class="muted">Το μήνυμα είναι προσυμπληρωμένο. Μπορείς να αλλάξεις οποιοδήποτε σημείο πριν ανοίξεις την εφαρμογή Μηνύματα.</p><label for="smsPhone">Παραλήπτης (δοκιμαστικός αριθμός)</label><input id="smsPhone" inputmode="tel" type="tel"/><label for="smsText">Κείμενο SMS</label><textarea id="smsText" rows="10"></textarea><button id="openSMS" type="button">Άνοιγμα πρόχειρου στα Μηνύματα</button><button id="closeSMS" style="background:#687786" type="button">Ακύρωση</button><p class="muted">Δοκιμαστική έκδοση: μην αποστείλεις πραγματικό SMS σε τυχαίο ή δοκιμαστικό αριθμό. Η εφαρμογή δημιουργεί μόνο προσχέδιο και δεν γνωρίζει αν στάλθηκε.</p></section><section class="panel" id="printPanel"><h2>Εκτύπωση ημερήσιου προγράμματος (Α4)</h2>
+</section><section class="panel" hidden="" id="smsPanel"><h2>Επεξεργασία SMS υπενθύμισης</h2><p class="muted">Το μήνυμα είναι προσυμπληρωμένο. Μπορείς να αλλάξεις οποιοδήποτε σημείο πριν ανοίξεις την εφαρμογή Μηνύματα.</p><label for="smsPhone" id="smsPhoneLabel">Παραλήπτης (δοκιμαστικός αριθμός)</label><input id="smsPhone" inputmode="tel" type="tel" autocomplete="off"/><label for="smsText">Κείμενο SMS</label><textarea id="smsText" rows="10"></textarea><button id="openSMS" type="button">Άνοιγμα πρόχειρου στα Μηνύματα</button><button id="closeSMS" style="background:#687786" type="button">Ακύρωση</button><p class="muted">Δοκιμαστική έκδοση: μην αποστείλεις πραγματικό SMS σε τυχαίο ή δοκιμαστικό αριθμό. Η εφαρμογή δημιουργεί μόνο προσχέδιο και δεν γνωρίζει αν στάλθηκε.</p></section><section class="panel" id="printPanel"><h2>Εκτύπωση ημερήσιου προγράμματος (Α4)</h2>
 
 <div class="row"><div><label for="printDate">Ημερομηνία</label><input id="printDate" type="date"/></div><div><button id="printLoad" type="button">Προβολή προγράμματος ημέρας</button></div></div>
 <p class="muted" id="printStatus" role="status"></p>
@@ -813,32 +825,24 @@ function downloadVaultData(data,name){
  const u=URL.createObjectURL(new Blob([data],{type:'application/json'}));
  const a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),30000);
 }
-$('notesBackup').addEventListener('click',async()=>{
+$('notesBackup').addEventListener('click',()=>{
  if(!vaultKey){vaultState('Ξεκλείδωσε πρώτα τις σημειώσεις.');return;}
  const data=localStorage.getItem(vaultStorageKey);if(!data){vaultState('Δεν υπάρχει κρυπτογραφημένο αρχείο.');return;}
- const v=safeVaultParse(data);let exportData=data;
- if(v.pinMode===true){
-  // Backups need a separate strong passphrase: a 4-digit PIN can be brute-forced offline.
-  const backupPass=prompt('Για ασφαλές αρχείο αντιγράφου όρισε ΞΕΧΩΡΙΣΤΟ κωδικό τουλάχιστον 12 χαρακτήρων. (Δεν είναι το 4ψήφιο PIN.)');
-  if(backupPass===null)return;
-  if(backupPass.length<12){vaultState('Το αντίγραφο απαιτεί κωδικό τουλάχιστον 12 χαρακτήρων.');return;}
-  const second=prompt('Πληκτρολόγησε ξανά τον κωδικό του αντιγράφου:');
-  if(second!==backupPass){vaultState('Οι κωδικοί του αντιγράφου δεν ταιριάζουν.');return;}
-  const salt=rand(16),key=await deriveVaultKey(backupPass,salt,NOTES_ITERATIONS);
-  exportData=JSON.stringify(await encryptVault(notesCache,key,salt));
- }
- downloadVaultData(exportData,'south-dental-encrypted-notes-'+new Date().toISOString().slice(0,10)+'.json');
- vaultState('✓ Κατέβηκε το κρυπτογραφημένο αντίγραφο σημειώσεων.');
+ // Export EXACTLY the currently encrypted vault, so a PIN-based vault and its
+ // downloaded backup use the very same 4-digit PIN; never store the PIN itself.
+ const v=safeVaultParse(data);
+ downloadVaultData(data,'south-dental-encrypted-notes-'+new Date().toISOString().slice(0,10)+'.json');
+ vaultState(v.pinMode===true?'✓ Κατέβηκε αντίγραφο. Ανοίγει με το ΙΔΙΟ 4ψήφιο PIN. Φύλαξέ το σε ασφαλές σημείο.':'✓ Κατέβηκε αντίγραφο με τον υπάρχοντα κωδικό σημειώσεων.');
 });
-// Verify a strong-passphrase backup WITHOUT modifying the current local vault.
-// This also accepts a historical, explicitly PIN-marked file if the user has one.
+// Verify a backup WITHOUT modifying the current local vault.
+// New files use the same PIN; historical strong-password backups remain readable.
 async function readVerifiedNotesBackup(){
  const file=$('notesVaultImport').files?.[0],pass=$('notesRestorePass').value;
  if(!file)throw Error('Επίλεξε πρώτα αρχείο .json σημειώσεων.');
  if(!file.size||file.size>2_000_000)throw Error('Το αρχείο έχει μη αποδεκτό μέγεθος.');
  const vault=safeVaultParse(await file.text());
  if(vault.pinMode===true?!isFourPin(pass):pass.length<12){
-  throw Error(vault.pinMode===true?'Αυτό το παλιό αρχείο χρειάζεται το τετραψήφιο PIN του.':'Χρειάζεται ο ισχυρός κωδικός του αρχείου (12+ χαρακτήρες), όχι το PIN.');
+  throw Error(vault.pinMode===true?'Γράψε το ίδιο 4ψήφιο PIN με το οποίο αποθηκεύτηκε το αρχείο.':'Αυτό είναι παλιότερο αρχείο: χρειάζεται τον αρχικό ισχυρό κωδικό του.');
  }
  const key=await deriveVaultKey(pass,unb64(vault.salt),vault.rounds);
  const notes=await decryptVault(vault,key);
@@ -861,17 +865,13 @@ $('notesRestore').addEventListener('click',async()=>{
   const {notes}=await readVerifiedNotesBackup();
   const number=Object.keys(notes).length;
   if(!confirm('Θα αντικατασταθούν οι τοπικές σημειώσεις με '+number+' σημειώσεις του αρχείου. Να συνεχίσει;'))return;
-  // A pre-restore backup of the current notes uses its OWN strong password;
-  // it is never exported under the weaker four-digit PIN.
-  const backupPass=prompt('Πριν την επαναφορά, όρισε ισχυρό κωδικό 12+ χαρακτήρων για το αντίγραφο των ΤΩΡΙΝΩΝ σημειώσεων:');
-  if(backupPass===null)return;
-  if(backupPass.length<12)throw Error('Δεν έγινε επαναφορά: το αντίγραφο προστασίας απαιτεί κωδικό 12+ χαρακτήρων.');
-  if(prompt('Επανάλαβε τον κωδικό του αντιγράφου προστασίας:')!==backupPass)throw Error('Δεν έγινε επαναφορά: οι κωδικοί του αντιγράφου δεν ταιριάζουν.');
-  const snapshotSalt=rand(16),snapshotKey=await deriveVaultKey(backupPass,snapshotSalt,NOTES_ITERATIONS);
-  const snapshot=JSON.stringify(await encryptVault(notesCache,snapshotKey,snapshotSalt));
-  downloadVaultData(snapshot,'south-dental-notes-before-restore-'+new Date().toISOString().slice(0,10)+'.json');
-  if(!confirm('Κατέβηκε το αντίγραφο ΠΡΙΝ την επαναφορά; Επιβεβαίωσε ότι βρίσκεται στις Λήψεις για να συνεχίσει η αντικατάσταση.'))return;
+  // Preserve the current encrypted vault BEFORE replacing any note. This
+  // snapshot uses the SAME PIN as the current local notes, not a second key.
   const original=localStorage.getItem(vaultStorageKey);
+  if(!original)throw Error('Δεν βρέθηκε η τρέχουσα κρυπτογραφημένη αποθήκη.');
+  safeVaultParse(original);
+  downloadVaultData(original,'south-dental-notes-before-restore-'+new Date().toISOString().slice(0,10)+'.json');
+  if(!confirm('Κατέβηκε το αντίγραφο ΠΡΙΝ την επαναφορά; Έλεγξε ότι υπάρχει στις Λήψεις. Χρησιμοποιεί το ίδιο PIN που έχεις ήδη. Να συνεχίσει η αντικατάσταση;'))return;
   const next=await encryptVault(notes,vaultKey,unb64(existing.salt),existing.rounds);
   if(existing.pinMode===true)next.pinMode=true;
   // Verify new encryption BEFORE overwriting any existing data.
@@ -1438,6 +1438,14 @@ const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//South Dental//Demo Backu
     return template().split('{{ΠΟΤΕ}}').join(when).split('{{ΩΡΑ}}').join(appointment.time);
   }
   const validDemoPhone=n=>/^690000\d{4}$/.test(String(n||'').replace(/[^0-9]/g,''));
+  // The explicitly opened family-test form is the ONLY route to a real number.
+  // Do not change the test-only appointment or Google Contacts validators.
+  const normalizeGreekMobile=n=>String(n||'').trim().replace(/[\s().-]/g,'').replace(/^0030/,'+30');
+  const validFamilyPhone=n=>{
+    const v=normalizeGreekMobile(n);
+    return /^(?:\+30)?69\d{8}$/.test(v)&&!validDemoPhone(v.replace(/^\+30/,''));
+  };
+  let draftMode='appointment';
   const own=e=>e.extendedProperties?.private?.southDentalDemo==='v20';
   const active=e=>e.status!=='cancelled'&&e.extendedProperties?.private?.southDentalCancelled!=='yes'&&e.transparency!=='transparent';
   function asAppointment(e){
@@ -1453,6 +1461,8 @@ const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//South Dental//Demo Backu
     if(!validDemoPhone(item.phone)){
       setStatus('Δεν υπάρχει έγκυρο δοκιμαστικό κινητό για '+item.patient+'. Δεν δημιουργήθηκε SMS.');changeTab();return;
     }
+    draftMode='appointment';
+    $('smsPhoneLabel').textContent='Παραλήπτης (δοκιμαστικός αριθμός)';
     $('smsPhone').value=item.phone;
     $('smsText').value=fillTemplate(item);
     $('smsPanel').hidden=false;changeTab();
@@ -1471,12 +1481,52 @@ const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//South Dental//Demo Backu
     $('smsTemplateEditor').value=DEFAULT_TEMPLATE;
     setTplStatus('Επανήλθε το αρχικό πρότυπο.');
   };
+  // A real mobile can be typed here ONLY for an explicitly marked family test.
+  // No Google APIs, localStorage or appointment/contacts write paths are used.
+  $('smsTestDate').value=tomorrow();
+  const smsTestTime=$('smsTestTime');smsTestTime.replaceChildren();
+  for(let m=8*60+30;m<=21*60;m+=15){
+    const t=String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+    const option=document.createElement('option');option.value=t;option.textContent=t;
+    if(t==='10:00')option.selected=true;
+    smsTestTime.append(option);
+  }
+  $('smsTestPrepare').onclick=()=>{
+    const phone=normalizeGreekMobile($('smsTestPhone').value);
+    const date=$('smsTestDate').value,time=$('smsTestTime').value;
+    if(!validFamilyPhone(phone)){
+      $('smsTestStatus').textContent='Γράψε πραγματικό ελληνικό κινητό (69XXXXXXXX) οικείου που έχει συμφωνήσει. Όχι εικονικό αριθμό 690000XXXX.';return;
+    }
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||!Number.isFinite(new Date(date+'T12:00:00').getTime())||!/^([01]\d|2[0-3]):[0-5]\d$/.test(time)){
+      $('smsTestStatus').textContent='Συμπλήρωσε ημερομηνία και ώρα για το δοκιμαστικό μήνυμα.';return;
+    }
+    draftMode='family';
+    $('smsPhoneLabel').textContent='Παραλήπτης (οικείο πρόσωπο — πραγματικό κινητό)';
+    $('smsPhone').value=phone;
+    $('smsText').value='ΔΟΚΙΜΑΣΤΙΚΟ ΜΗΝΥΜΑ — ΔΕΝ ΕΧΕΤΕ ΠΡΑΓΜΑΤΙΚΟ ΡΑΝΤΕΒΟΥ.\n\n'+fillTemplate({date,time});
+    $('smsPanel').hidden=false;
+    $('smsTestStatus').textContent='Το μήνυμα ετοιμάστηκε. Έλεγξε τον αριθμό και το κείμενο πριν ανοίξεις τα Μηνύματα.';
+    requestAnimationFrame(()=>$('smsPanel').scrollIntoView({behavior:'smooth',block:'start'}));
+  };
   $('closeSMS').onclick=()=>{$('smsPanel').hidden=true;};
   $('openSMS').onclick=()=>{
-    const phone=$('smsPhone').value.replace(/[^0-9+]/g,'');
-    if(!validDemoPhone(phone)){alert('Στη δοκιμαστική έκδοση επιτρέπεται μόνο αριθμός 690000XXXX.');return;}
+    const phone=normalizeGreekMobile($('smsPhone').value);
+    const family=draftMode==='family';
+    if(family){
+      if(!validFamilyPhone(phone)){
+        alert('Για τη δοκιμή απαιτείται πραγματικό ελληνικό κινητό οικείου (69XXXXXXXX).');return;
+      }
+    }else if(!validDemoPhone(phone)){
+      alert('Για δοκιμαστικά ραντεβού επιτρέπεται μόνο αριθμός 690000XXXX.');return;
+    }
     const message=$('smsText').value.trim();if(!message){alert('Το SMS είναι κενό.');return;}
-    if(!confirm('ΔΟΚΙΜΗ: Θα ανοίξει μόνο προσχέδιο στα Μηνύματα. ΜΗΝ πατήσεις Αποστολή σε δοκιμαστικό αριθμό. Συνέχεια;'))return;
+    if(family && !message.startsWith('ΔΟΚΙΜΑΣΤΙΚΟ ΜΗΝΥΜΑ — ΔΕΝ ΕΧΕΤΕ ΠΡΑΓΜΑΤΙΚΟ ΡΑΝΤΕΒΟΥ.')){
+      alert('Μην αφαιρείς την αρχική σήμανση δοκιμής. Προετοίμασε ξανά το SMS.');return;
+    }
+    const promptText=family
+      ?'Δοκιμαστικό SMS σε οικείο. Θα ανοίξει προσχέδιο στα Μηνύματα Samsung. ΚΑΜΙΑ αποστολή δεν γίνεται αυτόματα· εσύ πατάς «Αποστολή». Έχει συμφωνήσει ο παραλήπτης και έλεγξες τον αριθμό;'
+      :'ΔΟΚΙΜΗ: Θα ανοίξει μόνο προσχέδιο στα Μηνύματα. ΜΗΝ πατήσεις Αποστολή σε δοκιμαστικό αριθμό. Συνέχεια;';
+    if(!confirm(promptText))return;
     window.location.href='sms:'+phone+'?body='+encodeURIComponent(message);
   };
   async function getEvent(id){

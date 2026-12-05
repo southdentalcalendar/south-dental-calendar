@@ -265,7 +265,27 @@ html.sd-mobile-no-notes #backupNotesArea{display:none!important}
 @media (max-width:720px){
  #notesVault,#writeNotesLabel,#writeNotes,#writeNotesLocalHint,#backupNotesArea{display:none!important}
 }
-</style><script>/* v38.25: robust phone/tablet concealment; avoid reliance on a single UA string. */
+</style><script>
+/* Canonical international phone format. Unprefixed numbers are Greek only. */
+window.sdPhone=(()=>{
+ const clean=value=>String(value??'').trim().replace(/[\s().-]/g,'');
+ function canonical(value){
+  let n=clean(value);
+  if(n.startsWith('00'))n='+'+n.slice(2);
+  if(/^(?:69[0-9]{8}|2[0-9]{9})$/.test(n))n='+30'+n;
+  if(!/^\+[1-9][0-9]{6,14}$/.test(n))return '';
+  if(n.startsWith('+30')&&!/^\+30(?:69[0-9]{8}|2[0-9]{9})$/.test(n))return '';
+  return n;
+ }
+ function mobile(value){const n=canonical(value);return !!n&&(!n.startsWith('+30')||(/^\+3069[0-9]{8}$/.test(n)&&!/^\+30690000[0-9]{4}$/.test(n)));}
+ function home(value){const n=canonical(value);return !!n&&(!n.startsWith('+30')||/^\+302[0-9]{9}$/.test(n));}
+ // Preserve old Greek SMS ledger keys to prevent duplicate reminders after upgrading.
+ function ledger(value){return canonical(value).replace(/^\+30/,'');}
+ function compare(value){return canonical(value)||clean(value);}
+ return {canonical,mobile,home,ledger,compare};
+})();
+</script>
+<script>/* v38.25: robust phone/tablet concealment; avoid reliance on a single UA string. */
 (function(){
   var ua=navigator.userAgent||'';
   var mobile=/(Android|iPhone|iPad|iPod|SamsungBrowser|SM-[A-Z0-9]+)/i.test(ua) ||
@@ -274,7 +294,7 @@ html.sd-mobile-no-notes #backupNotesArea{display:none!important}
       (window.matchMedia('(pointer:coarse)').matches || window.matchMedia('(hover:none)').matches));
   if(mobile)document.documentElement.classList.add('sd-mobile-no-notes');
 })();
-</script></head><body data-mobile-more="availability" data-mobile-tab="calendar"><header><h1>🦷 South Dental Calendar</h1><div>v40.0 BETA • South Dental</div></header><main><nav aria-label="Επιλογές εργαλείων" id="mobileMoreNav"><button data-more="availability" type="button">Άδεια</button><button data-more="google" type="button">Google</button><button data-more="print" type="button">Εκτύπωση</button><button data-more="backup" type="button">Backup</button></nav><section class="panel" id="googlePanel"><h2>Σύνδεση Google</h2><button id="googleConnect" type="button">Σύνδεση Google — Ημερολόγιο &amp; Επαφές</button><button hidden="" id="googleDisconnect" style="background:#687786" type="button">Αποσύνδεση Google</button><p class="muted" id="googleStatus" role="status">Δεν έχει πραγματοποιηθεί σύνδεση Google.</p><div id="googleCalendars"></div></section><section class="panel" id="calendarPanel"><h2 class="calendar-title">Πρόγραμμα ραντεβού</h2><button class="mobile-google-jump" id="mobileGoogleJump" type="button">Google: σύνδεση / ρυθμίσεις</button><div class="nav"><button aria-label="Προηγούμενη ημέρα" id="prev">‹</button><strong id="dayLabel"></strong><button aria-label="Επόμενη ημέρα" id="next">›</button></div><label for="view">Προβολή</label><select id="view"><option value="day">Ημέρα</option><option value="week">Εβδομάδα</option></select><p class="muted" id="googleGridStatus">Συνδέσου με Google για να εμφανιστούν οι δεσμευμένες ώρες.</p>
+</script></head><body data-mobile-more="availability" data-mobile-tab="calendar"><header><h1>🦷 South Dental Calendar</h1><div>v40.0 BETA 07 • South Dental</div></header><main><nav aria-label="Επιλογές εργαλείων" id="mobileMoreNav"><button data-more="availability" type="button">Άδεια</button><button data-more="google" type="button">Google</button><button data-more="print" type="button">Εκτύπωση</button><button data-more="backup" type="button">Backup</button></nav><section class="panel" id="googlePanel"><h2>Σύνδεση Google</h2><button id="googleConnect" type="button">Σύνδεση Google — Ημερολόγιο &amp; Επαφές</button><button hidden="" id="googleDisconnect" style="background:#687786" type="button">Αποσύνδεση Google</button><p class="muted" id="googleStatus" role="status">Δεν έχει πραγματοποιηθεί σύνδεση Google.</p><div id="googleCalendars"></div></section><section class="panel" id="calendarPanel"><h2 class="calendar-title">Πρόγραμμα ραντεβού</h2><button class="mobile-google-jump" id="mobileGoogleJump" type="button">Google: σύνδεση / ρυθμίσεις</button><div class="nav"><button aria-label="Προηγούμενη ημέρα" id="prev">‹</button><strong id="dayLabel"></strong><button aria-label="Επόμενη ημέρα" id="next">›</button></div><label for="view">Προβολή</label><select id="view"><option value="day">Ημέρα</option><option value="week">Εβδομάδα</option></select><p class="muted" id="googleGridStatus">Συνδέσου με Google για να εμφανιστούν οι δεσμευμένες ώρες.</p>
 <div class="grid-calendar-tools">
 <label for="calendarSearch">Αναζήτηση ραντεβού με επώνυμο ή όνομα</label>
 <input aria-controls="calendarSearchResults" autocomplete="off" id="calendarSearch" placeholder="π.χ. ΠΑΠΑΔΟ" type="search"/>
@@ -293,7 +313,7 @@ html.sd-mobile-no-notes #backupNotesArea{display:none!important}
 <div id="writeContactBlock">
 
 <div class="panel" style="background:#f3f7fb;padding:12px;margin:10px 0"><strong>Επιλογή από Google Contacts</strong><label for="peopleSearch">Αναζήτηση επαφής</label><input autocomplete="off" disabled="" id="peopleSearch" placeholder="Γράψε επώνυμο ή όνομα" type="search"/><div id="peopleResults" role="listbox"></div><p class="muted" id="peopleStatus" role="status" hidden></p></div><div class="row"><div><label for="contactFirst">Όνομα</label><input autocomplete="off" id="contactFirst" maxlength="60" placeholder="Όνομα"/></div><div><label for="contactLast">Επώνυμο</label><input autocomplete="off" id="contactLast" maxlength="60" placeholder="Επώνυμο"/></div></div>
-<div class="row"><div><label for="contactPhone">Κινητό</label><input autocomplete="off" id="contactPhone" maxlength="18" placeholder="69XXXXXXXX" type="tel"/></div><div><label for="contactHome">Οικία (προαιρετικό)</label><input autocomplete="off" id="contactHome" maxlength="18" placeholder="2XXXXXXXXX" type="tel"/></div></div>
+<div class="row"><div><label for="contactPhone">Κινητό</label><input autocomplete="off" id="contactPhone" maxlength="32" placeholder="69… ή +κωδικός χώρας" type="tel"/></div><div><label for="contactHome">Οικία (προαιρετικό)</label><input autocomplete="off" id="contactHome" maxlength="32" placeholder="2… ή +κωδικός χώρας" type="tel"/></div></div>
 <div class="sd-contact-edit" id="selectedContactBox" hidden>
  <div id="selectedContactName" class="sd-contact-name"></div>
  <div class="sd-contact-actions"><button id="updateSelectedContact" type="button">Ενημέρωση επαφής Google</button><button id="clearSelectedContact" type="button" class="sd-secondary">Αποεπιλογή</button></div>
@@ -323,7 +343,7 @@ html.sd-mobile-no-notes #backupNotesArea{display:none!important}
 
 </div><button id="writeSave" type="submit">Αποθήκευση ραντεβού</button><div class="quick-move-bar" hidden="" id="quickMoveBar"><button id="writeCancelQuick" type="button">Κλείσιμο χωρίς αποθήκευση</button><button id="writeCancelAppointment" class="danger-action" type="button">Ακύρωση ραντεβού</button></div><button hidden="" id="writeCancel" style="background:#687786" type="button">Ακύρωση επεξεργασίας</button></form></div></section><section aria-hidden="true" class="panel" hidden=""><h2 id="formTitle">Νέο ραντεβού</h2><form id="form"><label for="patient">Όνομα</label><input id="patient" maxlength="80" placeholder="Όνομα" required=""/><div class="row"><div><label for="date">Ημερομηνία</label><input id="date" required="" type="date"/></div><div><label for="time">Ώρα έναρξης (24ωρη)</label><select aria-label="Ώρα σε 24ωρη μορφή" id="time"><option value="08:30">08:30</option><option value="08:45">08:45</option><option selected="" value="09:00">09:00</option><option value="09:15">09:15</option><option value="09:30">09:30</option><option value="09:45">09:45</option><option value="10:00">10:00</option><option value="10:15">10:15</option><option value="10:30">10:30</option><option value="10:45">10:45</option><option value="11:00">11:00</option><option value="11:15">11:15</option><option value="11:30">11:30</option><option value="11:45">11:45</option><option value="12:00">12:00</option><option value="12:15">12:15</option><option value="12:30">12:30</option><option value="12:45">12:45</option><option value="13:00">13:00</option><option value="13:15">13:15</option><option value="13:30">13:30</option><option value="13:45">13:45</option><option value="14:00">14:00</option><option value="14:15">14:15</option><option value="14:30">14:30</option><option value="14:45">14:45</option><option value="15:00">15:00</option><option value="15:15">15:15</option><option value="15:30">15:30</option><option value="15:45">15:45</option><option value="16:00">16:00</option><option value="16:15">16:15</option><option value="16:30">16:30</option><option value="16:45">16:45</option><option value="17:00">17:00</option><option value="17:15">17:15</option><option value="17:30">17:30</option><option value="17:45">17:45</option><option value="18:00">18:00</option><option value="18:15">18:15</option><option value="18:30">18:30</option><option value="18:45">18:45</option><option value="19:00">19:00</option><option value="19:15">19:15</option><option value="19:30">19:30</option><option value="19:45">19:45</option><option value="20:00">20:00</option><option value="20:15">20:15</option><option value="20:30">20:30</option><option value="20:45">20:45</option></select></div></div><div class="row"><div><label for="duration">Διάρκεια</label><select id="duration"><option value="15">15 λεπτά</option><option value="30">30 λεπτά</option><option value="45">45 λεπτά</option><option selected="" value="60">60 λεπτά</option><option value="90">90 λεπτά</option><option value="105">105 λεπτά (1ω 45λ)</option><option value="120">120 λεπτά</option><option value="custom">Άλλη διάρκεια</option></select></div><div><label for="end">Ώρα λήξης (24ωρη)</label><select aria-label="Ώρα σε 24ωρη μορφή" id="end"><option value="08:30">08:30</option><option value="08:45">08:45</option><option value="09:15">09:15</option><option value="09:30">09:30</option><option value="09:45">09:45</option><option selected="" value="10:00">10:00</option><option value="10:15">10:15</option><option value="10:30">10:30</option><option value="10:45">10:45</option><option value="11:00">11:00</option><option value="11:15">11:15</option><option value="11:30">11:30</option><option value="11:45">11:45</option><option value="12:00">12:00</option><option value="12:15">12:15</option><option value="12:30">12:30</option><option value="12:45">12:45</option><option value="13:00">13:00</option><option value="13:15">13:15</option><option value="13:30">13:30</option><option value="13:45">13:45</option><option value="14:00">14:00</option><option value="14:15">14:15</option><option value="14:30">14:30</option><option value="14:45">14:45</option><option value="15:00">15:00</option><option value="15:15">15:15</option><option value="15:30">15:30</option><option value="15:45">15:45</option><option value="16:00">16:00</option><option value="16:15">16:15</option><option value="16:30">16:30</option><option value="16:45">16:45</option><option value="17:00">17:00</option><option value="17:15">17:15</option><option value="17:30">17:30</option><option value="17:45">17:45</option><option value="18:00">18:00</option><option value="18:15">18:15</option><option value="18:30">18:30</option><option value="18:45">18:45</option><option value="19:00">19:00</option><option value="19:15">19:15</option><option value="19:30">19:30</option><option value="19:45">19:45</option><option value="20:00">20:00</option><option value="20:15">20:15</option><option value="20:30">20:30</option><option value="20:45">20:45</option><option value="21:00">21:00</option></select></div></div><p aria-live="polite" class="muted" id="durationInfo"></p><label for="category">Πράξη</label><select id="category"><option value="clean">Καθαρισμός / Έλεγχος</option><option value="surgery">Εξαγωγή / Χειρουργικό</option><option value="restorative">Σφράγισμα / Προσθετική</option><option value="endo">Ενδοδοντία</option></select><label for="phone">Κινητό</label><input id="phone" inputmode="tel" maxlength="20" placeholder="69XXXXXXXX" type="tel"/><label for="notes">Σημείωση</label><textarea id="notes" maxlength="250" rows="2"></textarea><button id="saveButton" type="submit">Προσθήκη ραντεβού</button><button hidden="" id="cancelEdit" style="background:#687786" type="button">Ακύρωση αλλαγών</button></form></section><section class="panel" id="smsDashboard" aria-labelledby="smsDashboardTitle">
 <h2 id="smsDashboardTitle">SMS υπενθυμίσεων</h2>
-<p class="muted">Μόνο στο Samsung κινητό. Η εφαρμογή ετοιμάζει τα μηνύματα· εσύ τα ελέγχεις και τα στέλνεις ξεχωριστά από τα Μηνύματα. Δεν γίνεται μαζική αυτόματη αποστολή.</p>
+<p class="muted">Μόνο στο εξουσιοδοτημένο Android. Επιλέγεις ημέρα και στέλνεις μεμονωμένα ή μαζικά μέσω South Dental SMS, μετά από έλεγχο και επιβεβαίωση. Καμία προγραμματισμένη αποστολή.</p>
 <label for="smsSelectedDate">Ημέρα υπενθυμίσεων</label><input id="smsSelectedDate" type="date"/><button id="smsPrepareTomorrow" type="button">Προετοιμασία SMS</button><button id="smsNativeAll" type="button" hidden>Μαζική αποστολή SMS</button><p class="muted">BETA: μόνο δοκιμαστικά ραντεβού και οικεία πρόσωπα. Στο μενού κοινής χρήσης επίλεξε αποκλειστικά South Dental SMS.</p><details id="smsNativeReceipt"><summary>Εισαγωγή αποτελέσματος SMS (εναλλακτικά)</summary><textarea id="smsNativePaste" rows="2" placeholder="Επικόλληση αποτελέσματος από SMS Sender"></textarea><button id="smsNativeImport" type="button">Ενημέρωση κατάστασης</button></details>
 <p id="smsTomorrowDate" class="muted"></p>
 <p id="smsBatchStatus" class="muted" role="status">Για να εμφανιστούν τα αυριανά ραντεβού, συνδέσου με Google.</p>
@@ -379,7 +399,7 @@ function readBlocks(){
 function write(x){localStorage.setItem(key,JSON.stringify(x))}function mins(t){let [h,m]=t.split(':').map(Number);return h*60+m}function clock(m){return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')}function syncEnd(){if($('duration').value!=='custom')$('end').value=clock(mins($('time').value)+Number($('duration').value));syncDuration()}function syncDuration(){let n=mins($('end').value)-mins($('time').value);$('durationInfo').textContent=n>0?'Διάρκεια: '+n+' λεπτά':'Η λήξη πρέπει να είναι μετά την έναρξη.';if(String(n)!==$('duration').value)$('duration').value='custom'}function resetEditor(){editingId=null;$('form').reset();$('formTitle').textContent='Νέο ραντεβού';$('saveButton').textContent='Προσθήκη ραντεβού';$('cancelEdit').hidden=true;$('date').value=iso(selected);$('time').value='09:00';$('duration').value='60';syncEnd()}
 function editEvent(e){editingId=e.id;$('formTitle').textContent='Αλλαγή ραντεβού';$('saveButton').textContent='Αποθήκευση αλλαγών';$('cancelEdit').hidden=false;$('patient').value=e.patient;$('date').value=e.date;$('time').value=e.time;$('end').value=e.end||clock(mins(e.time)+60);$('category').value=e.category;$('notes').value=e.notes||'';$('phone').value=e.phone||'';let duration=mins($('end').value)-mins(e.time);$('duration').value=String(duration);if($('duration').value!==String(duration))$('duration').value='custom';syncDuration();$('formTitle').scrollIntoView({behavior:'smooth',block:'start'});$('patient').focus()}
 function eventCard(e){let div=document.createElement('div');div.className='event';div.style.borderLeftColor=colors[e.category];let title=document.createElement('strong');title.textContent=`${e.time}–${e.end||clock(mins(e.time)+60)}`;title.style.display='block';let patient=document.createElement('div');patient.textContent=e.patient;patient.style.marginTop='4px';let detail=document.createElement('small');detail.textContent=names[e.category]+' • '+(mins(e.end||clock(mins(e.time)+60))-mins(e.time))+' λεπτά';div.append(title,patient,detail);if(e.notes){let p=document.createElement('p');p.textContent=e.notes;div.append(p)}let actions=document.createElement('div');actions.className='actions';let edit=document.createElement('button');edit.type='button';edit.textContent='Αλλαγή';edit.addEventListener('click',()=>editEvent(e));let del=document.createElement('button');del.type='button';del.textContent='Διαγραφή';del.style.background='#b32626';del.addEventListener('click',()=>{if(!confirm('Να διαγραφεί το ραντεβού '+e.time+' – '+e.patient+';'))return;write(read().filter(x=>x.id!==e.id));if(editingId===e.id)resetEditor();render()});actions.append(edit,del);div.append(actions);if(e.phone){let sms=document.createElement('button');sms.type='button';sms.textContent='Προετοιμασία SMS';sms.style.background='#34715b';sms.addEventListener('click',()=>prepareSMS(e));div.append(sms)}return div}
-function prepareSMS(e){let phone=(e.phone||'').replace(/[\s()-]/g,'');if(!/^\+?[0-9]{10,15}$/.test(phone)){alert('Χρειάζεται έγκυρος αριθμός κινητού.');return}let d=new Date(e.date+'T12:00:00'),today=new Date();today.setHours(12,0,0,0);let tomorrow=new Date(today);tomorrow.setDate(tomorrow.getDate()+1);let dateLabel=d.toLocaleDateString('el-GR',{day:'2-digit',month:'2-digit'});let when=d.getTime()===tomorrow.getTime()?'αύριο '+dateLabel:dateLabel;let msg='Καλησπέρα,\n\nΘα θέλαμε να σας υπενθυμίσουμε το ραντεβού σας '+when+' στις '+e.time+'.\nΠαρακαλώ όπως μας ενημερώσετε σε περίπτωση συμπτωμάτων γρίπης.\n\nΒ.Γιαννάκος, Οδοντίατρος\nΔ: Λ. Κύπρου 69, Αργυρούπολη\nΤ: 6976426004 - 2109931432';$('smsPhone').value=phone;$('smsText').value=msg;$('smsPanel').hidden=false;$('smsPanel').scrollIntoView({behavior:'smooth',block:'start'})}function closeSMS(){ $('smsPanel').hidden=true }$('closeSMS').onclick=closeSMS;$('openSMS').onclick=()=>{let phone=$('smsPhone').value.replace(/[\s()-]/g,'');if(!/^\+?[0-9]{10,15}$/.test(phone)){alert('Έλεγξε τον αριθμό παραλήπτη.');return}let msg=$('smsText').value;if(!msg.trim()){alert('Το μήνυμα είναι κενό.');return}location.href='sms:'+phone+'?body='+encodeURIComponent(msg)};
+function prepareSMS(e){let phone=window.sdPhone.canonical(e.phone);if(!window.sdPhone.mobile(phone)){alert('Χρειάζεται έγκυρος αριθμός κινητού.');return}let d=new Date(e.date+'T12:00:00'),today=new Date();today.setHours(12,0,0,0);let tomorrow=new Date(today);tomorrow.setDate(tomorrow.getDate()+1);let dateLabel=d.toLocaleDateString('el-GR',{day:'2-digit',month:'2-digit'});let when=d.getTime()===tomorrow.getTime()?'αύριο '+dateLabel:dateLabel;let msg='Καλησπέρα,\n\nΘα θέλαμε να σας υπενθυμίσουμε το ραντεβού σας '+when+' στις '+e.time+'.\nΠαρακαλώ όπως μας ενημερώσετε σε περίπτωση συμπτωμάτων γρίπης.\n\nΒ.Γιαννάκος, Οδοντίατρος\nΔ: Λ. Κύπρου 69, Αργυρούπολη\nΤ: 6976426004 - 2109931432';$('smsPhone').value=phone;$('smsText').value=msg;$('smsPanel').hidden=false;$('smsPanel').scrollIntoView({behavior:'smooth',block:'start'})}function closeSMS(){ $('smsPanel').hidden=true }$('closeSMS').onclick=closeSMS;$('openSMS').onclick=()=>{let phone=$('smsPhone').value.replace(/[\s()-]/g,'');if(!/^\+?[0-9]{10,15}$/.test(phone)){alert('Έλεγξε τον αριθμό παραλήπτη.');return}let msg=$('smsText').value;if(!msg.trim()){alert('Το μήνυμα είναι κενό.');return}location.href='sms:'+phone+'?body='+encodeURIComponent(msg)};
 function scheduleFor(date,items,blocks){let ds=iso(date),events=items.filter(e=>e.date===ds),busy=[];for(let e of events)busy.push({start:mins(e.time),end:mins(e.end||clock(mins(e.time)+60)),kind:'event',item:e});for(let g of (window.sdGoogleBusy||[]).filter(g=>g.date===ds))busy.push({start:mins(g.time),end:mins(g.end),kind:'google',item:g});for(let b of blocks.filter(b=>matchesBlock(b,ds)))busy.push({start:b.all?510:mins(b.start),end:b.all?1260:mins(b.end),kind:'block',item:b});let boundaries=[510,1260];for(let x of busy){boundaries.push(Math.max(510,Math.min(1260,x.start)),Math.max(510,Math.min(1260,x.end)))}boundaries=[...new Set(boundaries)].sort((a,b)=>a-b);let sections=[];for(let i=0;i<boundaries.length-1;i++){let start=boundaries[i],end=boundaries[i+1];if(start===end)continue;let occupied=busy.some(x=>x.start<end&&x.end>start);if(!occupied&&sections.length&&sections[sections.length-1].kind==='free'&&sections[sections.length-1].end===start)sections[sections.length-1].end=end;else if(!occupied)sections.push({start,end,kind:'free'});else sections.push({start,end,kind:'busy'})}return sections}
 function freeCard(s,date){let d=document.createElement('div');d.className='free-slot';d.textContent=clock(s.start)+'–'+clock(s.end)+' · Διαθέσιμο';d.setAttribute('role','button');d.setAttribute('tabindex','0');d.setAttribute('aria-label','Νέο ραντεβού '+iso(date)+' '+clock(s.start));let choose=()=>{const dateText=iso(date),startText=clock(s.start),available=s.end-s.start;const preferred=[60,45,30,15].find(n=>n<=available)||15;const form=$('writeForm');if(form.hidden){$('googleConnect').scrollIntoView({behavior:'smooth',block:'start'});alert('Συνδέσου πρώτα με Google για να δημιουργήσεις ραντεβού.');return;}window.sdResetGoogleBookingForm?.();window.sdClearGridSelection?.();$('writeDate').value=dateText;$('writeStart').value=startText;$('writeDuration').value=String(preferred);$('writeStart').dispatchEvent(new Event('change'));$('writeDuration').dispatchEvent(new Event('change'));window.sdShowNewAppointment ? window.sdShowNewAppointment() : $('writePanel').scrollIntoView({behavior:'smooth',block:'start'})};d.addEventListener('click',choose);d.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();choose()}});return d}
 function daySchedule(date,items,blocks,compact){let ds=iso(date),wrap=document.createElement('div');let sections=scheduleFor(date,items,blocks);let events=items.filter(e=>e.date===ds).sort((a,b)=>a.time.localeCompare(b.time));let dayBlocks=blocks.filter(b=>matchesBlock(b,ds));let googleSlots=(window.sdGoogleBusy||[]).filter(g=>g.date===ds);let rendered=new Set();for(let s of sections){if(s.kind==='free'){wrap.append(freeCard(s,date));continue}let overlappingEvents=events.filter(e=>mins(e.time)<s.end&&mins(e.end||clock(mins(e.time)+60))>s.start);for(let e of overlappingEvents){let id='e'+e.id;if(!rendered.has(id)){wrap.append(eventCard(e));rendered.add(id)}}let overlappingGoogle=googleSlots.filter(g=>mins(g.time)<s.end&&mins(g.end)>s.start);for(let g of overlappingGoogle){let id='g'+g.id;if(!rendered.has(id)){let el=document.createElement('div');el.className='google-card';el.textContent=g.allDay?'Google Calendar • Ολοήμερη δέσμευση':'Google Calendar • '+g.time+'–'+g.end+' • Δεσμευμένο (μόνο ανάγνωση)';wrap.append(el);rendered.add(id)}}let overlappingBlocks=dayBlocks.filter(b=>(b.all||mins(b.start)<s.end&&mins(b.end)>s.start));for(let b of overlappingBlocks){let id='b'+b.id;if(!rendered.has(id)){wrap.append(blockCard(b));rendered.add(id)}}}return wrap}
@@ -760,7 +780,9 @@ function readNotes(){return vaultKey?notesCache:{}}
 window.sdVaultUnlocked=()=>!!vaultKey;
 async function saveNote(id,value){if(!vaultKey)return;const next={...notesCache};if(String(value).trim())next[id]=String(value).trim().slice(0,500);else delete next[id];const prior=safeVaultParse(localStorage.getItem(vaultStorageKey));const saved=await encryptVault(next,vaultKey,unb64(prior.salt),prior.rounds);if(prior.pinMode===true)saved.pinMode=true;localStorage.setItem(vaultStorageKey,JSON.stringify(saved));notesCache=next;}
 function deleteNote(id){if(!vaultKey)return;void saveNote(id,'').catch(()=>vaultState('Δεν ήταν δυνατή η κρυπτογραφημένη αποθήκευση.'));}
+let failedUnlocks=0,unlockAfter=0;
 $('notesUnlock').addEventListener('click',async()=>{
+ if(Date.now()<unlockAfter){vaultState('Πολλές αποτυχημένες προσπάθειες. Περίμενε '+Math.ceil((unlockAfter-Date.now())/1000)+' δευτερόλεπτα.');return;}
  const pass=$('notesVaultPass').value;
  const stored=currentVault();const pinMode=!stored||stored.pinMode===true;
  if(pinMode?!isFourPin(pass):pass.length<12){vaultState(pinMode?'Χρησιμοποίησε PIN ακριβώς 4 ψηφίων.':'Χρησιμοποίησε τον παλιό κωδικό τουλάχιστον 12 χαρακτήρων.');return;}
@@ -776,11 +798,12 @@ $('notesUnlock').addEventListener('click',async()=>{
   // Migrate old plaintext ONLY after encryption has been saved successfully.
   const old=legacyNotes();if(Object.keys(old).length){notes={...old,...notes};const next=await encryptVault(notes,key,unb64(vault.salt),vault.rounds);if(vault.pinMode===true)next.pinMode=true;vault=next;localStorage.setItem(vaultStorageKey,JSON.stringify(vault));localStorage.removeItem(notesKey);}
   vaultKey=key;notesCache=notes;$('notesVaultPass').value='';$('writeNotes').value=readNotes()[$('writeId').value]||'';
-  vaultState('✓ Οι σημειώσεις ξεκλειδώθηκαν.');
- }catch(err){vaultKey=null;notesCache=Object.create(null);vaultState('Αδυναμία ξεκλειδώματος: '+err.message)}finally{$('notesUnlock').disabled=false;}
+  failedUnlocks=0;unlockAfter=0;vaultState('✓ Οι σημειώσεις ξεκλειδώθηκαν.');
+ }catch(err){vaultKey=null;notesCache=Object.create(null);$('notesVaultPass').value='';if(++failedUnlocks>=5)unlockAfter=Date.now()+60000;vaultState('Αδυναμία ξεκλειδώματος: '+err.message)}finally{$('notesUnlock').disabled=false;}
 });
 window.sdLockLocalNotes=()=>{vaultKey=null;notesCache=Object.create(null);$('notesVaultPass').value='';$('writeNotes').value='';vaultState('Οι σημειώσεις κλειδώθηκαν.');};
 $('notesLock').addEventListener('click',()=>window.sdLockLocalNotes());
+// Notes stay unlocked until manual lock, sign-out or page reload.
 // v38.28: One-time conversion from the existing strong passphrase.
 // First the old vault is downloaded encrypted with the OLD password; only then
 // do we replace the local vault with one encrypted by the new four-digit PIN.
@@ -891,7 +914,7 @@ let editBaseline=null;
 function readEditingFields(){return {
  date:$('writeDate').value,start:$('writeStart').value,end:$('writeEnd').value,
  procedure:$('writeProcedure').value,first:$('contactFirst').value.trim(),last:$('contactLast').value.trim(),
- phone:$('contactPhone').value.replace(/[\s()-]/g,''),home:$('contactHome').value.replace(/[\s()-]/g,'')
+ phone:window.sdPhone.compare($('contactPhone').value),home:window.sdPhone.compare($('contactHome').value)
 };}
 function sameEditingFields(a,b){return !!a&&!!b&&Object.keys(a).every(k=>a[k]===b[k]);}
 // Editing an appointment's date/time/procedure is independent of Google Contacts.
@@ -1050,9 +1073,9 @@ $('writeForm').onsubmit=async ev=>{
  ev.preventDefault();
  if(bookingBusy)return;
  const date=$('writeDate').value,start=$('writeStart').value,end=$('writeEnd').value,id=$('writeId').value;
- const first=$('contactFirst').value.trim(),last=$('contactLast').value.trim(),phone=$('contactPhone').value.trim().replace(/[\s()-]/g,''),home=$('contactHome').value.trim().replace(/[\s()-]/g,'');
+ const first=$('contactFirst').value.trim(),last=$('contactLast').value.trim(),phone=window.sdPhone.canonical($('contactPhone').value),homeRaw=$('contactHome').value.trim(),home=window.sdPhone.canonical(homeRaw);
  const procedure=$('writeProcedure').value;
- if(!first||!last||/^(ΔΟΚΙΜΗ|TEST)(?:\s|$)/i.test(first)||! /^(?:(?:\+|00)30)?69[0-9]{8}$/.test(phone)||/^690000[0-9]{4}$/.test(phone.replace(/^(?:(?:\+|00)30)/,''))||(home&&!/^(?:(?:\+|00)30)?2[0-9]{9}$/.test(home))){status('Συμπλήρωσε όνομα, επώνυμο και έγκυρο ελληνικό κινητό (69XXXXXXXX). Το σταθερό είναι προαιρετικό.');return;}
+ if(!first||!last||/^(ΔΟΚΙΜΗ|TEST)(?:\s|$)/i.test(first)||!window.sdPhone.mobile(phone)||(homeRaw&&!window.sdPhone.home(home))){status('Συμπλήρωσε όνομα, επώνυμο και έγκυρο κινητό. Για αριθμούς εξωτερικού χρησιμοποίησε + ή 00 και τον κωδικό χώρας. Το σταθερό είναι προαιρετικό.');return;}
  const name=(first+' '+last+(procedure?' — '+procedure:'')).trim();
  const mins=t=>Number(t.slice(0,2))*60+Number(t.slice(3,5)),a=mins(start),b=mins(end);
  if(a<510||b>1260||b<=a||a%15||b%15){status('Επίλεξε διάστημα 08:30–21:00, ανά 15 λεπτά.');return;}
@@ -1221,16 +1244,16 @@ const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//South Dental//Calendar B
  const $=id=>document.getElementById(id);
  const norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toLocaleLowerCase('el-GR');
  const digits=s=>String(s||'').replace(/\D/g,'');
- const canon=s=>{let p=digits(s);if(p.startsWith('0030')&&p.length===14)p=p.slice(4);else if(p.startsWith('30')&&p.length===12)p=p.slice(2);return p};
+ const canon=window.sdPhone.compare;
  const isTest=s=>/^(ΔΟΚΙΜΗ|TEST)(?:\s|$)/i.test(String(s||''));
  let selected=null,inFlight=false;
  function auth(token){if(!token||!window.sdUnifiedValid?.()||token!==window.sdUnifiedToken)throw Error('Η σύνδεση Google Contacts έχει λήξει. Συνδέσου ξανά.');}
  function validate(data){
   const first=String(data.first||'').trim(),last=String(data.last||'').trim(),mobile=String(data.mobile||'').trim(),home=String(data.home||'').trim();
   if(!first||!last||isTest(first))throw Error('Συμπλήρωσε πραγματικό όνομα και επώνυμο.');
-  if(!/^69[0-9]{8}$/.test(canon(mobile))||/^690000[0-9]{4}$/.test(canon(mobile)))throw Error('Χρειάζεται έγκυρο ελληνικό κινητό.');
-  if(home&&!/^2[0-9]{9}$/.test(canon(home)))throw Error('Έλεγξε το ελληνικό σταθερό τηλέφωνο.');
-  return {first,last,mobile,home};
+  if(!window.sdPhone.mobile(mobile))throw Error('Χρειάζεται έγκυρο κινητό. Για εξωτερικό: +κωδικός χώρας.');
+  if(home&&!window.sdPhone.home(home))throw Error('Έλεγξε το σταθερό τηλέφωνο και τον κωδικό χώρας.');
+  return {first,last,mobile:window.sdPhone.canonical(mobile),home:window.sdPhone.canonical(home)};
  }
  async function peopleAPI(url,token,options={}){
   const r=await fetch(url,{...options,cache:'no-store',headers:{Authorization:'Bearer '+token,...(options.headers||{})}});
@@ -1420,15 +1443,15 @@ const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//South Dental//Calendar B
     const when=(appointment.date===tomorrow()?'ΑΥΡΙΟ ':'')+niceDate(appointment.date);
     return template().split('{{ΠΟΤΕ}}').join(when).split('{{ΩΡΑ}}').join(appointment.time);
   }
-  const normalizeGreekMobile=n=>String(n||'').trim().replace(/[\s().-]/g,'').replace(/^0030/,'+30');
-  const validPatientPhone=n=>{const v=normalizeGreekMobile(n).replace(/^\+30/,'');return /^69[0-9]{8}$/.test(v)&&!/^690000[0-9]{4}$/.test(v);};
+  const normalizePhone=window.sdPhone.canonical;
+  const validPatientPhone=window.sdPhone.mobile;
   let draftEventId=null,draftDate=null,draftTime=null,pending=null,launching=false;
   const SENT_KEY='south-dental-sms-confirmed-v391', PENDING_KEY='south-dental-sms-pending-v391';
   const receiptKey=item=>JSON.stringify([window.sdGoogleTarget?.()||'',item.id,item.date,item.time,item.revision]);
   function readReceipts(){try{const data=JSON.parse(localStorage.getItem(SENT_KEY)||'{}');return data&&typeof data==='object'&&!Array.isArray(data)?data:{};}catch{return {};}}
   const NATIVE_LEDGER='south-dental-native-ledger-v40', NATIVE_PENDING='south-dental-native-pending-v40';
   const readObj=key=>{try{const x=JSON.parse(localStorage.getItem(key)||'{}');return x&&typeof x==='object'&&!Array.isArray(x)?x:{};}catch{return {};}};
-  const stableKey=item=>JSON.stringify([window.sdGoogleTarget?.()||'',item.id,item.date,item.time,normalizeGreekMobile(item.phone).replace(/^\+30/,'')]);
+  const stableKey=item=>JSON.stringify([window.sdGoogleTarget?.()||'',item.id,item.date,item.time,window.sdPhone.ledger(item.phone)]);
   const nativeState=item=>readObj(NATIVE_LEDGER)[stableKey(item)]?.state||'ready';
   const isSent=item=>!!readReceipts()[receiptKey(item)]||nativeState(item)==='sent';
   const isBlocked=item=>['failed','pending'].includes(nativeState(item));
@@ -1436,7 +1459,7 @@ const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//South Dental//Calendar B
   const hex=bytes=>Array.from(new Uint8Array(bytes),b=>b.toString(16).padStart(2,'0')).join('');
   async function nativeItem(item,message=fillTemplate(item)){
     const key=stableKey(item), id=hex(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(key)));
-    return {key,id,phone:'+30'+normalizeGreekMobile(item.phone).replace(/^\+30/,''),message};
+    return {key,id,phone:normalizePhone(item.phone),message};
   }
   let nativeList=[], nativePreparedAt=0, nativeDraft=null, nativeDraftAt=0;
   function pendingNotice(){setStatus('Υπάρχει ομάδα SMS χωρίς οριστικό αποτέλεσμα. Επίστρεψε από το South Dental SMS ή εισήγαγε το αποτέλεσμα. Μην ξαναστείλεις.');}
@@ -1446,6 +1469,7 @@ const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//South Dental//Calendar B
     if(!items.length||items.length>30){alert('Επιτρέπονται 1–30 SMS ανά ομάδα.');return;}
     if(items.some(x=>!x.message.trim()||x.message.length>1000)){alert('Το μήνυμα είναι κενό ή υπερβολικά μεγάλο.');return;}
     if(!window.sdUnifiedValid?.()){alert('Συνδέσου ξανά με Google και ετοίμασε νέα λίστα.');return;}
+    if(!confirm('Επίλεξε αποκλειστικά South Dental SMS στην κοινή χρήση. '+(items.some(x=>!x.phone.startsWith('+30'))?'Περιλαμβάνονται διεθνείς αριθμοί — πιθανές επιπλέον χρεώσεις. ':'' )+'Να συνεχίσει η προετοιμασία;'))return;
     const batch=hex(crypto.getRandomValues(new Uint8Array(16))),ids=Object.fromEntries(items.map(x=>[x.id,x.key]));
     try{localStorage.setItem(NATIVE_PENDING,JSON.stringify({batch,ids}));if(pendingNative()?.batch!==batch)throw Error('storage');}catch{alert('Δεν αποθηκεύτηκε ασφαλώς η κατάσταση. Δεν έγινε αποστολή.');return;}
     const data={batch,items:items.map(({id,phone,message})=>({id,phone,message}))};
@@ -1462,7 +1486,7 @@ const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//South Dental//Calendar B
   function readReturn(){if(location.hash.startsWith('#sd40=')){const encoded=location.hash.slice(6);history.replaceState(null,'',location.pathname+location.search);if(importNative(encoded)){$('smsNativeReceipt').open=false;}else{$('smsNativeReceipt').open=true;$('smsNativePaste').value=encoded;}}}
   window.addEventListener('hashchange',readReturn);
   $('smsNativeAll').onclick=()=>{if(Date.now()-nativePreparedAt>120000){alert('Ανανέωσε πρώτα τη λίστα SMS.');return;}shareNative(nativeList);};
-  $('smsNativeOne').onclick=()=>{if(!nativeDraft||Date.now()-nativeDraftAt>120000){alert('Άνοιξε ξανά το ραντεβού για ενημέρωση.');return;}const phone=normalizeGreekMobile($('smsPhone').value).replace(/^\+30/,'');if('+30'+phone!==nativeDraft.phone){alert('Ο παραλήπτης άλλαξε. Ενημέρωσε πρώτα το τηλέφωνο στο ραντεβού.');return;}shareNative([{...nativeDraft,message:$('smsText').value.trim()}]);};
+  $('smsNativeOne').onclick=()=>{if(!nativeDraft||Date.now()-nativeDraftAt>120000){alert('Άνοιξε ξανά το ραντεβού για ενημέρωση.');return;}const phone=normalizePhone($('smsPhone').value);if(phone!==nativeDraft.phone){alert('Ο παραλήπτης άλλαξε. Ενημέρωσε πρώτα το τηλέφωνο στο ραντεβού.');return;}shareNative([{...nativeDraft,message:$('smsText').value.trim()}]);};
   function showPending(value){pending=value;$('smsReturn').hidden=!value;try{if(value)localStorage.setItem(PENDING_KEY,JSON.stringify(value));else localStorage.removeItem(PENDING_KEY);}catch{}}
   try{const saved=JSON.parse(localStorage.getItem(PENDING_KEY)||'null');if(saved&&typeof saved.key==='string')showPending(saved);}catch{}
   async function finishPending(sent){
@@ -1518,13 +1542,14 @@ const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//South Dental//Calendar B
   $('openSMS').onclick=async()=>{
     if(launching||pending)return;
     if(pendingNative()){pendingNotice();return;}
-    const phone=normalizeGreekMobile($('smsPhone').value),message=$('smsText').value.trim();
+    const phone=normalizePhone($('smsPhone').value),message=$('smsText').value.trim();
     if(!draftEventId||!validPatientPhone(phone)||!message){alert('Έλεγξε το ραντεβού, τον αριθμό και το μήνυμα.');return;}
     launching=true;$('openSMS').disabled=true;
     try{
       const current=asAppointment(await getEvent(draftEventId));
-      if(!current||current.date!==draftDate||current.time!==draftTime||!validPatientPhone(current.phone)||normalizeGreekMobile(current.phone).replace(/^\+30/,'')!==phone.replace(/^\+30/,'')){alert('Το ραντεβού ή το κινητό έχει αλλάξει. Άνοιξε ξανά την υπενθύμιση.');return;}
+      if(!current||current.date!==draftDate||current.time!==draftTime||!validPatientPhone(current.phone)||normalizePhone(current.phone)!==phone){alert('Το ραντεβού ή το κινητό έχει αλλάξει. Άνοιξε ξανά την υπενθύμιση.');return;}
       if(isSent(current)||isBlocked(current)){alert('Το SMS έχει ήδη σταλεί ή έχει αβέβαιο αποτέλεσμα.');return;}
+      if(!phone.startsWith('+30')&&!confirm('Διεθνής αριθμός: πιθανές επιπλέον χρεώσεις SMS. Συνέχεια;'))return;
       showPending({key:receiptKey(current)});$('smsPanel').hidden=true;draftEventId=null;
       window.scrollTo({top:0,behavior:'instant'});
       window.location.href='sms:'+phone+'?body='+encodeURIComponent(message);

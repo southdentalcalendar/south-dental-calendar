@@ -294,7 +294,7 @@ window.sdPhone=(()=>{
       (window.matchMedia('(pointer:coarse)').matches || window.matchMedia('(hover:none)').matches));
   if(mobile)document.documentElement.classList.add('sd-mobile-no-notes');
 })();
-</script></head><body data-mobile-more="availability" data-mobile-tab="calendar"><header><h1>🦷 South Dental Calendar</h1><div>v40.0 BETA 07a • South Dental</div></header><main><nav aria-label="Επιλογές εργαλείων" id="mobileMoreNav"><button data-more="availability" type="button">Άδεια</button><button data-more="google" type="button">Google</button><button data-more="print" type="button">Εκτύπωση</button><button data-more="backup" type="button">Backup</button></nav><section class="panel" id="googlePanel"><h2>Σύνδεση Google</h2><button id="googleConnect" type="button">Σύνδεση Google — Ημερολόγιο &amp; Επαφές</button><button hidden="" id="googleDisconnect" style="background:#687786" type="button">Αποσύνδεση Google</button><p class="muted" id="googleStatus" role="status">Δεν έχει πραγματοποιηθεί σύνδεση Google.</p><div id="googleCalendars"></div></section><section class="panel" id="calendarPanel"><h2 class="calendar-title">Πρόγραμμα ραντεβού</h2><button class="mobile-google-jump" id="mobileGoogleJump" type="button">Google: σύνδεση / ρυθμίσεις</button><div class="nav"><button aria-label="Προηγούμενη ημέρα" id="prev">‹</button><strong id="dayLabel"></strong><button aria-label="Επόμενη ημέρα" id="next">›</button></div><label for="view">Προβολή</label><select id="view"><option value="day">Ημέρα</option><option value="week">Εβδομάδα</option></select><p class="muted" id="googleGridStatus">Συνδέσου με Google για να εμφανιστούν οι δεσμευμένες ώρες.</p>
+</script></head><body data-mobile-more="availability" data-mobile-tab="calendar"><header><h1>🦷 South Dental Calendar</h1><div>v40.0 BETA 07b • South Dental</div></header><main><nav aria-label="Επιλογές εργαλείων" id="mobileMoreNav"><button data-more="availability" type="button">Άδεια</button><button data-more="google" type="button">Google</button><button data-more="print" type="button">Εκτύπωση</button><button data-more="backup" type="button">Backup</button></nav><section class="panel" id="googlePanel"><h2>Σύνδεση Google</h2><button id="googleConnect" type="button">Σύνδεση Google — Ημερολόγιο &amp; Επαφές</button><button hidden="" id="googleDisconnect" style="background:#687786" type="button">Αποσύνδεση Google</button><p class="muted" id="googleStatus" role="status">Δεν έχει πραγματοποιηθεί σύνδεση Google.</p><div id="googleCalendars"></div></section><section class="panel" id="calendarPanel"><h2 class="calendar-title">Πρόγραμμα ραντεβού</h2><button class="mobile-google-jump" id="mobileGoogleJump" type="button">Google: σύνδεση / ρυθμίσεις</button><div class="nav"><button aria-label="Προηγούμενη ημέρα" id="prev">‹</button><strong id="dayLabel"></strong><button aria-label="Επόμενη ημέρα" id="next">›</button></div><label for="view">Προβολή</label><select id="view"><option value="day">Ημέρα</option><option value="week">Εβδομάδα</option></select><p class="muted" id="googleGridStatus">Συνδέσου με Google για να εμφανιστούν οι δεσμευμένες ώρες.</p>
 <div class="grid-calendar-tools">
 <label for="calendarSearch">Αναζήτηση ραντεβού με επώνυμο ή όνομα</label>
 <input aria-controls="calendarSearchResults" autocomplete="off" id="calendarSearch" placeholder="π.χ. ΠΑΠΑΔΟ" type="search"/>
@@ -1463,19 +1463,47 @@ const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//South Dental//Calendar B
   }
   let nativeList=[], nativePreparedAt=0, nativeDraft=null, nativeDraftAt=0;
   function pendingNotice(){setStatus('Υπάρχει ομάδα SMS χωρίς οριστικό αποτέλεσμα. Επίστρεψε από το South Dental SMS ή εισήγαγε το αποτέλεσμα. Μην ξαναστείλεις.');}
-  async function shareNative(items){
-    if(pending||pendingNative()){pendingNotice();return;}
-    if(!navigator.share){alert('Η κοινή χρήση δεν υποστηρίζεται σε αυτόν τον browser. Χρησιμοποίησε το μεμονωμένο πρόχειρο.');return;}
+  let nativeSharing=false, shareCandidate=null;
+  const shareDialog=document.createElement('dialog');
+  shareDialog.style.cssText='max-width:min(90vw,440px);width:90vw;box-sizing:border-box;padding:20px;border:1px solid #687786;border-radius:12px;background:Canvas;color:CanvasText;';
+  shareDialog.innerHTML='<h3>Επιβεβαίωση κοινής χρήσης SMS</h3><p id="sdShareInfo"></p><p>Στο επόμενο μενού επίλεξε αποκλειστικά South Dental SMS. Η πραγματική αποστολή γίνεται μόνο με επιβεβαίωση μέσα στην εφαρμογή SMS.</p><button id="sdShareGo" type="button">Άνοιγμα κοινής χρήσης</button><button id="sdShareCancel" type="button">Ακύρωση</button>';
+  document.body.append(shareDialog);
+  $('sdShareCancel').onclick=()=>{shareCandidate=null;shareDialog.close();};
+  shareDialog.addEventListener('cancel',()=>{shareCandidate=null;});
+  function shareNative(items){
+    if(nativeSharing||pending||pendingNative()){pendingNotice();return;}
+    if(!navigator.share){alert('Η κοινή χρήση δεν υποστηρίζεται. Άνοιξε το ημερολόγιο στον Chrome.');return;}
     if(!items.length||items.length>30){alert('Επιτρέπονται 1–30 SMS ανά ομάδα.');return;}
     if(items.some(x=>!x.message.trim()||x.message.length>1000)){alert('Το μήνυμα είναι κενό ή υπερβολικά μεγάλο.');return;}
     if(!window.sdUnifiedValid?.()){alert('Συνδέσου ξανά με Google και ετοίμασε νέα λίστα.');return;}
-    if(!confirm('Επίλεξε αποκλειστικά South Dental SMS στην κοινή χρήση. '+(items.some(x=>!x.phone.startsWith('+30'))?'Περιλαμβάνονται διεθνείς αριθμοί — πιθανές επιπλέον χρεώσεις. ':'' )+'Να συνεχίσει η προετοιμασία;'))return;
-    const batch=hex(crypto.getRandomValues(new Uint8Array(16))),ids=Object.fromEntries(items.map(x=>[x.id,x.key]));
-    try{localStorage.setItem(NATIVE_PENDING,JSON.stringify({batch,ids}));if(pendingNative()?.batch!==batch)throw Error('storage');}catch{alert('Δεν αποθηκεύτηκε ασφαλώς η κατάσταση. Δεν έγινε αποστολή.');return;}
-    const data={batch,items:items.map(({id,phone,message})=>({id,phone,message}))};
-    try{await navigator.share({text:'SD40:'+JSON.stringify(data)});$('smsPanel').hidden=true;pendingNotice();}
-    catch(e){if(e.name==='AbortError'){localStorage.removeItem(NATIVE_PENDING);setStatus('Η κοινή χρήση ακυρώθηκε.');}else{pendingNotice();alert('Δεν ολοκληρώθηκε η κοινή χρήση. Έλεγξε τον SMS Sender πριν επαναλάβεις.');}}
+    shareCandidate={items:items.map(x=>({...x})),at:Date.now()};
+    $('sdShareInfo').textContent='Προετοιμασία '+items.length+' SMS.'+(items.some(x=>!x.phone.startsWith('+30'))?' Περιλαμβάνονται διεθνείς αριθμοί — πιθανές επιπλέον χρεώσεις.':'');
+    shareDialog.showModal();
   }
+  $('sdShareGo').onclick=async()=>{
+    const candidate=shareCandidate;shareCandidate=null;shareDialog.close();
+    if(!candidate||nativeSharing)return;
+    if(pending||pendingNative()){pendingNotice();return;}
+    if(Date.now()-candidate.at>120000||!window.sdUnifiedValid?.()){alert('Ετοίμασε νέα λίστα SMS.');return;}
+    const items=candidate.items;
+    const batch=hex(crypto.getRandomValues(new Uint8Array(16))),ids=Object.fromEntries(items.map(x=>[x.id,x.key]));
+    const data={batch,items:items.map(({id,phone,message})=>({id,phone,message}))};
+    const payload={text:'SD40:'+JSON.stringify(data)};
+    if(!navigator.share|| (navigator.canShare&&!navigator.canShare(payload))){setStatus('Ο browser δεν υποστηρίζει αυτή την κοινή χρήση. Άνοιξε απευθείας στον Chrome.');return;}
+    if(navigator.userActivation&& !navigator.userActivation.isActive){setStatus('Δεν αναγνωρίστηκε το πάτημα (user activation). Πάτησε ξανά Μαζική αποστολή ή Προβολή SMS.');return;}
+    try{localStorage.setItem(NATIVE_PENDING,JSON.stringify({batch,ids}));if(pendingNative()?.batch!==batch)throw Error('storage');}catch{alert('Δεν αποθηκεύτηκε ασφαλώς η κατάσταση. Δεν έγινε αποστολή.');return;}
+    nativeSharing=true;
+    try{
+      // Direct invocation from the confirmation button: no browser prompt or awaited work before share.
+      await navigator.share(payload);$('smsPanel').hidden=true;pendingNotice();
+    }catch(e){
+      const name=['AbortError','NotAllowedError','InvalidStateError','TypeError','DataError','SecurityError'].includes(e?.name)?e.name:'UnknownError';
+      // Only clear when sharing was rejected before handoff; ambiguous failures require manual reconciliation.
+      if(['AbortError','NotAllowedError','InvalidStateError','TypeError','SecurityError'].includes(name)&&pendingNative()?.batch===batch){localStorage.removeItem(NATIVE_PENDING);}
+      if(name==='AbortError'){setStatus('Η κοινή χρήση ακυρώθηκε.');}
+      else{setStatus('Κοινή χρήση SMS: '+name+'. '+(pendingNative()?'Έλεγξε τον SMS Sender πριν επαναλάβεις.':'Δεν ολοκληρώθηκε η μεταφορά. Δοκίμασε από τον Chrome.'));alert('Σφάλμα κοινής χρήσης: '+name+'. Δεν επιβεβαιώθηκε αποστολή SMS.');}
+    }finally{nativeSharing=false;}
+  };
   function importNative(encoded){
     try{const p=pendingNative();if(!p)throw Error('Δεν υπάρχει εκκρεμής ομάδα στο ίδιο πρόγραμμα περιήγησης.');const clean=encoded.trim().replace(/^SD40R:/,'');if(!/^[A-Za-z0-9_-]+$/.test(clean)||clean.length>16000)throw Error('Μη έγκυρο αποτέλεσμα.');const data=JSON.parse(atob(clean.replace(/-/g,'+').replace(/_/g,'/')));if(data.batch!==p.batch)throw Error('Το αποτέλεσμα δεν αντιστοιχεί στην εκκρεμή ομάδα.');const ledger=readObj(NATIVE_LEDGER);let incomplete=false;
     for(const [id,key] of Object.entries(p.ids)){const state=data.results?.[id];if(!['sent','ready','failed','pending'].includes(state))throw Error('Λείπει αποτέλεσμα SMS.');if(state==='pending')incomplete=true;if(ledger[key]?.state==='sent')continue;if(state!=='ready')ledger[key]={state,at:Date.now()};}

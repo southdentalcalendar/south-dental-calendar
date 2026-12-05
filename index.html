@@ -294,7 +294,7 @@ window.sdPhone=(()=>{
       (window.matchMedia('(pointer:coarse)').matches || window.matchMedia('(hover:none)').matches));
   if(mobile)document.documentElement.classList.add('sd-mobile-no-notes');
 })();
-</script></head><body data-mobile-more="availability" data-mobile-tab="calendar"><header><h1>🦷 South Dental Calendar</h1><div>v40.0 BETA 07 • South Dental</div></header><main><nav aria-label="Επιλογές εργαλείων" id="mobileMoreNav"><button data-more="availability" type="button">Άδεια</button><button data-more="google" type="button">Google</button><button data-more="print" type="button">Εκτύπωση</button><button data-more="backup" type="button">Backup</button></nav><section class="panel" id="googlePanel"><h2>Σύνδεση Google</h2><button id="googleConnect" type="button">Σύνδεση Google — Ημερολόγιο &amp; Επαφές</button><button hidden="" id="googleDisconnect" style="background:#687786" type="button">Αποσύνδεση Google</button><p class="muted" id="googleStatus" role="status">Δεν έχει πραγματοποιηθεί σύνδεση Google.</p><div id="googleCalendars"></div></section><section class="panel" id="calendarPanel"><h2 class="calendar-title">Πρόγραμμα ραντεβού</h2><button class="mobile-google-jump" id="mobileGoogleJump" type="button">Google: σύνδεση / ρυθμίσεις</button><div class="nav"><button aria-label="Προηγούμενη ημέρα" id="prev">‹</button><strong id="dayLabel"></strong><button aria-label="Επόμενη ημέρα" id="next">›</button></div><label for="view">Προβολή</label><select id="view"><option value="day">Ημέρα</option><option value="week">Εβδομάδα</option></select><p class="muted" id="googleGridStatus">Συνδέσου με Google για να εμφανιστούν οι δεσμευμένες ώρες.</p>
+</script></head><body data-mobile-more="availability" data-mobile-tab="calendar"><header><h1>🦷 South Dental Calendar</h1><div>v40.0 BETA 07a • South Dental</div></header><main><nav aria-label="Επιλογές εργαλείων" id="mobileMoreNav"><button data-more="availability" type="button">Άδεια</button><button data-more="google" type="button">Google</button><button data-more="print" type="button">Εκτύπωση</button><button data-more="backup" type="button">Backup</button></nav><section class="panel" id="googlePanel"><h2>Σύνδεση Google</h2><button id="googleConnect" type="button">Σύνδεση Google — Ημερολόγιο &amp; Επαφές</button><button hidden="" id="googleDisconnect" style="background:#687786" type="button">Αποσύνδεση Google</button><p class="muted" id="googleStatus" role="status">Δεν έχει πραγματοποιηθεί σύνδεση Google.</p><div id="googleCalendars"></div></section><section class="panel" id="calendarPanel"><h2 class="calendar-title">Πρόγραμμα ραντεβού</h2><button class="mobile-google-jump" id="mobileGoogleJump" type="button">Google: σύνδεση / ρυθμίσεις</button><div class="nav"><button aria-label="Προηγούμενη ημέρα" id="prev">‹</button><strong id="dayLabel"></strong><button aria-label="Επόμενη ημέρα" id="next">›</button></div><label for="view">Προβολή</label><select id="view"><option value="day">Ημέρα</option><option value="week">Εβδομάδα</option></select><p class="muted" id="googleGridStatus">Συνδέσου με Google για να εμφανιστούν οι δεσμευμένες ώρες.</p>
 <div class="grid-calendar-tools">
 <label for="calendarSearch">Αναζήτηση ραντεβού με επώνυμο ή όνομα</label>
 <input aria-controls="calendarSearchResults" autocomplete="off" id="calendarSearch" placeholder="π.χ. ΠΑΠΑΔΟ" type="search"/>
@@ -346,7 +346,7 @@ window.sdPhone=(()=>{
 <p class="muted">Μόνο στο εξουσιοδοτημένο Android. Επιλέγεις ημέρα και στέλνεις μεμονωμένα ή μαζικά μέσω South Dental SMS, μετά από έλεγχο και επιβεβαίωση. Καμία προγραμματισμένη αποστολή.</p>
 <label for="smsSelectedDate">Ημέρα υπενθυμίσεων</label><input id="smsSelectedDate" type="date"/><button id="smsPrepareTomorrow" type="button">Προετοιμασία SMS</button><button id="smsNativeAll" type="button" hidden>Μαζική αποστολή SMS</button><p class="muted">BETA: μόνο δοκιμαστικά ραντεβού και οικεία πρόσωπα. Στο μενού κοινής χρήσης επίλεξε αποκλειστικά South Dental SMS.</p><details id="smsNativeReceipt"><summary>Εισαγωγή αποτελέσματος SMS (εναλλακτικά)</summary><textarea id="smsNativePaste" rows="2" placeholder="Επικόλληση αποτελέσματος από SMS Sender"></textarea><button id="smsNativeImport" type="button">Ενημέρωση κατάστασης</button></details>
 <p id="smsTomorrowDate" class="muted"></p>
-<p id="smsBatchStatus" class="muted" role="status">Για να εμφανιστούν τα αυριανά ραντεβού, συνδέσου με Google.</p>
+<p id="smsBatchStatus" class="muted" role="status">Για να εμφανιστούν τα αυριανά ραντεβού, συνδέσου με Google.</p><button id="smsNativeRelease" type="button" hidden style="background:#687786">Αποδέσμευση εκκρεμούς ομάδας SMS</button>
 <div id="smsReturn" hidden style="border:1px solid #25834b;border-radius:9px;padding:12px;margin:12px 0"><strong>Στάλθηκε το SMS από τα Μηνύματα;</strong><p class="muted">Επιβεβαίωσε μόνο εφόσον πάτησες αποστολή στο κινητό.</p><button id="smsConfirmSent" type="button" style="background:#25834b">✓ Στάλθηκε</button><button id="smsNotSent" type="button" style="background:#687786">Δεν στάλθηκε</button></div><div id="smsRows" aria-live="polite"></div>
 
 <details id="smsTemplateDetails"><summary>Επεξεργασία μόνιμου προτύπου SMS</summary>
@@ -1427,7 +1427,7 @@ const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//South Dental//Calendar B
   const DEFAULT_TEMPLATE=`ΚΑΛΗΣΠΕΡΑ,\n\nΘΑ ΘΕΛΑΜΕ ΝΑ ΣΑΣ ΥΠΕΝΘΥΜΙΣΟΥΜΕ ΤΟ ΡΑΝΤΕΒΟΥ ΣΑΣ {{ΠΟΤΕ}} ΣΤΙΣ {{ΩΡΑ}}.\n\nΠΑΡΑΚΑΛΩ ΟΠΩΣ ΜΑΣ ΕΝΗΜΕΡΩΣΕΤΕ ΣΕ ΠΕΡΙΠΤΩΣΗ ΣΥΜΠΤΩΜΑΤΩΝ ΓΡΙΠΗΣ.\n\nΒ. ΓΙΑΝΝΑΚΟΣ, ΟΔΟΝΤΙΑΤΡΟΣ\nΔ: Λ. ΚΥΠΡΟΥ 69, ΑΡΓΥΡΟΥΠΟΛΗ\nΤ: 6976426004 - 2109931432`;
   const template=()=>{try{return localStorage.getItem(TEMPLATE_KEY)||DEFAULT_TEMPLATE}catch{return DEFAULT_TEMPLATE}};
   $('smsTemplateEditor').value=template();
-  const setStatus=txt=>$('smsBatchStatus').textContent=txt;
+  const setStatus=txt=>{$('smsBatchStatus').textContent=txt;$('smsNativeRelease').hidden=!pendingNative();};
   const setTplStatus=txt=>$('smsTemplateStatus').textContent=txt;
   const parts=(date,opts)=>new Intl.DateTimeFormat('el-GR',{timeZone:'Europe/Athens',...opts}).formatToParts(date);
   const getParts=(date,opts)=>Object.fromEntries(parts(date,opts).filter(p=>p.type!=='literal').map(p=>[p.type,p.value]));
@@ -1482,6 +1482,19 @@ const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//South Dental//Calendar B
     localStorage.setItem(NATIVE_LEDGER,JSON.stringify(ledger));if(!incomplete)localStorage.removeItem(NATIVE_PENDING);$('smsNativePaste').value='';$('smsPanel').hidden=true;nativeList=[];nativePreparedAt=0;$('smsNativeAll').hidden=true;$('smsRows').replaceChildren();changeTab();if(incomplete)pendingNotice();else setStatus('Ενημερώθηκαν οι καταστάσεις SMS. Πάτησε Προετοιμασία SMS για τη λίστα.');return true;
     }catch(e){setStatus('Δεν εισήχθη το αποτέλεσμα: '+e.message);return false;}
   }
+  $('smsNativeRelease').onclick=async()=>{
+    const p=pendingNative();if(!p)return;
+    if(!confirm('Μόνο αν έλεγξες ΟΛΟΥΣ τους παραλήπτες και την εφαρμογή SMS και γνωρίζεις ότι κανένα από τα μηνύματα της εκκρεμούς ομάδας δεν στάλθηκε. Αν υπάρχει αμφιβολία, πάτησε Ακύρωση. Αποδέσμευση χωρίς αποστολή;'))return;
+    try{
+      if(pendingNative()?.batch!==p.batch)throw Error('Η ομάδα άλλαξε.');
+      localStorage.removeItem(NATIVE_PENDING);
+      if(pendingNative())throw Error('Η ομάδα παραμένει εκκρεμής.');
+      nativeList=[];nativePreparedAt=0;nativeDraft=null;nativeDraftAt=0;
+      $('smsNativeAll').hidden=true;$('smsRows').replaceChildren();$('smsPanel').hidden=true;
+      $('smsNativePaste').value='';$('smsNativeReceipt').open=false;
+      setStatus('Αποδεσμεύτηκε η ομάδα χωρίς αποστολή. Οι προηγούμενες επιβεβαιώσεις διατηρήθηκαν. Πάτησε Προετοιμασία SMS.');
+    }catch(e){setStatus('Δεν έγινε αποδέσμευση: '+e.message);}
+  };
   $('smsNativeImport').onclick=()=>importNative($('smsNativePaste').value);
   function readReturn(){if(location.hash.startsWith('#sd40=')){const encoded=location.hash.slice(6);history.replaceState(null,'',location.pathname+location.search);if(importNative(encoded)){$('smsNativeReceipt').open=false;}else{$('smsNativeReceipt').open=true;$('smsNativePaste').value=encoded;}}}
   window.addEventListener('hashchange',readReturn);
